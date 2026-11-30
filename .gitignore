@@ -1,0 +1,34 @@
+# Hefesto: lo que no debe subir a GitHub
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.agent/
+.papelera/
+
+# Solo fuentes: APKs, temporales de build y resto del APK desempacado en la raíz
+*.apk
+*.idsig
+.work_ios27/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+*.keystore
+*.jks
+**/build/
+**/.cxx/
+**/.externalNativeBuild/
+/AndroidManifest.xml
+/res/
+/assets/
+/lib/
+/META-INF/
+/kotlin/
+/okhttp3/
+/org/
+/classes*.dex
+/resources.arsc
+/DebugProbesKt.bin
+/VERSION
