@@ -70,12 +70,10 @@ public class SidebarNavItemView extends LinearLayout {
         inactiveTint = resolveColor(R.attr.ingameSidebarOnSurfaceVariant, Color.GRAY);
 
         String theme = PreferenceManager.getDefaultSharedPreferences(
-                getContext().getApplicationContext()).getString("winlator_ui_theme", "black");
-        neutralDarkTheme = "black".equals(theme) || "amoled".equals(theme);
+                getContext().getApplicationContext()).getString("winlator_ui_theme", "amoled");
+        neutralDarkTheme = "amoled".equals(theme);
 
-        if ("black".equals(theme)) {
-            navAccent = Color.rgb(184, 187, 193);
-        } else if ("amoled".equals(theme)) {
+        if ("amoled".equals(theme)) {
             navAccent = Color.rgb(208, 208, 208);
         } else {
             navAccent = primary;

@@ -74,6 +74,8 @@
   <string name="ui_balanced_dark_theme_default">"Tema escuro equilibrado · Padrão"</string>
   <string name="ui_modern">"Moderno"</string>
   <string name="ui_purple">"Roxo"</string>
+  <string name="ui_rainbow">"Arco-íris"</string>
+  <string name="ui_iridescent_rainbow_colors">"Cores arco-íris iridescentes"</string>
   <string name="ui_bright_surfaces_with_dark_text">"Superfícies claras com texto escuro"</string>
   <string name="ui_software">"Software"</string>
   <string name="ui_not_reported">"Não informado"</string>

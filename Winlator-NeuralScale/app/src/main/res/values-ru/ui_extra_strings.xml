@@ -74,6 +74,8 @@
   <string name="ui_balanced_dark_theme_default">Сбалансированная тёмная тема · По умолчанию</string>
   <string name="ui_modern">Современная</string>
   <string name="ui_purple">Фиолетовый</string>
+  <string name="ui_rainbow">Радуга</string>
+  <string name="ui_iridescent_rainbow_colors">Переливающиеся радужные цвета</string>
   <string name="ui_bright_surfaces_with_dark_text">Светлые поверхности с тёмным текстом</string>
   <string name="ui_software">программный</string>
   <string name="ui_not_reported">Не сообщается</string>

@@ -21,22 +21,22 @@ import androidx.compose.foundation.verticalScroll
 @Composable fun controlAccentColor(): Color = MaterialTheme.colorScheme.primary
 @Composable fun destructiveColor(): Color = MaterialTheme.colorScheme.error
 @Composable fun hairlineColor(): Color = MaterialTheme.colorScheme.outlineVariant
-@Composable fun dividerColor(): Color = hairlineColor().copy(alpha = 0.42f)
-@Composable fun sidebarCardFillColor(): Color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.72f)
-@Composable fun sidebarRailHighlightColor(): Color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.78f)
+@Composable fun dividerColor(): Color = hairlineColor().copy(alpha = 0.55f)
+@Composable fun sidebarCardFillColor(): Color = MaterialTheme.colorScheme.surfaceVariant
+@Composable fun sidebarRailHighlightColor(): Color = MaterialTheme.colorScheme.primaryContainer
 @Composable fun accentSwitchColors() = SwitchDefaults.colors()
 @Composable fun WinZOverlayTheme(content: @Composable () -> Unit) {
     com.winlator.cmod.ui.UiStrings.install(androidx.compose.ui.platform.LocalContext.current)
     MaterialTheme(colorScheme = winlatorColorScheme(WinlatorThemeManager.currentTheme()), typography = WinlatorTypography, shapes = WinlatorShapes, content = content)
 }
 object WinZShapes {
-    val ExtraSmall = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
-    val Small = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
-    val Medium = androidx.compose.foundation.shape.RoundedCornerShape(18.dp)
-    val Large = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
-    val ExtraLarge = androidx.compose.foundation.shape.RoundedCornerShape(30.dp)
+    val ExtraSmall = androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
+    val Small = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
+    val Medium = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
+    val Large = androidx.compose.foundation.shape.RoundedCornerShape(18.dp)
+    val ExtraLarge = androidx.compose.foundation.shape.RoundedCornerShape(22.dp)
 }
-val DialogScrimColor = Color.Black.copy(alpha = 0.42f)
+val DialogScrimColor = Color.Black.copy(alpha = 0.5f)
 @Composable fun isCompactDialogHeight() = LocalConfiguration.current.screenHeightDp < 480
 @Composable fun ThemedDialog(onDismissRequest: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Dialog(onDismissRequest) { ThemedDialogSurface(modifier, content) }
@@ -47,9 +47,9 @@ val DialogScrimColor = Color.Black.copy(alpha = 0.42f)
     val alpha by animateFloatAsState(if (entered) 1f else 0f, WinZMotion.enter(160), label = "dialogAlpha")
     val scale by animateFloatAsState(if (entered) 1f else .96f, WinZMotion.enter(160), label = "dialogScale")
     Surface(modifier.widthIn(max = if (isCompactDialogHeight()) 560.dp else 420.dp).graphicsLayer { this.alpha = alpha; scaleX = scale; scaleY = scale },
-        shape = WinZShapes.ExtraLarge, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, hairlineColor().copy(alpha = 0.9f))) {
-        Column(Modifier.padding(22.dp), content = content)
+        shape = WinZShapes.Large, color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, hairlineColor())) {
+        Column(Modifier.padding(20.dp), content = content)
     }
 }
 

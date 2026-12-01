@@ -39,7 +39,7 @@
                 android:id="@+id/TVHeaderVersion"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#0055FF"
+                android:textColor="#A3A3A3"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>

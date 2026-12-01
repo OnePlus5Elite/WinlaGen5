@@ -74,6 +74,8 @@
   <string name="ui_balanced_dark_theme_default">"Balanced dark theme · Default"</string>
   <string name="ui_modern">"Modern"</string>
   <string name="ui_purple">"Purple"</string>
+  <string name="ui_rainbow">"Rainbow"</string>
+  <string name="ui_iridescent_rainbow_colors">"Iridescent rainbow colors"</string>
   <string name="ui_bright_surfaces_with_dark_text">"Bright surfaces with dark text"</string>
   <string name="ui_software">"software"</string>
   <string name="ui_not_reported">"Not reported"</string>

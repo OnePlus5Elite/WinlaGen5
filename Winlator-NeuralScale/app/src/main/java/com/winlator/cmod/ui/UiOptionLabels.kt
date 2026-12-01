@@ -28,6 +28,7 @@ fun uiOptionLabel(value: String): String = when (value) {
     "Blue" -> uiStr(R.string.ui_blue)
     "Red" -> uiStr(R.string.ui_red)
     "Purple" -> uiStr(R.string.ui_purple)
+    "Rainbow" -> uiStr(R.string.ui_rainbow)
     "Image" -> uiStr(R.string.ui_image)
     "Solid Color" -> uiStr(R.string.ui_solid_color)
     "Custom" -> uiStr(R.string.profile_custom)

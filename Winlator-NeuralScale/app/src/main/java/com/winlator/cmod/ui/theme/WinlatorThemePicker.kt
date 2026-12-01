@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -36,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -82,7 +84,7 @@ private fun ThemeChoiceRow(
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            ThemePreview(preview)
+            ThemePreview(theme, preview)
             Spacer(Modifier.width(13.dp))
             Column(Modifier.weight(1f)) {
                 Text(theme.displayName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -101,14 +103,31 @@ private fun ThemeChoiceRow(
 }
 
 @Composable
-private fun ThemePreview(colors: ThemePreviewColors) {
+private fun ThemePreview(theme: WinlatorThemeType, colors: ThemePreviewColors) {
+    val rainbow = remember {
+        Brush.sweepGradient(
+            listOf(
+                Color(0xFFFF5F8D), Color(0xFFFFD166), Color(0xFF63F5C8),
+                Color(0xFF63A9FF), Color(0xFFC77DFF), Color(0xFFFF5F8D)
+            )
+        )
+    }
     Surface(
         modifier = Modifier.size(48.dp),
         shape = RoundedCornerShape(12.dp),
-        color = colors.background,
+        color = if (theme == WinlatorThemeType.RAINBOW) Color.Transparent else colors.background,
         border = BorderStroke(1.dp, colors.outline)
     ) {
-        Box(Modifier.padding(8.dp)) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .then(
+                    if (theme == WinlatorThemeType.RAINBOW) {
+                        Modifier.background(rainbow, RoundedCornerShape(12.dp))
+                    } else Modifier
+                )
+                .padding(8.dp)
+        ) {
             Box(
                 Modifier
                     .align(Alignment.TopStart)
@@ -202,28 +221,12 @@ internal data class ThemePreviewColors(
 )
 
 internal fun winlatorThemePreview(theme: WinlatorThemeType): ThemePreviewColors = when (theme) {
-    WinlatorThemeType.WHITE -> ThemePreviewColors(
-        background = Color(0xFFF5F6F8), surface = Color.White,
-        accent = Color(0xFF25272D), outline = Color(0xFFB9BBC2)
-    )
-    WinlatorThemeType.BLACK -> ThemePreviewColors(
-        background = Color(0xFF06070A), surface = Color(0xFF17181E),
-        accent = Color(0xFFF2F2F4), outline = Color(0xFF41434D)
-    )
     WinlatorThemeType.AMOLED -> ThemePreviewColors(
         background = Color.Black, surface = Color(0xFF080808),
         accent = Color.White, outline = Color(0xFF2A2A2A)
     )
-    WinlatorThemeType.BLUE -> ThemePreviewColors(
-        background = Color(0xFF050A12), surface = Color(0xFF101B2B),
-        accent = Color(0xFF82B8FF), outline = Color(0xFF355174)
-    )
-    WinlatorThemeType.RED -> ThemePreviewColors(
-        background = Color(0xFF0C0607), surface = Color(0xFF211113),
-        accent = Color(0xFFFF8A8F), outline = Color(0xFF6E353A)
-    )
-    WinlatorThemeType.PURPLE -> ThemePreviewColors(
-        background = Color(0xFF0E0A13), surface = Color(0xFF241C2D),
-        accent = Color(0xFFD0BCFF), outline = Color(0xFF675A78)
+    WinlatorThemeType.RAINBOW -> ThemePreviewColors(
+        background = Color(0xFF0B0714), surface = Color(0xFF1C1230),
+        accent = Color(0xFFFF7AD9), outline = Color(0xFF6D5A9E)
     )
 }

@@ -298,7 +298,7 @@
     <style name="VerticalLine">
         <item name="android:layout_width">2dp</item>
         <item name="android:layout_height">match_parent</item>
-        <item name="android:background">#1F2B3A</item>
+        <item name="android:background">#2A2A2A</item>
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:layout_marginBottom">2dp</item>
         <item name="android:layout_marginLeft">4dp</item>
@@ -306,7 +306,7 @@
     </style>
 
     <style name="VerticalLine.Dark" parent="VerticalLine">
-        <item name="android:background">#1F2B3A</item>
+        <item name="android:background">#2A2A2A</item>
     </style>
 
     <style name="HorizontalLine">
@@ -939,7 +939,7 @@
         <style name="VerticalLine">
             <item name="android:layout_width">2dp</item>
             <item name="android:layout_height">match_parent</item>
-            <item name="android:background">#1F2B3A</item>
+            <item name="android:background">#2A2A2A</item>
             <item name="android:layout_marginTop">2dp</item>
             <item name="android:layout_marginBottom">2dp</item>
             <item name="android:layout_marginLeft">4dp</item>

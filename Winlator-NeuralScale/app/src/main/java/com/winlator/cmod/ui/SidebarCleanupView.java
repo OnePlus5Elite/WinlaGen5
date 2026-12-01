@@ -253,16 +253,14 @@ public class SidebarCleanupView extends View implements SharedPreferences.OnShar
 
     private void tuneNeutralRail(View root) {
         String theme = PreferenceManager.getDefaultSharedPreferences(
-                getContext().getApplicationContext()).getString("winlator_ui_theme", "black");
-        if (!"black".equals(theme) && !"amoled".equals(theme)) return;
+                getContext().getApplicationContext()).getString("winlator_ui_theme", "amoled");
+        if (!"amoled".equals(theme)) return;
 
         View rail = root.findViewById(R.id.IngameSidebarRail);
         if (rail == null) return;
 
-        int surface = resolveColor(R.attr.ingameSidebarSurface,
-                "amoled".equals(theme) ? 0xFF050505 : 0xFF121216);
-        int edge = resolveColor(R.attr.ingameSidebarSurfaceVariant,
-                "amoled".equals(theme) ? 0xFF0D0D0D : 0xFF1A1A20);
+        int surface = resolveColor(R.attr.ingameSidebarSurface, 0xFF050505);
+        int edge = resolveColor(R.attr.ingameSidebarSurfaceVariant, 0xFF0D0D0D);
 
         GradientDrawable background = new GradientDrawable();
         background.setShape(GradientDrawable.RECTANGLE);
