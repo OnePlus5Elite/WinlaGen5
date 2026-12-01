@@ -190,9 +190,9 @@ internal val WinlatorTypography = Typography(
 )
 
 internal val WinlatorShapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp), small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp), large = RoundedCornerShape(18.dp),
-    extraLarge = RoundedCornerShape(22.dp)
+    extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(18.dp), large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(30.dp)
 )
 
 @Composable
@@ -205,7 +205,11 @@ fun WinlatorTheme(content: @Composable () -> Unit) {
     ApplyLegacyChrome(colors)
     MaterialTheme(colorScheme = colors, typography = WinlatorTypography, shapes = WinlatorShapes) {
         Surface(
-            color = MaterialTheme.colorScheme.background,
+            color = if (theme == WinlatorThemeType.WHITE) {
+                MaterialTheme.colorScheme.background
+            } else {
+                MaterialTheme.colorScheme.background.copy(alpha = 0.82f)
+            },
             contentColor = MaterialTheme.colorScheme.onBackground
         ) {
             key(LocalConfiguration.current.locales.toLanguageTags()) { content() }
@@ -251,13 +255,12 @@ private fun ConfigureComposeHostFocus() {
 @Composable
 private fun HideSystemBars(theme: WinlatorThemeType) {
     val activity = LocalContext.current.findActivity()
-    val colors = winlatorColorScheme(theme)
     DisposableEffect(activity, theme) {
         val window = activity?.window
         if (window != null) {
             WindowCompat.setDecorFitsSystemWindows(window, false)
-            window.statusBarColor = colors.background.toArgb()
-            window.navigationBarColor = colors.background.toArgb()
+            window.statusBarColor = Color.Transparent.toArgb()
+            window.navigationBarColor = Color.Transparent.toArgb()
             val controller = WindowInsetsControllerCompat(window, window.decorView)
             controller.hide(WindowInsetsCompat.Type.systemBars())
             controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -274,21 +277,22 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
     val activity = LocalContext.current.findActivity()
     DisposableEffect(activity, colors) {
         activity?.let { host ->
-            val background = colors.background.toArgb()
-            val surface = colors.surface.toArgb()
+            val transparent = Color.Transparent.toArgb()
+            val glassSurface = colors.surface.copy(alpha = 0.72f).toArgb()
+            val glassPanel = colors.surface.copy(alpha = 0.84f).toArgb()
             val onSurface = colors.onSurface.toArgb()
 
-            host.window.decorView.setBackgroundColor(background)
+            host.window.decorView.setBackgroundColor(transparent)
             host.findViewById<DrawerLayout>(R.id.DrawerLayout)?.let { drawerLayout ->
-                drawerLayout.setBackgroundColor(background)
+                drawerLayout.setBackgroundColor(transparent)
                 if (drawerLayout.childCount > 0) {
-                    drawerLayout.getChildAt(0)?.setBackgroundColor(background)
+                    drawerLayout.getChildAt(0)?.setBackgroundColor(transparent)
                 }
             }
-            host.findViewById<View>(R.id.FLFragmentContainer)?.setBackgroundColor(background)
+            host.findViewById<View>(R.id.FLFragmentContainer)?.setBackgroundColor(transparent)
 
             val toolbar = host.findViewById<Toolbar>(R.id.Toolbar)
-            toolbar?.setBackgroundColor(surface)
+            toolbar?.setBackgroundColor(glassSurface)
             toolbar?.setTitleTextColor(onSurface)
             toolbar?.navigationIcon = toolbar?.navigationIcon?.mutate()?.apply { setTint(onSurface) }
             toolbar?.menu?.let { menu ->
@@ -305,14 +309,14 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
             val tint = ColorStateList(selectedStates, navColors)
 
             host.findViewById<BottomNavigationView>(R.id.BottomNavigation)?.let { bottom ->
-                ViewCompat.setBackgroundTintList(bottom, ColorStateList.valueOf(surface))
+                ViewCompat.setBackgroundTintList(bottom, ColorStateList.valueOf(glassSurface))
                 bottom.itemIconTintList = tint
                 bottom.itemTextColor = tint
                 bottom.itemRippleColor = ColorStateList.valueOf(colors.primary.copy(alpha = 0.14f).toArgb())
             }
 
             host.findViewById<NavigationView>(R.id.NavigationView)?.let { drawer ->
-                drawer.setBackgroundColor(surface)
+                drawer.setBackgroundColor(glassPanel)
                 drawer.itemIconTintList = tint
                 drawer.itemTextColor = ColorStateList.valueOf(onSurface)
             }

@@ -822,14 +822,15 @@ public final class Fsr4NpuManager {
         }
 
         // Override Wine DLL resolution:
-        //  - XeSS / FSR 2 / FSR 3 / FidelityFX 2.0 use =b,n so our WINEDLLPATH builtin bridges
-        //    override game-local copies without modifying game directories.
-        //  - _nvngx/nvngx are passive bridges for OptiPatcher-unlocked games (e.g. RDR2).
+        //  - XeSS / FSR 2 / FSR 3 / FidelityFX 2.0 and NGX core use =b,n so our WINEDLLPATH
+        //    builtin bridges override game-local copies without modifying game directories.
+        //  - nvngx_dlss must be included: modern games/Streamline load it directly and otherwise
+        //    pick their bundled NVIDIA runtime instead of our bridge.
         //  - nvapi64 is ONLY enabled when NVIDIA spoofing is explicitly turned ON.
         String overrides = "libxess=b,n;wl_xess_official=n;ffx_fsr3upscaler_x64=b,n;ffx_fsr2_api_x64=b,n;"
                 + "amd_fidelityfx_vk=b,n;amd_fidelityfx_dx12=b,n;"
                 + "amd_fidelityfx_upscaler_vk=b,n;amd_fidelityfx_upscaler_dx12=b,n;"
-                + "amd_fidelityfx_loader_dx12=b,n;nvngx=n,b;_nvngx=n,b";
+                + "amd_fidelityfx_loader_dx12=b,n;nvngx=b,n;_nvngx=b,n;nvngx_dlss=b,n";
         if (wantDlss) {
             overrides += ";nvapi64=n,b";
         }
@@ -1084,7 +1085,7 @@ public final class Fsr4NpuManager {
             "Wine builtin DLL\0".getBytes(StandardCharsets.US_ASCII);
 
     /**
-     * Stages Wine-builtin-stamped copies of our XeSS / FSR 2 / FSR 3 / FidelityFX bridge DLLs
+     * Stages Wine-builtin-stamped copies of our XeSS / FSR / FidelityFX / NGX bridge DLLs
      * into <imageFs>/usr/lib/fsr4_builtin/{x86_64-windows,aarch64-windows,.}/ so WINEDLLPATH +
      * WINEDLLOVERRIDES="<dll>=b,n" overrides game-local copies without editing game folders.
      */
@@ -1098,23 +1099,26 @@ public final class Fsr4NpuManager {
         for (File d : archDirs) d.mkdirs();
 
         AssetManager am = context.getAssets();
-        for (String dll : XESS_FSR_BRIDGE_DLLS) {
-            byte[] peBytes = readAssetBytes(am, "fsr4_bridge/" + dll);
-            if (peBytes == null || peBytes.length < 0x80) continue;
-            if (peBytes[0] == 'M' && peBytes[1] == 'Z') {
-                int eLfanew = (peBytes[0x3C] & 0xFF)
-                        | ((peBytes[0x3D] & 0xFF) << 8)
-                        | ((peBytes[0x3E] & 0xFF) << 16)
-                        | ((peBytes[0x3F] & 0xFF) << 24);
-                if (eLfanew >= 0x40 + WINE_BUILTIN_SIG.length && eLfanew < peBytes.length) {
-                    System.arraycopy(WINE_BUILTIN_SIG, 0, peBytes, 0x40, WINE_BUILTIN_SIG.length);
-                }
-            }
-            for (File d : archDirs) {
-                writeBytesAtomic(peBytes, new File(d, dll));
+        for (String dll : XESS_FSR_BRIDGE_DLLS) stageBuiltinOverrideDll(am, dll, archDirs);
+        for (String dll : NGX_CORE_BRIDGE_DLLS) stageBuiltinOverrideDll(am, dll, archDirs);
+        return root;
+    }
+
+    private static void stageBuiltinOverrideDll(AssetManager am, String dll, File[] archDirs) {
+        byte[] peBytes = readAssetBytes(am, "fsr4_bridge/" + dll);
+        if (peBytes == null || peBytes.length < 0x80) return;
+        if (peBytes[0] == 'M' && peBytes[1] == 'Z') {
+            int eLfanew = (peBytes[0x3C] & 0xFF)
+                    | ((peBytes[0x3D] & 0xFF) << 8)
+                    | ((peBytes[0x3E] & 0xFF) << 16)
+                    | ((peBytes[0x3F] & 0xFF) << 24);
+            if (eLfanew >= 0x40 + WINE_BUILTIN_SIG.length && eLfanew < peBytes.length) {
+                System.arraycopy(WINE_BUILTIN_SIG, 0, peBytes, 0x40, WINE_BUILTIN_SIG.length);
             }
         }
-        return root;
+        for (File d : archDirs) {
+            writeBytesAtomic(peBytes, new File(d, dll));
+        }
     }
 
     private static byte[] readAssetBytes(AssetManager am, String assetPath) {

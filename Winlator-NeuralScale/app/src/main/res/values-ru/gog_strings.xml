@@ -1,6 +1,6 @@
 <resources>
     <string name="gog_library_subtitle">Ваша библиотека GOG на Ludashi</string>
-    <string name="gog_sign_in">Зарегистрируйтесь на GOG</string>
+    <string name="gog_sign_in">Войти в GOG</string>
     <string name="gog_sign_out">Выйти из GOG</string>
     <string name="gog_games">Игры</string>
     <string name="gog_installed">Установлено</string>
@@ -24,7 +24,7 @@
     <string name="gog_all_stores">Все магазины</string>
     <string name="gog_local_games">Местные игры</string>
     <string name="gog_manage_stores">Управление магазинами</string>
-    <string name="gog_store_help">Зарегистрируйтесь, просматривайте свою библиотеку и устанавливайте DRM-свободные игры Windows.</string>
+    <string name="gog_store_help">Войдите, просматривайте библиотеку и устанавливайте игры Windows без DRM.</string>
     <string name="gog_integration">GOG интеграция</string>
     <string name="gog_integration_disabled">Интеграционная инвалидность</string>
     <string name="gog_store_settings">Настройки хранения</string>

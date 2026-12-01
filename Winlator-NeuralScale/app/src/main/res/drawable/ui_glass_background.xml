@@ -1,5 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape android:shape="rectangle"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:startColor="#2b4468" android:centerColor="#101b2c" android:endColor="#05080e" android:angle="270.0" android:type="radial" android:centerX="0.5" android:centerY="0.08" android:gradientRadius="900.0dp" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270.0"
+                android:centerColor="#0B1220"
+                android:endColor="#05070B"
+                android:startColor="#070A11"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#1A1B2A44"
+                android:centerX="0.18"
+                android:centerY="0.0"
+                android:endColor="#00000000"
+                android:gradientRadius="820.0dp"
+                android:startColor="#59335F8F"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#0D1B3A66"
+                android:centerX="0.86"
+                android:centerY="0.16"
+                android:endColor="#00000000"
+                android:gradientRadius="640.0dp"
+                android:startColor="#332E7CFF"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270.0"
+                android:centerColor="#00FFFFFF"
+                android:endColor="#00000000"
+                android:startColor="#18FFFFFF"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

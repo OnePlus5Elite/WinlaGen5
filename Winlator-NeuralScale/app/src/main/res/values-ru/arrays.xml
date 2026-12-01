@@ -43,12 +43,12 @@
         <item>DXVK+VKD3D</item>
     </string-array>
     <string-array name="fsr4_npu_mode_entries">
-        <item>Off (Normal Device)</item>
-        <item>XeSS / FSR 2 / FSR 3 -> FSR 4 (No GPU Spoof)</item>
-        <item>DLSS + XeSS + FSR -> FSR 4 (NVIDIA RTX Spoof)</item>
-        <item>Auto (DLSS + XeSS + FSR -> NPU, RTX Spoof)</item>
-        <item>Native FSR 4 + XeSS/FSR (RDNA 4 Spoof)</item>
-        <item>Ultra Performance (3x NPU, RTX Spoof)</item>
+        <item>Выкл. (обычное устройство)</item>
+        <item>XeSS / FSR 2 / FSR 3 → FSR 4 (без подмены GPU)</item>
+        <item>DLSS + XeSS + FSR → FSR 4 (подмена NVIDIA RTX)</item>
+        <item>Авто (DLSS + XeSS + FSR → NPU, подмена RTX)</item>
+        <item>Нативный FSR 4 + XeSS/FSR (подмена RDNA 4)</item>
+        <item>Ultra Performance (3× NPU, подмена RTX)</item>
     </string-array>
     <string-array name="fsr4_npu_mode_values">
         <item>off</item>

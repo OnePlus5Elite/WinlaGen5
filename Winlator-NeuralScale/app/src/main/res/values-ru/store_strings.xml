@@ -1,6 +1,6 @@
 <resources>
     <string name="store_library_subtitle">Ваша библиотека %1$s на Ludashi</string>
-    <string name="store_sign_in">Зарегистрируйтесь на %1$s</string>
+    <string name="store_sign_in">Войти в %1$s</string>
     <string name="store_sign_out">Выйти из %1$s</string>
     <string name="store_add">Добавить</string>
     <string name="store_empty">Ваша библиотека пуста. Найдите игры в \"Открыть\" или обновьте свои покупки.</string>
@@ -48,6 +48,6 @@
     <string name="store_apply">Применить</string>
     <string name="store_add_library">Добавить в библиотеку</string>
     <string name="store_get_game">Получить игру на itch.io</string>
-    <string name="store_itch_search_login">Зарегистрируйтесь со своим ключом к поиску игр.</string>
+    <string name="store_itch_search_login">Войдите с помощью API-ключа itch.io для поиска игр.</string>
     <string name="store_remove_library">Удалить из библиотеки</string>
 </resources>

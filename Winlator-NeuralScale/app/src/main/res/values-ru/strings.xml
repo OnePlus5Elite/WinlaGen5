@@ -197,16 +197,16 @@
         <i><b>VKD3D</b></i> — слой перевода API Direct3D 12 в Vulkan.<br /><br />
         <i><b>CNC DDraw</b></i> — реализация DirectDraw для лучшей совместимости с классическими играми.
     ]]></string>
-    <string name="fsr4_npu">ФСР 4 (НПУ с шестиугольным углом)</string>
+    <string name="fsr4_npu">FSR 4 (Hexagon NPU)</string>
     <string name="box64_env_var_help__dynarec_safeflags"><![CDATA[
         Обработка флагов для инструкций CALL/RET<br /><br />
         <b>0</b> : Считать, что CALL/RET никогда не нуждались во флагах (быстрее, нестабильно)<br />
         <b>1</b> : Большинство RET нуждаются во флагах, большинство CALL — нет<br />
         <b>2</b> : Все CALL/RET нуждаются во флагах (медленнее)
     ]]></string>
-    <string name="box64_env_var_help__dynarec_fastnan">Порождение -НАН как на x86</string>
-    <string name="box64_env_var_help__dynarec_fastround">Производство точного закругления x86</string>
-    <string name="box64_env_var_help__dynarec_x87double">Использование Float/Double для эмуляции x87</string>
+    <string name="box64_env_var_help__dynarec_fastnan">Генерировать NaN как на x86</string>
+    <string name="box64_env_var_help__dynarec_fastround">Использовать точное округление x86</string>
+    <string name="box64_env_var_help__dynarec_x87double">Использовать Float/Double для эмуляции x87</string>
     <string name="box64_env_var_help__dynarec_bigblock"><![CDATA[
         Сборка Dynarec BigBlock<br /><br />
         <b>0</b> : Не пытаться строить блок максимально большим<br />
@@ -257,25 +257,25 @@
         Реализованы AVX и AVX2, а также расширения BMI1, BMI2, ADX, FMA, F16C и RDRAND!<br /><br />
         <b>0</b> : Отключить расширение AVX<br />
         <b>1</b> : Включить расширения AVX, BMI1, F16C и VAES.<br />
-        <b>2</b> : Всё из пункта 1 плюс AVX2, BMI2, FMA, ADX, VPCLMULQDQ и RDRAND.<br />\
+        <b>2</b> : Всё из пункта 1 плюс AVX2, BMI2, FMA, ADX, VPCLMULQDQ и RDRAND.<br />
     ]]></string>
-    <string name="box64_env_var_help__maxcpu">Максимальное количество процессоров, представленных в программы по Box64</string>
-    <string name="box64_env_var_help__unityplayer">Выявление UnityPlayer.DLL и применение настроек strongmem</string>
-    <string name="box64_env_var_help__mmap32">Навязывать каждое распределение памяти в 32-битных адресных пространствах</string>
-    <string name="fexcore_env_var_help__tsoenabled">Включает IR-операции ОСТ (требованные для многопроводных приложений).</string>
-    <string name="fexcore_env_var_help__vectortsoenabled">Приключает к атомной нагрузке вектора/хранилищу, когда TSO включен.</string>
-    <string name="fexcore_env_var_help__halfbarriertsoenabled">Использует атомные частицы полубарьеров для несовместимых нагрузок/хранилищ в рамках ОПС.</string>
-    <string name="fexcore_env_var_help__memcpysettsoenabled">Сделает REP MOVS / REP STOS атомным при ТСО.</string>
-    <string name="fexcore_env_var_help__multiblock">Это позволяет создавать многоблокированный код. Это может привести к длительной компиляции JIT и заиканию.</string>
-    <string name="fexcore_env_var_help__hostfeatures">Контроль CPU имеет функцию принуждения.</string>
-    <string name="fexcore_env_var_help__smalltscscale">Степень TSC на низкочастотных системах.</string>
-    <string name="fexcore_env_var_help__smc_checks">Проверка саморедактирующего кода.</string>
-    <string name="fexcore_env_var_help__volatilemetadata">использует метаданные из PE-файлов для ОПС, когда они доступны.</string>
-    <string name="fexcore_env_var_help__monohacks">Специальные блокировки SMC + JIT для обнаружения Mono.</string>
-    <string name="fexcore_env_var_help__hidehypervisorbit">Скрывает бит гипервизора CPUID (полезный для приложений, которые с ним сбиваются).</string>
-    <string name="fexcore_env_var_help__disablel2cache">Отключает FEXCore JIT L2 cache search, сохраняет память, но вводит заигрывание.</string>
-    <string name="fexcore_env_var_help__dynamicl1cache">Сдвиги FEXCore JIT L1 кэши для динамического размера, сохранение памяти, но введение заигрывания.</string>
-    <string name="fexcore_env_var_help__x87reducedprecision">Эмулирует плавучую точку X87 с использованием 64-битной точности. Это уменьшает точность эмуляции и может привести к ошибкам рендеринга.</string>
+    <string name="box64_env_var_help__maxcpu">Максимальное количество CPU, видимых программам через Box64</string>
+    <string name="box64_env_var_help__unityplayer">Определять UnityPlayer.DLL и применять настройки strongmem</string>
+    <string name="box64_env_var_help__mmap32">Принудительно размещать все выделения памяти в 32-битном адресном пространстве</string>
+    <string name="fexcore_env_var_help__tsoenabled">Включает IR-операции TSO (нужны для многопоточных приложений).</string>
+    <string name="fexcore_env_var_help__vectortsoenabled">Делает векторные загрузки и сохранения атомарными при включённом TSO.</string>
+    <string name="fexcore_env_var_help__halfbarriertsoenabled">Использует атомарные полубарьеры для несовместимых загрузок и сохранений в рамках TSO.</string>
+    <string name="fexcore_env_var_help__memcpysettsoenabled">Делает REP MOVS / REP STOS атомарными при TSO.</string>
+    <string name="fexcore_env_var_help__multiblock">Позволяет создавать многоблочный код. Это может увеличить время JIT-компиляции и вызвать заикание.</string>
+    <string name="fexcore_env_var_help__hostfeatures">Управляет принудительным включением функций CPU.</string>
+    <string name="fexcore_env_var_help__smalltscscale">Масштаб TSC на низкочастотных системах.</string>
+    <string name="fexcore_env_var_help__smc_checks">Проверять самоизменяющийся код.</string>
+    <string name="fexcore_env_var_help__volatilemetadata">Использует метаданные из PE-файлов для TSO, когда они доступны.</string>
+    <string name="fexcore_env_var_help__monohacks">Специальные обходы SMC + JIT для обнаружения Mono.</string>
+    <string name="fexcore_env_var_help__hidehypervisorbit">Скрывает бит гипервизора в CPUID (полезно для приложений, которые на него реагируют).</string>
+    <string name="fexcore_env_var_help__disablel2cache">Отключает поиск в кэше L2 FEXCore JIT; экономит память, но вызывает заикание.</string>
+    <string name="fexcore_env_var_help__dynamicl1cache">Динамически изменяет размер кэша L1 FEXCore JIT; экономит память, но вызывает заикание.</string>
+    <string name="fexcore_env_var_help__x87reducedprecision">Эмулирует x87 с плавающей точкой с 64-битной точностью. Это снижает точность эмуляции и может вызвать ошибки рендеринга.</string>
     <string name="columns">Столбцы</string>
     <string name="directinput_mapper_type">Тип маппера DirectInput</string>
     <string name="desktop">Рабочий стол</string>
@@ -701,64 +701,64 @@
     <string name="video_decoder_compatibility_note">Доступные бэкенды зависят от сборки Wine/Proton. FFmpeg требует поддержки переключения winedmo.</string>
     <string name="steam_cloud_saves">Steam Cloud</string>
     <string name="steam_cloud_conflict">Конфликт сохранений</string>
-    <string name="steam_cloud_conflict_help">Местные и Steam облачные сбережения отличаются. Выберите, какую копию сохранить. Возвращение отменяет синхронизацию и оставляет обе копии нетронутыми.</string>
-    <string name="steam_cloud_use_remote">Использовать Steam Cloud</string>
+    <string name="steam_cloud_conflict_help">Локальные и облачные сохранения Steam различаются. Выберите, какую копию сохранить. «Назад» отменяет синхронизацию и оставляет обе копии без изменений.</string>
+    <string name="steam_cloud_use_remote">Использовать облачное сохранение</string>
     <string name="steam_cloud_keep_local">Оставить локальное</string>
-    <string name="steam_cloud_failed">Steam Облака не смогла завершить синхронизацию. Игра не была запущена, чтобы защитить ваши сбережения. Возвращайтесь на страницу игры, чтобы попробовать снова или выбрать Offline.</string>
-    <string name="steam_cloud_synced">Последнее синхронизирование: %1$s</string>
+    <string name="steam_cloud_failed">Steam Cloud не удалось завершить синхронизацию. Игра не была запущена, чтобы защитить сохранения. Вернитесь на страницу игры, чтобы повторить попытку или выбрать офлайн-режим.</string>
+    <string name="steam_cloud_synced">Последняя синхронизация: %1$s</string>
     <string name="steam_cloud_disabled">Steam Cloud недоступна или отключена для этой игры/аккаунта.</string>
-    <string name="steam_cloud_not_synced">Пока нет подтвержденной синхронизации.</string>
-    <string name="steam_cloud_pending">Синхронизация не завершена, локальные записи хранятся.</string>
-    <string name="steam_cloud_help">Steam Клиент загружает хранилища в облаке до запуска и загружает их после нормального выхода, для игр, которые поддерживают Steam Cloud. Местные резервные копии остаются отдельными. Offline/Goldberg может использовать различные папки сохранения и не загружает хранилища или достижения.</string>
-    <string name="steam_cloud_backup">Местные подкрепления</string>
-    <string name="steam_cloud_uploaded">Облачный загрузка подтверждена: %1$s</string>
-    <string name="steam_cloud_downloaded">Облачный загрузка подтверждена: %1$s</string>
+    <string name="steam_cloud_not_synced">Подтверждённой синхронизации пока нет.</string>
+    <string name="steam_cloud_pending">Синхронизация не завершена; локальные сохранения сохранены.</string>
+    <string name="steam_cloud_help">Клиент Steam загружает сохранения в облако перед запуском и отправляет их после корректного выхода для игр, поддерживающих Steam Cloud. Локальные резервные копии остаются отдельными. Offline/Goldberg может использовать другие папки сохранений и не загружает сохранения или достижения.</string>
+    <string name="steam_cloud_backup">Локальные резервные копии</string>
+    <string name="steam_cloud_uploaded">Загрузка в облако подтверждена: %1$s</string>
+    <string name="steam_cloud_downloaded">Скачивание из облака подтверждено: %1$s</string>
     <string name="steam_download_folder">Папка загрузок Steam</string>
     <string name="steam_choose_folder">Выбрать папку</string>
     <string name="steam_default_folder">Использовать по умолчанию</string>
-    <string name="steam_folder_help">Действующие игры и паузированные загрузки сохраняют свою оригинальную папку.</string>
-    <string name="steam_folder_unavailable">Выберите записываемый локальный папку. Облачные/документные провайдеры не являются выполняемыми файлосистемами путями.</string>
+    <string name="steam_folder_help">Запущенные игры и приостановленные загрузки сохраняют исходную папку.</string>
+    <string name="steam_folder_unavailable">Выберите локальную папку с правом записи. Облачные провайдеры и провайдеры документов не подходят для файловой системы.</string>
     <string name="steam_friends">Друзья</string>
-    <string name="steam_social_disabled">Включить друзья / чат в настройках магазина.</string>
-    <string name="steam_friends_empty">Подключение к Steam для загрузки друзей. В игровом чате требуется режим Steam Клиент.</string>
+    <string name="steam_social_disabled">Включить друзей и чат в настройках магазина.</string>
+    <string name="steam_friends_empty">Подключение к Steam для загрузки списка друзей. Для игрового чата нужен режим Steam-клиента.</string>
     <string name="steam_friend_ingame">В игре</string>
     <string name="steam_chat_you">Вы</string>
     <string name="steam_chat_message">Сообщение</string>
     <string name="steam_chat_send">Отправить</string>
     <string name="steam_achievement_notifications">Уведомления о достижениях в игре</string>
     <string name="steam_achievement_sync">Синхронизировать офлайн-достижения со Steam</string>
-    <string name="steam_achievement_sync_help">Оффлайн-отключения остаются локальными, если синхронизация не включена. Ожиданные отключения загружаются после возвращения в сеть; неудачные или отказанные обновления остаются в очереди. Онлайн-игры используют настоящий Steam API.</string>
+    <string name="steam_achievement_sync_help">Офлайн-достижения остаются локальными, пока не включена синхронизация. Ожидающие достижения загружаются после возвращения в сеть; неудачные или отклонённые обновления остаются в очереди. Онлайн-игры используют настоящий Steam API.</string>
     <string name="steam_play_setup">Запуск игры</string>
     <string name="steam_cloud_sync_now">Синхронизировать Steam Cloud сейчас</string>
     <string name="steam_cloud_manual_help">Ручная синхронизация использует сессию Steam без Wine.</string>
-    <string name="steam_native_cloud_help">Синхронизация теперь передает сбережения через сессию Android Steam, без Wine. Существующие контейнеры Windows обеспечивают пути сбережения.</string>
+    <string name="steam_native_cloud_help">Синхронизация теперь передаёт сохранения через сессию Steam для Android, без Wine. Существующие контейнеры Windows задают пути сохранений.</string>
     <string name="steam_native_cloud_checking">Проверка Steam Cloud…</string>
-    <string name="steam_native_cloud_files">%1$d сохранить файлы; %2$d конфликты.</string>
+    <string name="steam_native_cloud_files">Файлов сохранений: %1$d; конфликтов: %2$d.</string>
     <string name="steam_native_cloud_done">Синхронизация подтверждена. Предыдущие локальные копии: %1$s</string>
-    <string name="steam_native_cloud_busy">Подождите, пока завершится синхронизация облака.</string>
+    <string name="steam_native_cloud_busy">Дождитесь завершения синхронизации облака.</string>
     <string name="steam_download_verifying">Проверка файлов…</string>
     <string name="steam_download_estimating">Оценка…</string>
-    <string name="steam_download_timing">%1$s MiB/s · Остаток: %2$s</string>
+    <string name="steam_download_timing">%1$s MiB/s · Осталось: %2$s</string>
     <string name="ui_component_uninstall_failed">Не удалось удалить этот компонент.</string>
     <string name="steam_cloud_download_action">Скачать из Steam Cloud</string>
     <string name="steam_cloud_upload_action">Загрузить локальное сохранение</string>
     <string name="steam_cloud_transfer_done">Перенос завершён</string>
-    <string name="steam_cloud_files_found">%1$d хранить файлы в облаке</string>
+    <string name="steam_cloud_files_found">Файлов сохранений в облаке: %1$d</string>
     <string name="steam_cloud_save_date">Дата сохранения: %1$s</string>
     <string name="steam_cloud_date_unknown">Дата сохранения недоступна</string>
-    <string name="steam_cloud_remote_label">Сбережение в облаке</string>
-    <string name="steam_cloud_local_label">Местное сохранение</string>
-    <string name="steam_cloud_no_remote">Никаких облаков не найдено</string>
-    <string name="steam_cloud_no_local">Никаких местных спасателей не найдено</string>
+    <string name="steam_cloud_remote_label">Облачное сохранение</string>
+    <string name="steam_cloud_local_label">Локальное сохранение</string>
+    <string name="steam_cloud_no_remote">Облачных сохранений не найдено</string>
+    <string name="steam_cloud_no_local">Локальных сохранений не найдено</string>
     <string name="steam_cloud_last_saved">Последнее сохранение: %1$s</string>
     <string name="steam_cloud_retry">Повторить</string>
-    <string name="steam_mode_downloading">Загружаю компонент вне интернета...</string>
-    <string name="steam_mode_verifying">Проверяю компонент офлайн...</string>
-    <string name="steam_mode_extracting">Выводы компонентов...</string>
-    <string name="steam_mode_preparing">Подготавливаю режим отключения...</string>
-    <string name="steam_mode_client">Подготавливаю клиента...</string>
-    <string name="steam_cloud_client_fallback">Если хранилище в облаке не может быть загружено, запустите игру с помощью Steam клиента, чтобы восстановить его.</string>
-    <string name="steam_cloud_pending_files">%1$d файлы для передачи</string>
+    <string name="steam_mode_downloading">Загрузка компонента в офлайн-режиме…</string>
+    <string name="steam_mode_verifying">Проверка компонента в офлайн-режиме…</string>
+    <string name="steam_mode_extracting">Распаковка компонентов…</string>
+    <string name="steam_mode_preparing">Подготовка офлайн-режима…</string>
+    <string name="steam_mode_client">Подготовка клиента…</string>
+    <string name="steam_cloud_client_fallback">Если облачное сохранение не удаётся загрузить, запустите игру через Steam-клиент, чтобы восстановить его.</string>
+    <string name="steam_cloud_pending_files">Файлов для передачи: %1$d</string>
     <string name="steam_cloud_already_updated">Сбережения уже актуальны</string>
     <string name="steam_cloud_apply_download">Загрузить и применить</string>
     <string name="steam_cloud_confirm_upload">Загрузка в Steam Cloud</string>
@@ -770,23 +770,23 @@
     <string name="steam_store_media">Медиа</string>
     <string name="steam_store_no_data">Подробности игры отсутствуют</string>
     <string name="steam_store_no_dlc">Нет информации о DLC</string>
-    <string name="steam_store_dlc_count">%1$d записи DLC</string>
-    <string name="steam_store_cloud_setup">Установка и конфигурация игрового контейнера для передачи облачных сбережений.</string>
-    <string name="steam_store_no_media">Нет средств массовой информации</string>
+    <string name="steam_store_dlc_count">Записей DLC: %1$d</string>
+    <string name="steam_store_cloud_setup">Установка и настройка игрового контейнера для передачи облачных сохранений.</string>
+    <string name="steam_store_no_media">Нет медиафайлов</string>
     <string name="steam_store_videos">Видео</string>
     <string name="steam_store_game_size">Размер: %1$s</string>
-    <string name="steam_store_size_unknown">Недоступная</string>
+    <string name="steam_store_size_unknown">Неизвестно</string>
     <string name="steam_store_version">Версия</string>
     <string name="steam_store_language">Язык</string>
     <string name="steam_store_apply_options">Скачать выбранную версию/язык</string>
     <string name="steam_download_cancel_delete">Отменить и удалить</string>
     <string name="steam_download_cancel_confirm">Удалить все частично загруженные игровые файлы?</string>
     <string name="ui_frame_generation_engine">Движок генерации кадров</string>
-    <string name="sidebar_frame_generation_switch_failed">Не мог заменить двигатели генерации кадров.</string>
+    <string name="sidebar_frame_generation_switch_failed">Не удалось переключить движок генерации кадров.</string>
     <string name="ui_enable_wfg_frame_generation">Включить генерацию кадров WFG</string>
-    <string name="steam_cloud_launch_failed">Steam Облака не смогла завершить синхронизацию. Перепробуйте или начните с локальных сохранений. Начав без синхронизации, автоматические загрузки запуска пропускаются для этой сессии.</string>
+    <string name="steam_cloud_launch_failed">Steam Cloud не удалось завершить синхронизацию. Повторите попытку или начните с локальными сохранениями. При запуске без синхронизации автоматические загрузки пропускаются для этой сессии.</string>
     <string name="steam_cloud_launch_continue">Начать без синхронизации</string>
-    <string name="steam_cloud_launch_retry">Попробуй еще раз.</string>
+    <string name="steam_cloud_launch_retry">Повторить</string>
     <string name="steam_cloud_launch_cancel">Отменить запуск</string>
     <string name="ui_lossless_dxbc_translation_failed">Не удалось преобразовать шейдеры DXBC в этой DLL. Предыдущий кэш LSFG сохранён.</string>
     <string name="storage_backup">Резервное копирование</string>

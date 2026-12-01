@@ -126,21 +126,27 @@ static const char *wl_basename_a(const char *path) {
     return last;
 }
 
-// Matches nvngx.dll or _nvngx.dll (and NOT nvngx_dlss.dll / nvngx_dlssg.dll / nvngx_dlssd.dll)
+// Matches nvngx.dll, _nvngx.dll and the split nvngx_dlss.dll runtime used by modern
+// DLSS/Streamline titles. Frame-generation (nvngx_dlssg) and ray-reconstruction
+// (nvngx_dlssd) runtimes are intentionally left alone because our bridge reports them unsupported.
 static int wl_is_nvngx_core_w(const WCHAR *path) {
     const WCHAR *base = wl_basename_w(path);
     return _wcsicmp(base, L"nvngx.dll") == 0 ||
            _wcsicmp(base, L"_nvngx.dll") == 0 ||
+           _wcsicmp(base, L"nvngx_dlss.dll") == 0 ||
            _wcsicmp(base, L"nvngx") == 0 ||
-           _wcsicmp(base, L"_nvngx") == 0;
+           _wcsicmp(base, L"_nvngx") == 0 ||
+           _wcsicmp(base, L"nvngx_dlss") == 0;
 }
 
 static int wl_is_nvngx_core_a(const char *path) {
     const char *base = wl_basename_a(path);
     return _stricmp(base, "nvngx.dll") == 0 ||
            _stricmp(base, "_nvngx.dll") == 0 ||
+           _stricmp(base, "nvngx_dlss.dll") == 0 ||
            _stricmp(base, "nvngx") == 0 ||
-           _stricmp(base, "_nvngx") == 0;
+           _stricmp(base, "_nvngx") == 0 ||
+           _stricmp(base, "nvngx_dlss") == 0;
 }
 
 static int wl_is_sig_target_w(const WCHAR *path) {
@@ -440,6 +446,7 @@ static int wl_should_skip_module(HMODULE mod) {
         _wcsicmp(base, L"nvapi64.dll") == 0 ||
         _wcsicmp(base, L"_nvngx.dll") == 0 ||
         _wcsicmp(base, L"nvngx.dll") == 0 ||
+        _wcsicmp(base, L"nvngx_dlss.dll") == 0 ||
         _wcsicmp(base, L"dxgi.dll") == 0 ||
         _wcsicmp(base, L"d3d12.dll") == 0 ||
         _wcsicmp(base, L"d3d12core.dll") == 0 ||
