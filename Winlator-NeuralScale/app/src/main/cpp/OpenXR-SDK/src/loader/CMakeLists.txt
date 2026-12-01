@@ -489,7 +489,7 @@ elseif(ANDROID AND INSTALL_TO_ARCHITECTURE_PREFIXES)
     )
 
     configure_file(
-        AndroidManifest.xml.in
+        openxr-loader-manifest.xml.in
         "${CMAKE_CURRENT_BINARY_DIR}/AndroidManifest.xml"
     )
     install(

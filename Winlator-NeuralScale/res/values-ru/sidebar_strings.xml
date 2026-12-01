@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="sidebar_fps_limiter">"Ограничитель FPS"</string>
+  <string name="sidebar_lsfg_frame_generation">"Генерация кадров LSFG"</string>
+  <string name="sidebar_generation_mode">"Режим генерации"</string>
+  <string name="sidebar_quality_preset">"Предустановка качества"</string>
+  <string name="sidebar_super_resolution">"Суперразрешение"</string>
+  <string name="sidebar_upscaler_mode">"Режим масштабирования"</string>
+  <string name="sidebar_post_effect">"Постэффект"</string>
+  <string name="sidebar_effect">"Эффект"</string>
+  <string name="sidebar_strength">"Сила"</string>
+  <string name="sidebar_save_preset">"Сохранить предустановку"</string>
+  <string name="sidebar_picture_in_picture">"Картинка в картинке"</string>
+  <string name="sidebar_soft_stretch">"Мягкое растяжение"</string>
+  <string name="sidebar_controls">"Управление"</string>
+  <string name="sidebar_touch_controls_opacity">"Прозрачность сенсорного управления"</string>
+  <string name="sidebar_show_keyboard">"Показать клавиатуру"</string>
+  <string name="sidebar_enable_hud">"Включить HUD"</string>
+  <string name="sidebar_style">"Стиль"</string>
+  <string name="sidebar_hud_metrics">"Метрики HUD"</string>
+  <string name="sidebar_batt_temp">"Батарея/темп."</string>
+  <string name="sidebar_hud_size">"Размер HUD"</string>
+  <string name="sidebar_hud_opacity">"Прозрачность HUD"</string>
+  <string name="sidebar_reset_hud">"Сбросить HUD"</string>
+  <string name="sidebar_show_logs">"Показать логи"</string>
+  <string name="sidebar_new_task">"+ Новая задача"</string>
+  <string name="sidebar_fit">"По размеру"</string>
+  <string name="sidebar_stretch">"Растянуть"</string>
+  <string name="sidebar_integer_scaling">"Целочисленное"</string>
+  <string name="sidebar_fps_limit">"Ограничение FPS"</string>
+  <string name="sidebar_enter_custom_fps">"Введите свой FPS"</string>
+  <string name="sidebar_automatic_display">"Автоматически (дисплей)"</string>
+  <string name="sidebar_adaptive_1_d_fps">"Адаптивно %1$d FPS"</string>
+  <string name="sidebar_preset_saved">"Предустановка сохранена"</string>
+  <string name="sidebar_native_x11_vulkan">"X++"</string>
+  <string name="sidebar_starting">"Запуск"</string>
+  <string name="sidebar_1_s_active">"%1$s активно"</string>
+  <string name="sidebar_upscaler">"Масштабирование"</string>
+  <string name="sidebar_unavailable">"Недоступно"</string>
+  <string name="sidebar_not_applicable">"Не применимо"</string>
+  <string name="sidebar_active">"Активно"</string>
+  <string name="sidebar_not_detected">"Не обнаружено"</string>
+  <string name="sidebar_off_1_s">"Выкл. · %1$s"</string>
+  <string name="sidebar_off_dll_mode">"Выкл. · режим DLL"</string>
+  <string name="sidebar_processes_1_d">"Процессы: %1$d"</string>
+<string name="sidebar_adaptive_60_fps">"Адаптивно 60 FPS"</string><string name="sidebar_adaptive_90_fps">"Адаптивно 90 FPS"</string><string name="sidebar_adaptive_120_fps">"Адаптивно 120 FPS"</string><string name="sidebar_adaptive_144_fps">"Адаптивно 144 FPS"</string><string name="sidebar_adaptive_165_fps">"Адаптивно 165 FPS"</string><string name="sidebar_disabled_profile">"Отключено"</string></resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="IngameSidebarTheme_Amoled">
+        <item name="ingameSidebarBackground">#000000</item>
+        <item name="ingameSidebarSurface">#050505</item>
+        <item name="ingameSidebarSurfaceVariant">#0d0d0d</item>
+        <item name="ingameSidebarOnSurface">#f5f5f5</item>
+        <item name="ingameSidebarOnSurfaceVariant">#a3a3a3</item>
+        <item name="ingameSidebarPrimary">#ffffff</item>
+        <item name="ingameSidebarPrimaryContainer">#1c1c1c</item>
+        <item name="ingameSidebarOutline">#2a2a2a</item>
+        <item name="android:textColorPrimary">#f5f5f5</item>
+        <item name="android:textColorSecondary">#a3a3a3</item>
+        <item name="android:colorAccent">#ffffff</item>
+        <item name="colorAccent">#ffffff</item>
+        <item name="colorControlNormal">#a3a3a3</item>
+        <item name="colorControlActivated">#ffffff</item>
+    </style>
+
+    <style name="IngameSidebarTheme_Rainbow">
+        <item name="ingameSidebarBackground">#0b0714</item>
+        <item name="ingameSidebarSurface">#171026</item>
+        <item name="ingameSidebarSurfaceVariant">#241a3b</item>
+        <item name="ingameSidebarOnSurface">#fbf7ff</item>
+        <item name="ingameSidebarOnSurfaceVariant">#cbb8e8</item>
+        <item name="ingameSidebarPrimary">#ff7ad9</item>
+        <item name="ingameSidebarPrimaryContainer">#3a1f53</item>
+        <item name="ingameSidebarOutline">#8868ad</item>
+        <item name="android:textColorPrimary">#fbf7ff</item>
+        <item name="android:textColorSecondary">#cbb8e8</item>
+        <item name="android:colorAccent">#ff7ad9</item>
+        <item name="colorAccent">#ff7ad9</item>
+        <item name="colorControlNormal">#cbb8e8</item>
+        <item name="colorControlActivated">#ff7ad9</item>
+    </style>
+</resources>

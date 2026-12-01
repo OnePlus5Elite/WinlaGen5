@@ -1,0 +1,33 @@
+<resources>
+    <string name="gog_library_subtitle">Ваша библиотека GOG на Ludashi</string>
+    <string name="gog_sign_in">Войти в GOG</string>
+    <string name="gog_sign_out">Выйти из GOG</string>
+    <string name="gog_games">Игры</string>
+    <string name="gog_installed">Установлено</string>
+    <string name="gog_not_installed">Не установлен</string>
+    <string name="gog_search">Игры поиска</string>
+    <string name="gog_empty_library">Нет игр, подпишитесь или обновляйте свою библиотеку.</string>
+    <string name="gog_no_downloads">Никаких активных загрузок GOG</string>
+    <string name="gog_preparing">Подготавливаю загрузку...</string>
+    <string name="gog_downloading">Загружаю...</string>
+    <string name="gog_extracting">Установка...</string>
+    <string name="gog_no_windows_installer">Для этой игры нет установки Windows.</string>
+    <string name="gog_installer">Язык и версия установки</string>
+    <string name="gog_choose_container">Выберите контейнер</string>
+    <string name="gog_choose_executable">Выберите исполняемый игрок</string>
+    <string name="gog_install_help">Загружает Windows офлайн-инсталлятор и устанавливает игру в выбранном контейнере. Некоторые игры нуждаются в дополнительных компонентах или ручной конфигурации.</string>
+    <string name="gog_shortcut_settings">Настройки скортинок</string>
+    <string name="gog_toggle_favorite">Изменить любимый</string>
+    <string name="gog_download_install">Загрузить и установить</string>
+    <string name="gog_play">Играть</string>
+    <string name="gog_uninstall_help">Удалить установленные игровые файлы и его сборы?</string>
+    <string name="gog_all_stores">Все магазины</string>
+    <string name="gog_local_games">Местные игры</string>
+    <string name="gog_manage_stores">Управление магазинами</string>
+    <string name="gog_store_help">Войдите, просматривайте библиотеку и устанавливайте игры Windows без DRM.</string>
+    <string name="gog_integration">GOG интеграция</string>
+    <string name="gog_integration_disabled">Интеграционная инвалидность</string>
+    <string name="gog_store_settings">Настройки хранения</string>
+    <string name="gog_settings_title">GOG настройки</string>
+    <string name="gog_steam_settings_title">Steam настройки</string>
+</resources>

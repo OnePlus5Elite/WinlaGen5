@@ -1,0 +1,36 @@
+<resources>
+    <string name="storage_title">Хранилище</string>
+    <string name="storage_summary">Игры, компоненты, контейнеры и временные файлы</string>
+    <string name="storage_busy">Закройте контейнеры и приостановите загрузки перед управлением хранилищем.</string>
+    <string name="storage_refresh">Проанализируйте еще раз .</string>
+    <string name="storage_calculating">Подсчёт использования хранилища…</string>
+    <string name="storage_used">Используется</string>
+    <string name="storage_managed">Файлы, управляемые Ludashi, включая зарегистрированные игры на внешнем хранилище.</string>
+    <string name="storage_available">%1$s свободный на внутреннем хранении</string>
+    <string name="storage_unreadable">Некоторые места не были прочитанными, их файлы не включены в эти общие цифры.</string>
+    <string name="storage_clear_cache">Очистить кэш · %1$s</string>
+    <string name="storage_manage_components">Управление компонентами</string>
+    <string name="storage_manage_containers">Управление контейнерами</string>
+    <string name="storage_app_details">Android настройки приложения</string>
+    <string name="storage_empty">Никаких файлов в этой категории.</string>
+    <string name="storage_remove_title">Снять выбранные файлы?</string>
+    <string name="storage_games">Игры</string>
+    <string name="storage_components">Компоненты</string>
+    <string name="storage_containers">Контейнеры</string>
+    <string name="storage_downloads">Загрузки и установки</string>
+    <string name="storage_cache">Кэширование</string>
+    <string name="storage_backups">Сохранить резервные копии</string>
+    <string name="storage_logs">Древницы</string>
+    <string name="storage_system">Файлы приложений и систем</string>
+    <string name="storage_other">Другие данные приложения</string>
+    <string name="storage_games_help">Зарегистрированные Steam, GOG и itch.io установки.</string>
+    <string name="storage_cache_help">Убирает временные файлы и сохраненные в кеше произведения искусства. Игры, компоненты и резервные копии сохраняются.</string>
+    <string name="storage_containers_help">Wine префиксы и локальные установки внутри контейнеров.</string>
+    <string name="storage_system_help">Ludashi, его родные библиотеки и базовое время запуска. Эти файлы необходимы для запуска приложения.</string>
+    <string name="storage_other_help">Информация об аккаунте, настройки, метаданные библиотеки и другие постоянные файлы приложений.</string>
+    <string name="storage_items_help">Проверьте файлы и их местонахождение, прежде чем удалить их.</string>
+    <string name="ludashi_download_channel">Ludashi загрузки</string>
+    <string name="ludashi_download_channel_help">Скачать прогресс для Steam, GOG и itch.io.</string>
+    <string name="ludashi_downloads">Ludashi загрузки</string>
+    <string name="ludashi_steam_session">Steam соединение активное</string>
+</resources>
