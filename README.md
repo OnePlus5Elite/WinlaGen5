@@ -1,3 +1,4 @@
+![Uploading 1364083.png…]()
 <p align="center">
   <img src="logo.png" alt="Winlator NeuralScale (Ludashi FSR 4 NPU & Multi-Upscaler Fork)" width="600">
 </p>
