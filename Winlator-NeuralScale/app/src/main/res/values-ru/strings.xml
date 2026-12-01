@@ -1,0 +1,822 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+    <!ENTITY TERMUX_PACKAGE_NAME "com.winlator">
+    <!ENTITY TERMUX_X11_APP_NAME "Winlator:X11">
+    ]>
+<resources>
+    <string name="app_name">WinlaGen5</string>
+    <string name="run">Запустить</string>
+    <string name="edit">Изменить</string>
+    <string name="remove">Удалить</string>
+    <string name="add">Добавить</string>
+    <string name="shortcuts">Ярлыки</string>
+    <string name="containers">Контейнеры</string>
+    <string name="input_controls">Элементы управления</string>
+    <string name="no_items_to_display">Нет элементов для отображения</string>
+    <string name="new_container">Создать новый контейнер</string>
+    <string name="edit_container">Изменить контейнер</string>
+    <string name="creating_container">Создание контейнера…</string>
+    <string name="removing_container">Удаление контейнера…</string>
+    <string name="duplicating_container">Дублирование контейнера…</string>
+    <string name="installing_system_files">Установка системных файлов…</string>
+    <string name="updating_system_files">Обновление системных файлов…</string>
+    <string name="starting_up">Запуск…</string>
+    <string name="remove_loading_bar_when_booting_games">Убирать полосу загрузки при запуске игр</string>
+    <string name="unable_to_install_system_files">Не удалось установить системные файлы</string>
+    <string name="keyboard">Клавиатура</string>
+    <string name="toggle_fullscreen">Переключить полноэкранный режим</string>
+    <string name="exit">Выход</string>
+    <string name="no_control_element_selected">Элемент управления не выбран</string>
+    <string name="scale">Масштаб</string>
+    <string name="aspect_ratio">Соотношение сторон</string>
+    <string name="shape">Форма</string>
+    <string name="type">Тип</string>
+    <string name="binding">Привязка</string>
+    <string name="binding_secondary">Дополнительная привязка</string>
+    <string name="binding_up">Привязка вверх</string>
+    <string name="binding_right">Привязка вправо</string>
+    <string name="binding_down">Привязка вниз</string>
+    <string name="binding_left">Привязка влево</string>
+    <string name="overlay_opacity">Непрозрачность наложения</string>
+    <string name="profile">Профиль</string>
+    <string name="select_profile">Выбрать профиль</string>
+    <string name="profile_name">Имя профиля</string>
+    <string name="name">Имя</string>
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="untitled">Без названия</string>
+    <string name="no_profile_selected">Профиль не выбран</string>
+    <string name="no_profile_found">Профиль не найден</string>
+    <string name="do_you_want_to_remove_this_profile">Удалить этот профиль?</string>
+    <string name="do_you_want_to_duplicate_this_profile">Дублировать этот профиль?</string>
+    <string name="do_you_want_to_duplicate_this_preset">Дублировать эту предустановку?</string>
+    <string name="do_you_want_to_remove_this_container">Удалить этот контейнер?</string>
+    <string name="do_you_want_to_duplicate_this_container">Дублировать этот контейнер?</string>
+    <string name="do_you_want_to_remove_this_shortcut">Удалить этот ярлык?</string>
+    <string name="do_you_want_to_remove_this_controller">Удалить этот контроллер?</string>
+    <string name="do_you_want_to_remove_this_wine_version">Удалить эту версию Wine?</string>
+    <string name="do_you_want_to_remove_this_preset">Удалить эту предустановку?</string>
+    <string name="do_you_want_to_end_this_process">Завершить этот процесс?</string>
+    <string name="controls_editor">Редактор управления</string>
+    <string name="enabled">Включено</string>
+    <string name="disabled">Отключено</string>
+    <string name="container">Контейнер</string>
+    <string name="screen_size">Размер экрана</string>
+    <string name="new_environment_variable">Новая переменная среды</string>
+    <string name="environment_variables">Переменные среды</string>
+    <string name="value">Значение</string>
+    <string name="processor_affinity">Привязка процессора</string>
+    <string name="processor_affinity_32_bit_apps">Привязка процессора (32-битные приложения)</string>
+    <string name="cursor_speed">Скорость курсора</string>
+    <string name="relative_mouse_movement">Относительное движение мыши</string>
+    <string name="toggle_switch">Переключатель</string>
+    <string name="profile_exported_to">Профиль экспортирован в</string>
+    <string name="unable_to_import_profile">Не удалось импортировать профиль</string>
+    <string name="wine_configuration">Конфигурация Wine</string>
+    <string name="registry_keys">Ключи реестра</string>
+    <string name="csmt">CSMT (многопоточность командного потока)</string>
+    <string name="gpu_name">Название GPU</string>
+    <string name="offscreen_rendering_mode">Режим закадрового рендеринга</string>
+    <string name="strict_shader_math">Строгая математика шейдеров</string>
+    <string name="video_memory_size">Размер видеопамяти</string>
+    <string name="show_fps">Показывать FPS</string>
+    <string name="none">Нет</string>
+    <string name="auto">Авто</string>
+    <string name="custom_text">Свой текст</string>
+    <string name="icon">Значок</string>
+    <string name="import_profile">Импорт профиля</string>
+    <string name="export_profile">Экспорт профиля</string>
+    <string name="touchpad_help">Справка по тачпаду</string>
+    <string name="touchpad_help_mouse_left_click_title">Левый клик мыши</string>
+    <string name="touchpad_help_mouse_left_click_description">Короткое касание одним пальцем</string>
+    <string name="touchpad_help_mouse_right_click_title">Правый клик мыши</string>
+    <string name="touchpad_help_mouse_right_click_description">Коснитесь одним пальцем и коротко коснитесь другим</string>
+    <string name="touchpad_help_mouse_scroll_wheel_title">Колесо прокрутки мыши</string>
+    <string name="touchpad_help_mouse_scroll_wheel_description">Коснитесь двумя пальцами и двигайте</string>
+    <string name="touchpad_help_main_menu_title">Главное меню</string>
+    <string name="touchpad_help_main_menu_description">Коснитесь четырьмя пальцами</string>
+    <string name="duplicate">Дублировать</string>
+    <string name="about">О программе</string>
+    <string name="credits_and_third_party_apps">Благодарности и сторонние приложения</string>
+    <string name="external_controllers">Внешние контроллеры</string>
+    <string name="graphics_driver">Графический драйвер</string>
+    <string name="audio_driver">Аудиодрайвер</string>
+    <string name="audio_configuration">Конфигурация аудио</string>
+    <string name="audio_output_api">Аудио API</string>
+    <string name="audio_buffer_size">Размер аудиобуфера</string>
+    <string name="audio_buffer_bytes">%1$d Б</string>
+    <string name="audio_pulse_latency">Задержка PulseAudio</string>
+    <string name="audio_latency_ms">%1$d мс</string>
+    <string name="game_save_edit_locations">Изменить папки сохранений</string>
+    <string name="game_save_source_folder">Папка сохранений Windows</string>
+    <string name="game_save_source_hint">Оставьте пустым для автоматического поиска папок сохранений.</string>
+    <string name="game_save_choose_backup_folder">Выбрать папку резервных копий</string>
+    <string name="game_save_use_default_backup_folder">Использовать папку резервных копий по умолчанию</string>
+    <string name="loading">Загрузка…</string>
+    <string name="press_any_button_on_your_controller">Нажмите любую кнопку на контроллере</string>
+    <string name="bindings">привязки</string>
+    <string name="show_touchscreen_controls">Показывать сенсорное управление</string>
+    <string name="dxwrapper">Обёртка DX</string>
+    <string name="mouse_warp_override">Переопределение захвата мыши</string>
+    <string name="direct3d">Direct3D</string>
+    <string name="directsound">DirectSound</string>
+    <string name="directmusic">DirectMusic</string>
+    <string name="directplay">DirectPlay</string>
+    <string name="directshow">DirectShow</string>
+    <string name="directx">DirectX</string>
+    <string name="xaudio">XAudio</string>
+    <string name="vcrun2010">Визуальный C++ 2010</string>
+    <string name="opengl">OpenGL</string>
+    <string name="settings">Настройки</string>
+    <string name="exec_arguments">Аргументы запуска</string>
+    <string name="win_components">Компоненты Windows</string>
+    <string name="drives">Диски</string>
+    <string name="range">Диапазон</string>
+    <string name="enable">Включить</string>
+    <string name="disable">Отключить</string>
+    <string name="force">Принудительно</string>
+    <string name="installed_wine">Установленный Wine</string>
+    <string name="install_wine">Установить Wine</string>
+    <string name="arch">Архитектура</string>
+    <string name="version">Версия</string>
+    <string name="dxvk_version">Версия DXVK</string>
+    <string name="vkd3d_version">Версия VKD3D</string>
+    <string name="unable_to_install_wine">Не удалось установить Wine</string>
+    <string name="unable_to_remove_this_wine_version">Не удалось удалить эту версию Wine</string>
+    <string name="wine_version">Версия Wine</string>
+    <string name="removing_wine">Удаление Wine…</string>
+    <string name="preparing_installation">Подготовка установки…</string>
+    <string name="finishing_installation">Завершение установки…</string>
+    <string name="storage_info">Сведения о хранилище</string>
+    <string name="drive_c">Диск C:</string>
+    <string name="cache">Кэш</string>
+    <string name="total">Всего</string>
+    <string name="clear_cache">Очистить кэш</string>
+    <string name="estimated_used_space">Примерно занято</string>
+    <string name="advanced">Дополнительно</string>
+    <string name="box64">Box64</string>
+    <string name="system">Система</string>
+    <string name="box64_preset">Предустановка Box64</string>
+    <string name="box64_version">Версия Box64</string>
+    <string name="letter">Буква</string>
+    <string name="target_path">Целевой путь</string>
+    <string name="xserver">XServer</string>
+    <string name="use_dri3_extension">Использовать расширение DRI3</string>
+    <string name="width">Ширина</string>
+    <string name="height">Высота</string>
+    <string name="old">старый</string>
+    <string name="_new">новый</string>
+    <string name="task_manager">Диспетчер задач</string>
+    <string name="process_name">Имя процесса</string>
+    <string name="pid">PID</string>
+    <string name="memory">Память</string>
+    <string name="end_process">Завершить процесс</string>
+    <string name="new_task">Новая задача</string>
+    <string name="processes">Процессы</string>
+    <string name="orientation">Ориентация</string>
+    <string name="horizontal">Горизонтальная</string>
+    <string name="vertical">Вертикальная</string>
+    <string name="open_file">Открыть файл</string>
+    <string name="download_file">Скачать файл</string>
+    <string name="do_you_want_to_download_the_selected_profiles">Скачать выбранные профили?</string>
+    <string name="downloading_file">Скачивание файла...</string>
+    <string name="unable_to_load_profile_list">Не удалось загрузить список профилей</string>
+    <string name="copy">Копировать</string>
+    <string name="installed_version">Установленная версия</string>
+    <string name="unable_to_download_file">Не удалось скачать файл</string>
+    <string name="stability">Стабильность</string>
+    <string name="compatibility">Совместимость</string>
+    <string name="intermediate">Средняя</string>
+    <string name="performance">Производительность</string>
+    <string name="extreme">Экстремальная</string>
+    <string name="preset">Предустановка</string>
+    <string name="you_cannot_remove_this_preset">Нельзя удалить эту предустановку</string>
+    <string name="dxwrapper_help_content"><![CDATA[
+        <i><b>WineD3D</b></i> — слой перевода DirectX 1–11 в OpenGL.<br /><br />
+        <i><b>DXVK</b></i> — слой перевода Direct3D 9–11 в Vulkan.<br /><br />
+        <i><b>VKD3D</b></i> — слой перевода API Direct3D 12 в Vulkan.<br /><br />
+        <i><b>CNC DDraw</b></i> — реализация DirectDraw для лучшей совместимости с классическими играми.
+    ]]></string>
+    <string name="fsr4_npu">ФСР 4 (НПУ с шестиугольным углом)</string>
+    <string name="box64_env_var_help__dynarec_safeflags"><![CDATA[
+        Обработка флагов для инструкций CALL/RET<br /><br />
+        <b>0</b> : Считать, что CALL/RET никогда не нуждались во флагах (быстрее, нестабильно)<br />
+        <b>1</b> : Большинство RET нуждаются во флагах, большинство CALL — нет<br />
+        <b>2</b> : Все CALL/RET нуждаются во флагах (медленнее)
+    ]]></string>
+    <string name="box64_env_var_help__dynarec_fastnan">Порождение -НАН как на x86</string>
+    <string name="box64_env_var_help__dynarec_fastround">Производство точного закругления x86</string>
+    <string name="box64_env_var_help__dynarec_x87double">Использование Float/Double для эмуляции x87</string>
+    <string name="box64_env_var_help__dynarec_bigblock"><![CDATA[
+        Сборка Dynarec BigBlock<br /><br />
+        <b>0</b> : Не пытаться строить блок максимально большим<br />
+        <b>1</b> : Строить блок Dynarec максимально большим<br />
+        <b>2</b> : Строить блок Dynarec больше (продолжать при перекрытии блоков, только для памяти elf)<br />
+        <b>3</b> : Строить блок Dynarec больше (продолжать при перекрытии блоков, для всех типов памяти)
+    ]]></string>
+    <string name="box64_env_var_help__dynarec_strongmem"><![CDATA[
+        Имитация модели строгой памяти<br /><br />
+        <b>0</b> : Не предпринимать ничего особенного<br />
+        <b>1</b> : Включать барьеры памяти при записи в память (на некоторых инструкциях MOV)<br />
+        <b>2</b> : Всё из пункта 1 плюс барьер памяти при каждой записи в память через MOV<br />
+        <b>3</b> : Всё из пункта 2 плюс барьер памяти при чтении из памяти и на некоторых инструкциях SSE/SSE2
+    ]]></string>
+    <string name="box64_env_var_help__dynarec_forward">Определяет максимально допустимое значение в будущем при создании блока</string>
+    <string name="box64_env_var_help__dynarec_callret">Оптимизация опкодов CALL/RET</string>
+    <string name="box64_env_var_help__dynarec_wait">Определяет, будет ли Dynarec ждать, пока FillBlock будет готов</string>
+    <string name="box64_env_var_help__dynarec_weakbarrier"><![CDATA[
+        Настройка барьеров памяти для снижения влияния эмуляции строгой памяти на производительность<br /><br />
+        <b>0</b> : Использовать обычные безопасные барьеры<br />
+        <b>1</b> : Использовать слабые барьеры для небольшого прироста производительности<br />
+        <b>2</b> : Использовать слабые барьеры и дополнительно отключить последние барьеры записи]]></string>
+    <string name="box64_env_var_help__dynarec_aligned_atomics"><![CDATA[
+        Генерировать только выровненные атомарные операции (пока доступно только на Arm64).<br /><br />
+        <b>0</b> : Генерировать код обработки невыровненных атомарных операций.<br />
+        <b>1</b> : Генерировать только выровненные атомарные операции — быстрее и компактнее, но вызовет SIGBUS для инструкций с префиксом LOCK, работающих с выровненными адресами.]]></string>
+    <string name="box64_env_var_help__dynarec_df"><![CDATA[
+        Включить или отключить использование отложенных флагов.<br /><br />
+        <b>0</b> : Отключить использование отложенных флагов.<br />
+        <b>1</b> : Включить использование отложенных флагов.]]></string>
+    <string name="box64_env_var_help__dynarec_dirty"><![CDATA[
+        Разрешить продолжение выполнения блока, который не защищён и потенциально грязный.<br /><br />
+        <b>0</b> : Не разрешать продолжение выполнения блока, который не защищён и потенциально грязный.<br />
+        <b>1</b> : Разрешить продолжить выполнение dynablock, который записывает данные на ту же страницу, где находится код. Это может ускорить загрузку некоторых игр, но также может вызвать неожиданные сбои.<br />
+        <b>2</b> : Дополнительно, при обнаружении HotPage помечать страницу как NEVERCLEAN: она не будет защищена от записи, но блоки, созданные из этой страницы, всегда будут проверяться. Это может быть быстрее, но некоторые случаи SMC могут не перехватываться.]]></string>
+    <string name="box64_env_var_help__dynarec_nativeflags"><![CDATA[
+        Включить или отключить использование собственных флагов.<br /><br />
+        <b>0</b> : Не использовать собственные флаги.<br />
+        <b>1</b> : Использовать собственные флаги, когда это возможно.]]></string>
+    <string name="box64_env_var_help__dynarec_pause"><![CDATA[
+        Включить эмуляцию инструкции x86 PAUSE; может помочь производительности спинлоков.<br /><br />
+        <b>0</b> : Игнорировать инструкцию x86 PAUSE.<br />
+        <b>1</b> : Использовать YIELD для эмуляции инструкции x86 PAUSE.<br />
+        <b>2</b> : Использовать WFI для эмуляции инструкции x86 PAUSE.<br />
+        <b>3</b> : Использовать SEVL+WFE для эмуляции инструкции x86 PAUSE.
+    ]]></string>
+    <string name="box64_env_var_help__avx"><![CDATA[
+        Реализованы AVX и AVX2, а также расширения BMI1, BMI2, ADX, FMA, F16C и RDRAND!<br /><br />
+        <b>0</b> : Отключить расширение AVX<br />
+        <b>1</b> : Включить расширения AVX, BMI1, F16C и VAES.<br />
+        <b>2</b> : Всё из пункта 1 плюс AVX2, BMI2, FMA, ADX, VPCLMULQDQ и RDRAND.<br />\
+    ]]></string>
+    <string name="box64_env_var_help__maxcpu">Максимальное количество процессоров, представленных в программы по Box64</string>
+    <string name="box64_env_var_help__unityplayer">Выявление UnityPlayer.DLL и применение настроек strongmem</string>
+    <string name="box64_env_var_help__mmap32">Навязывать каждое распределение памяти в 32-битных адресных пространствах</string>
+    <string name="fexcore_env_var_help__tsoenabled">Включает IR-операции ОСТ (требованные для многопроводных приложений).</string>
+    <string name="fexcore_env_var_help__vectortsoenabled">Приключает к атомной нагрузке вектора/хранилищу, когда TSO включен.</string>
+    <string name="fexcore_env_var_help__halfbarriertsoenabled">Использует атомные частицы полубарьеров для несовместимых нагрузок/хранилищ в рамках ОПС.</string>
+    <string name="fexcore_env_var_help__memcpysettsoenabled">Сделает REP MOVS / REP STOS атомным при ТСО.</string>
+    <string name="fexcore_env_var_help__multiblock">Это позволяет создавать многоблокированный код. Это может привести к длительной компиляции JIT и заиканию.</string>
+    <string name="fexcore_env_var_help__hostfeatures">Контроль CPU имеет функцию принуждения.</string>
+    <string name="fexcore_env_var_help__smalltscscale">Степень TSC на низкочастотных системах.</string>
+    <string name="fexcore_env_var_help__smc_checks">Проверка саморедактирующего кода.</string>
+    <string name="fexcore_env_var_help__volatilemetadata">использует метаданные из PE-файлов для ОПС, когда они доступны.</string>
+    <string name="fexcore_env_var_help__monohacks">Специальные блокировки SMC + JIT для обнаружения Mono.</string>
+    <string name="fexcore_env_var_help__hidehypervisorbit">Скрывает бит гипервизора CPUID (полезный для приложений, которые с ним сбиваются).</string>
+    <string name="fexcore_env_var_help__disablel2cache">Отключает FEXCore JIT L2 cache search, сохраняет память, но вводит заигрывание.</string>
+    <string name="fexcore_env_var_help__dynamicl1cache">Сдвиги FEXCore JIT L1 кэши для динамического размера, сохранение памяти, но введение заигрывания.</string>
+    <string name="fexcore_env_var_help__x87reducedprecision">Эмулирует плавучую точку X87 с использованием 64-битной точности. Это уменьшает точность эмуляции и может привести к ошибкам рендеринга.</string>
+    <string name="columns">Столбцы</string>
+    <string name="directinput_mapper_type">Тип маппера DirectInput</string>
+    <string name="desktop">Рабочий стол</string>
+    <string name="theme">Тема</string>
+    <string name="background">Фон</string>
+    <string name="max_device_memory">Максимум памяти устройства</string>
+    <string name="frame_rate">Частота кадров</string>
+    <string name="configuration">Конфигурация</string>
+    <string name="browse">Обзор</string>
+    <string name="magnifier">Лупа</string>
+    <string name="bring_to_front">На передний план</string>
+    <string name="options">Параметры</string>
+    <string name="enable_experimental_wow64_mode">Включить экспериментальный режим WoW64</string>
+    <string name="logs">Журналы</string>
+    <string name="enable_wine_debug">Включить отладку Wine</string>
+    <string name="enable_winlator_logs">Включить logcat Winlator</string>
+    <string name="enable_box64_logs">Включить журналы Box64</string>
+    <string name="export">Экспорт</string>
+    <string name="logs_exported_to">Журналы экспортированы в</string>
+    <string name="general">Общие</string>
+    <string name="msg_warning_install_wine">Предупреждение: установка новой версии Wine рекомендуется только для тестирования.</string>
+    <string name="startup_selection">Выбор при запуске</string>
+    <string name="sync_cpu_topology">Синхронизировать с Wine</string>
+    <string name="wine_debug_channel">Канал отладки Wine</string>
+    <string name="game_controller">Игровой контроллер</string>
+    <string name="vibration">Вибрация</string>
+    <string name="vibration_slot">Слот %1$d</string>
+
+    <string name="experimental">Экспериментально</string>
+    <string name="glibc_exp_edition">На основе</string>
+    <string name="enabled_async">Включить асинхронность</string>
+    <string name="enabled_async_cache">Включить асинхронный кэш</string>
+    <string name="vkd3d_feature_level">Уровень функций VKD3D</string>
+    <string name="filter">Фильтр</string>
+    <string name="all">Все</string>
+    <string name="group">Группа</string>
+    <string name="new_group">Новая группа</string>
+    <string name="import_group">Импорт группы</string>
+    <string name="new_file">Новый файл</string>
+    <string name="new_item">Новый элемент</string>
+    <string name="group_edit">Изменение группы</string>
+    <string name="group_name">Имя группы</string>
+    <string name="do_you_want_to_duplicate_this_group">Дублировать эту группу?</string>
+    <string name="do_you_want_to_remove_this_group">Удалить эту группу?</string>
+    <string name="do_you_want_to_duplicate_this_process">Дублировать этот процесс?</string>
+    <string name="do_you_want_to_remove_this_process">Удалить этот процесс?</string>
+    <string name="do_you_want_to_remove_this_variable">Удалить эту переменную?</string>
+    <string name="variable_name">Имя переменной</string>
+    <string name="variable_already_exists">Переменная уже существует</string>
+    <string name="cannot_remove_default_profile">Нельзя удалить профиль по умолчанию.</string>
+    <string name="cannot_edit_default_profile">Нельзя изменить профиль по умолчанию.</string>
+    <string name="do_you_want_to_restore_default_profile">Восстановить профиль по умолчанию?</string>
+    <string name="simulate_touch_screen">Имитировать сенсорный экран</string>
+    <string name="install_content">Установить контент</string>
+    <string name="content_type">Тип контента</string>
+    <string name="contents">Содержимое</string>
+    <string name="do_you_want_to_install_content">Установить дополнительный контент?</string>
+    <string name="pls_make_sure_content_trustworthy">Содержимое содержит исполняемые файлы. Небезопасные исполняемые файлы могут поставить под угрозу вашу информацию или безопасность устройства.</string>
+    <string name="content_suffix_is_wcp_packed_xz_zst">Контентные файлы имеют расширение .wcp и сжимаются с использованием форматов xz или zst.</string>
+    <string name="installing_content">Установка контента…</string>
+    <string name="unable_to_install_content">Не удалось установить контент.</string>
+    <string name="install_failed">Ошибка установки</string>
+    <string name="file_cannot_be_recognied">Файл не может быть распознан.</string>
+    <string name="profile_not_found_in_content">Профиль не найден в содержании.</string>
+    <string name="profile_cannot_be_recognized">Профиль не может быть распознан</string>
+    <string name="content_already_exist">Содержание, которое вы пытаетесь установить, уже существует.</string>
+    <string name="content_info">Сведения о контенте</string>
+    <string name="version_code">Код версии</string>
+    <string name="description">Описание</string>
+    <string name="file_list">Список файлов</string>
+    <string name="_continue">Продолжить</string>
+    <string name="content_installed_success">Контент успешно установлен!</string>
+    <string name="content_cannot_be_trusted">Содержанию нельзя доверять.</string>
+    <string name="content_is_incomplete">Содержание неполное.</string>
+    <string name="warning_content_has_untrusted_files">Предупреждение: дополнительный контент содержит недостоверные файлы.</string>
+    <string name="warning">Предупреждение</string>
+    <string name="do_you_want_to_remove_this_content">Удалить этот контент?</string>
+    <string name="add_to_home_screen">Добавить на главный экран</string>
+    <string name="shortcut_not_available">Этот ярлык больше недоступен. Удалите или создайте его заново.</string>
+    <string name="enable_file_provider">Включить File Provider</string>
+    <string name="take_effect_next_startup">Эта опция вступит в силу при следующем запуске.</string>
+    <string name="imagefs">Imagefs</string>
+    <string name="reinstall_imagefs">Переустановить Imagefs</string>
+    <string name="do_you_want_to_reinstall_imagefs">Вы хотите переустановить Imagefs? Эта операция восстановит системные файлы, ваши контейнеры не будут изменены.</string>
+    <string name="unable_to_remove_content_since_container_using">Невозможно удалить этот контент, потому что контейнер в настоящее время использует этот Wine.</string>
+    <string name="get_more_contents_form_github">Вы можете получить доступ к https://github.com/longjunyu2/winlator/releases, чтобы получить больше контента.</string>
+    <string name="setup_failed">Ошибка настройки</string>
+    <string name="graphics_driver_configuration">Конфигурация графического драйвера</string>
+    <string name="select_graphics_driver_version">Выберите версию графического драйвера:</string>
+    <string name="graphics_driver_version">Версия графического драйвера</string>
+    <string name="graphics_driver_available_extensions">Доступные расширения</string>
+    <string name="add_to_homescreen">Добавить на главный экран</string>
+    <string name="add_save">Добавить сохранение</string>
+    <string name="saves">Сохранения</string>
+    <string name="import_save">Импорт сохранения</string>
+    <string name="transfer">Перенести</string>
+    <string name="share">Поделиться</string>
+    <string name="unregister">Отменить регистрацию</string>
+    <string name="no_saves_to_display">Нет сохранений для отображения</string>
+    <string name="new_save">Зарегистрировать сохранение</string>
+    <string name="save_path">Путь сохранения</string>
+    <string name="save_title">Название сохранения</string>
+    <string name="save_container">Выбранный контейнер</string>
+    <string name="select_save_path">Найти папку сохранений</string>
+    <string name="select_container_first">Сначала выберите контейнер с сохранением.</string>
+    <string name="fill_all_fields">Путь и название сохранения обязательны</string>
+    <string name="invalid_path">Недопустимый путь к папке сохранений</string>
+    <string name="confirm_selection">Подтвердить выбор</string>
+    <string name="select_directory">Выберите папку сохранений</string>
+    <string name="invalid_container">Недопустимый путь</string>
+    <string name="up_directory">Вверх</string>
+    <string name="edit_save_title">Изменить название сохранения</string>
+    <string name="edit_save">Изменить сохранение</string>
+    <string name="original_save_path">Зарегистрированный путь сохранения</string>
+    <string name="updated_save_path">Обновлённый путь сохранения</string>
+    <string name="confirmation">Подтверждение</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="path_not_changed_prompt">Путь не изменён. Продолжить?</string>
+    <string name="save_transfer">Перенести сохранение</string>
+    <string name="select_container">Целевой контейнер:</string>
+    <string name="transfer_complete">Перенос завершён</string>
+    <string name="transfer_failed">Ошибка переноса</string>
+    <string name="unable_to_transfer_save">Не удалось перенести сохранение</string>
+    <string name="spinner_container_selection">Перенос...</string>
+    <string name="name_required">Введите имя</string>
+    <string name="exporting_save">Экспорт сохранения...</string>
+    <string name="importing_save">Импорт сохранения...</string>
+    <string name="_copy">копировать</string>
+    <string name="backing_up_data">Резервное копирование данных...</string>
+    <string name="restoring_data">Восстановление данных...</string>
+    <string name="midi_sound_font">MIDI SoundFont</string>
+    <string name="sound">Звук</string>
+    <string name="icon_set_successfully">Значок установлен</string>
+<string name="unable_to_set_icon">Не удалось установить значок</string>
+    <string name="do_you_want_to_remove_this_sound_font">Удалить этот SoundFont?</string>
+    <string name="sound_font_removed_success">SoundFont удалён!</string>
+    <string name="sound_font_removed_failed">Не удалось удалить SoundFont!</string>
+    <string name="sound_font_installed_success">SoundFont установлен!</string>
+    <string name="sound_font_installed_failed">Не удалось установить SoundFont!</string>
+    <string name="sound_font_already_exist">Устанавливаемый SoundFont уже существует.</string>
+    <string name="unable_to_install_soundfont">Не удалось установить SoundFont</string>
+    <string name="installing_soundfont">Установка SoundFont…</string>
+    <string name="sound_font_bad_format">Неверный формат SoundFont.</string>
+    <string name="cannot_remove_default_sound_font">Нельзя удалить SoundFont по умолчанию</string>
+    <string name="enable_dinput_for_wine_game">Включить DInput для игр в Wine</string>
+    <string name="enable_xinput_for_wine_game">Включить XInput для игр в Wine</string>
+    <string name="help_xinput"><![CDATA[
+        Если ваша игра использует <i><b>XInput API</b></i> для поддержки геймпадов, включите этот параметр.<br/><br/>
+        Этот параметр влияет как на <i><b>виртуальные</b></i> (из раздела «Элементы управления»), так и на <i><b>физические</b></i> геймпады.
+    ]]></string>
+    <string name="help_dinput"><![CDATA[
+        Если ваша игра использует <i><b>DInput API</b></i> для поддержки геймпадов, включите этот параметр.<br/><br/>
+        Этот параметр влияет как на <i><b>виртуальные</b></i> (из раздела «Элементы управления»), так и на <i><b>физические</b></i> геймпады.
+    ]]></string>
+    <string name="help_exclusive_xinput">Некоторые игры, такие как Rayman Origins и Need for Speed: Most Wanted 2005, при использовании DInput требуют отключения.</string>
+    <string name="enable_xinput_and_dinput_same_time">Некоторые игры могут поддерживать оба API. Одновременно включение как XInput, так и DInput в таких играх может вызвать проблемы с контролем, как это видно в таких названиях, как The Binding of Isaac и серия Resident Evil.</string>
+    <string name="warning_gamepad_mouse_mix">Предупреждение: смешивание связок игровой панели и мыши на одном и том же контроллере может вызвать неожиданное поведение в играх. Рекомендуется использовать только связки игровой панели или только связки мыши/клавиатуры.</string>
+    <string name="startup_normal">Обычный (загружать все службы)</string>
+    <string name="startup_essential">Основной (загружать только необходимые службы)</string>
+    <string name="startup_aggressive">Агрессивный (останавливать службы при запуске)</string>
+    <string name="lc_all" translatable="false">LC_ALL</string>
+    <string name="toggle_orientation">Переключить ориентацию</string>
+    <string name="help_file_provider"><![CDATA[
+        <i><b>File Provider</b></i> обеспечивает доступ к внутренним данным Winlator через файловый менеджер Android.<br/><br/>
+    ]]></string>
+    <string name="proton_options">Параметры Proton</string>
+    <string name="reconfigure">Перенастроить</string>
+    <string name="do_you_want_to_reconfigure_wine">Перенастроить этот контейнер при следующем запуске? Это сбросит отметку времени для вызова конфигурации Wine.</string>
+
+    <!-- OpenXR specific text -->
+    <string name="xr" translatable="false">XR</string>
+    <string name="primary_controller">Основной контроллер</string>
+    <string name="left_controller">Левый контроллер</string>
+    <string name="right_controller">Правый контроллер</string>
+    <string name="button_a">Кнопка А</string>
+    <string name="button_b">Кнопка В</string>
+    <string name="button_x">Кнопка X</string>
+    <string name="button_y">Кнопка Y</string>
+    <string name="button_grip">Кнопка захвата</string>
+    <string name="button_trigger">Кнопка триггера</string>
+    <string name="thumbstick_left">Стик влево</string>
+    <string name="thumbstick_right">Стик вправо</string>
+    <string name="thumbstick_up">Стик вверх</string>
+    <string name="thumbstick_down">Стик вниз</string>
+    <string name="secondary_executable">Путь:</string>
+    <string name="enter_secondary_exec_path"> ex: \"D:/Games/My Game/My Game.exe\"</string>
+    <string name="exec_delay">Задержка запуска (секунды):</string>
+    <string name="enter_delay_seconds">Введите задержку в секундах:</string>
+    <string name="use_secondary_executable">Использовать дополнительный исполняемый файл?</string>
+    <string name="secondary_exec">Дополнительный исполняемый файл</string>
+    <string name="secondary_exe_path_subtext">(Пробелы в путях должны быть заключены в кавычки)</string>
+    <string name="pip_mode">Режим PiP</string>
+    <string name="configure">Настроить</string>
+    <string name="enable_sendinput_mode">Использовать режим SendInput Windows</string>
+    <string name="enable_touchscreen_timeout">Тайм-аут сенсорного экрана (требуется перезапуск)</string>
+    <string name="enable_touchscreen_haptics">Включить тактильную отдачу сенсорного экрана</string>
+    <string name="help_steamgrid">Ключ API SteamGrid</string>
+    <string name="disable_xinput_for_shortcut">Отключить XInput (для эксклюзивного управления мышью и клавиатурой)</string>
+    <string name="fullscreen_stretched">Включить полноэкранный режим (растянутый)</string>
+    <string name="export_container">Экспорт контейнера</string>
+    <string name="exporting_container">Экспорт контейнера...</string>
+
+    <string name="brightness">Яркость</string>
+    <string name="contrast">Контраст</string>
+    <string name="gamma">Гамма</string>
+    <string name="color_adjustment">Настройка цвета</string>
+    <string name="enable_fxaa">Включить FXAA</string>
+    <string name="enable_crt_shader">Включить шейдер CRT</string>
+
+    <string name="do_you_want_to_add_a_new_profile">Добавить новый профиль?</string>
+
+    <string name="default_profile">Профиль по умолчанию</string>
+
+    <string name="reset">Сбросить</string>
+
+    <string name="screen_effect">Эффекты экрана</string>
+
+    <string name="enable_toon_shader">Включить шейдер мультфильма</string>
+    <string name="enable_ntsc_effect">Включить эффект NTSC</string>
+    <string name="enter_profile_name">Введите имя профиля</string>
+
+    <!-- In res/values/strings.xml -->
+    <!-- pending usage -->
+    <string name="configure_analog_sticks">Настроить аналоговые стики</string>
+    <string name="analog_stick_settings">Настройки аналогового стика</string>
+    <string name="left_analog_stick_settings">Настройки левого аналогового стика</string>
+    <string name="right_analog_stick_settings">Настройки правого аналогового стика</string>
+    <string name="deadzone">Мёртвая зона: %1$d%%</string>
+    <string name="sensitivity">Чувствительность: %1$d%%</string>
+    <string name="invert_x_axis_left">Инвертировать ось X (левый стик)</string>
+    <string name="invert_y_axis_left">Инвертировать ось Y (левый стик)</string>
+    <string name="invert_x_axis_right">Инвертировать ось X (правый стик)</string>
+    <string name="invert_y_axis_right">Инвертировать ось Y (правый стик)</string>
+    <string name="save">Сохранить</string>
+    <string name="use_xr">Использовать интеграцию OpenXR</string>
+
+
+
+    <string name="not_connected">Не подключено</string>
+    <string name="preferences_button_text">   НАСТРОЙКИ   </string>
+    <string name="help_button_text">   СПРАВКА   </string>
+    <string name="exit_button_text">   ВЫХОД   </string>
+    <string name="extra_keys_config_desc">Здесь можно задать значение переменной extra-keys, как в приложении Termux (прочитайте <a href="http://wiki.termux.com/wiki/Touch_Keyboard#Extra_Keys_Row">эту статью</a>) и не только. \n
+Например, <b>META</b> для <i>клавиши META</i>, \n
+<b>KEYBOARD</b> для <i>клавиши переключения экранной клавиатуры</i>, \n
+<b>PREFERENCES</b> для <i>клавиши открытия настроек</i>, \n
+<b>MOUSE_HELPER</b> для <i>клавиши переключения помощника мыши</i>, \n
+<b>STYLUS_HELPER</b> для <i>клавиши переключения оверлея стилуса</i>, \n
+<b>EXIT</b> для <i>клавиши выхода из приложения</i>.</string>
+    <string name="notification_content_text">Потяните вниз, чтобы показать параметры</string>
+    <string name="notification_open_preferences">Настройки</string>
+    <string name="notification_exit">Выход</string>
+    <string name="notification_restart_activity">Перезапустить</string>
+    <string name="notification_toggle_soft_keyboard">Переключить IME</string>
+    <string name="notification_toggle_additional_key_bar">Переключить дополнительную клавиатуру</string>
+    <string name="notification_release_pointer_and_keyboard_capture">Освободить захват</string>
+    <string name="notification_toggle_fullscreen">Переключить полноэкранный режим</string>
+
+    <string name="pref_main">Настройки</string>
+    <string name="pref_output">Вывод</string>
+    <string name="pref_pointer">Указатель</string>
+    <string name="pref_kbd">Клавиатура</string>
+    <string name="pref_other">Другое</string>
+    <string name="pref_version">Версия</string>
+    <string name="pref_ekbar">Настройки панели дополнительных клавиш</string>
+    <string name="pref_userActions">Реакция на действия пользователя</string>
+
+    <string name="pref_displayResolutionMode">Режим разрешения экрана</string>
+    <string name="pref_displayScale">Масштаб экрана, %</string>
+    <string name="pref_displayResolutionExact">Разрешение экрана</string>
+    <string name="pref_displayResolutionCustom">Разрешение экрана</string>
+    <string name="pref_adjustResolution">Подстраивать разрешение под ориентацию экрана</string>
+    <string name="pref_displayStretch">Растянуть на весь экран</string>
+    <string name="pref_Reseed">Изменять размер экрана при открытой клавиатуре</string>
+    <string name="pref_Reseed_summary">Размер экрана будет подстраиваться при открытой программной клавиатуре.</string>
+    <string name="pref_PIP">Режим PiP</string>
+    <string name="pref_PIP_summary">Показывать приложение в режиме картинка в картинке при нажатии кнопки «Домой» или «Недавние»</string>
+    <string name="pref_fullscreen">Полноэкранный режим</string>
+    <string name="pref_fullscreen_summary">Включить иммерсивный режим на экране устройства</string>
+    <string name="pref_forceOrientation">Ориентация экрана</string>
+    <string name="pref_hideCutout">Скрыть вырез экрана (если есть)</string>
+    <string name="pref_keepScreenOn">Не выключать экран</string>
+
+    <string name="pref_touchMode">Режим сенсорного ввода</string>
+    <string name="pref_scaleTouchpad">Применять масштаб экрана к тачпаду</string>
+    <string name="pref_showStylusClickOverride">Показывать параметры клика стилусом</string>
+    <string name="pref_showStylusClickOverride_summary">Переопределение касания стилусом: левый, средний или правый клик (только стилус)</string>
+    <string name="pref_stylusIsMouse">Включить режим мыши для стилуса</string>
+    <string name="pref_stylusIsMouse_summary">Стилус будет работать как мышь: перемещать курсор и выполнять клики без учёта давления, угла и наклона.</string>
+    <string name="pref_stylusButtonContactModifierMode">Режим модификатора кнопки стилуса</string>
+    <string name="pref_stylusButtonContactModifierMode_summary">Отправлять правую или среднюю кнопку мыши только при касании экрана стилусом с зажатой кнопкой.</string>
+    <string name="pref_showMouseHelper">Показывать помощник кликов мыши</string>
+    <string name="pref_showMouseHelper_summary">Экранные кнопки мыши для использования с тачпадом</string>
+    <string name="pref_pointerCapture">Захватывать внешние указатели, когда возможно</string>
+    <string name="pref_pointerCapture_summary">Перехватывать все события аппаратного указателя. Указатель возвращается в Android после нажатия Escape.</string>
+    <string name="pref_transformCapturedPointer">Преобразовывать движения захваченного указателя</string>
+    <string name="pref_capturedPointerSpeedFactor">Коэффициент скорости захваченного указателя, %</string>
+    <string name="pref_tapToMove">Включить перемещение касанием для тачпадов</string>
+
+    <string name="pref_showAdditionalKbd">Показывать дополнительную клавиатуру</string>
+    <string name="pref_showAdditionalKbd_summary">Показывать клавиатуру с дополнительными клавишами.</string>
+    <string name="pref_showIMEWhileExternalConnected">Показывать IME с внешней клавиатурой</string>
+    <string name="pref_showIMEWhileExternalConnected_summary">Показывать программную клавиатуру при подключённой аппаратной клавиатуре.</string>
+    <string name="pref_preferScancodes">Предпочитать скан-коды, когда возможно</string>
+    <string name="pref_preferScancodes_summary">Позволить X-серверу обрабатывать раскладку аппаратной клавиатуры (с настройками DE или setxkbmap).</string>
+    <string name="pref_hardwareKbdScancodesWorkaround">Обход проблем со скан-кодами аппаратной клавиатуры</string>
+    <string name="pref_hardwareKbdScancodesWorkaround_summary">Исправляет скан-коды на некоторых устройствах. Может вызвать проблемы с несколькими раскладками.</string>
+    <string name="pref_dexMetaKeyCapture">Перехватывать системные сочетания клавиш</string>
+    <string name="pref_dexMetaKeyCapture_summary">Только Samsung Dex. Позволяет перехватывать «Alt+F4», «Meta+D», «Meta+E» и другие.</string>
+    <string name="pref_enableAccessibilityService">Включить службу доступности для ручного перехвата системных сочетаний клавиш.</string>
+    <string name="pref_enableAccessibilityService_summary">Открыть настройки доступности.</string>
+    <string name="pref_enableAccessibilityServiceAutomatically">Включить службу доступности для автоматического перехвата системных сочетаний клавиш.</string>
+    <string name="pref_enableAccessibilityServiceAutomatically_summary">Требуется разрешение WRITE_SECURE_SETTINGS.</string>
+    <string name="pref_pauseKeyInterceptingWithEsc">Приостанавливать перехват клавиш клавишей Esc</string>
+    <string name="pref_filterOutWinkey">Отфильтровывать перехваченную клавишу Win (Meta/Mod4).</string>
+    <string name="pref_filterOutWinkey_summary">Позволяет использовать сочетания Dex во время перехвата. Требуется служба доступности.</string>
+    <string name="pref_enableGboardCJK">Обход для включения Gboard CJK</string>
+    <string name="pref_enableGboardCJK_summary">Может потребоваться Android 14 и Gboard 14</string>
+
+    <string name="pref_clipboardEnable">Общий буфер обмена</string>
+    <string name="pref_requestNotificationPermission">Запросить разрешение на уведомления</string>
+    <string name="pref_xrMode">Режим Meta Oculus XR</string>
+    <string name="pref_configureResponseToUserActions">Настроить реакцию на действия пользователя</string>
+    <string name="pref_storeSecondaryDisplayPreferencesSeparately">Хранить настройки дополнительных дисплеев отдельно</string>
+    <string name="pref_storeSecondaryDisplayPreferencesSeparately_summary">Откройте этот экран на дисплее, который хотите настроить</string>
+
+    <string name="pref_adjustHeightForEK">Подстраивать высоту экрана под панель дополнительных клавиш</string>
+    <string name="pref_adjustHeightForEK_summary">Может вызывать мерцание экрана при переключении панели.</string>
+    <string name="pref_useTermuxEKBarBehaviour">Сбрасывать специальные клавиши после каждого нажатия</string>
+    <string name="pref_useTermuxEKBarBehaviour_summary">Используйте долгое нажатие для фиксации специальных клавиш</string>
+    <string name="pref_opacityEKBar">Непрозрачность панели дополнительных клавиш, %</string>
+    <string name="pref_extra_keys_config">Конфигурация дополнительных клавиш</string>
+
+    <string name="pref_swipeUpAction">Свайп тремя пальцами вверх</string>
+    <string name="pref_swipeDownAction">Свайп тремя пальцами вниз</string>
+    <string name="pref_volumeUpAction">Громкость вверх</string>
+    <string name="pref_volumeDownAction">Громкость вниз</string>
+    <string name="pref_backButtonAction">Кнопка «Назад»</string>
+    <string name="pref_notificationTapAction">Нажатие на уведомление</string>
+    <string name="pref_notificationButton0Action">Первая кнопка уведомления</string>
+    <string name="pref_notificationButton1Action">Вторая кнопка уведомления</string>
+    <string name="pref_mediaKeysAction">Медиаклавиши</string>
+
+    <string name="pref_summary_requiresExactOrCustom">Требуется режим разрешения экрана «точный» или «пользовательский»</string>
+    <string name="pref_summary_requiresIntercepting">Требуется перехват системных сочетаний клавиш в режиме Dex или через службу доступности</string>
+    <string name="pref_summary_requiresTrackpadAndNative">Требуется режим сенсорного ввода «Тачпад» и режим разрешения экрана, отличный от «нативного»</string>
+    <string name="fexcore_config">FEXCore</string>
+    <string name="fexcore_preset">Предустановка FEXCore</string>
+    <string name="installed_driver">Установленный драйвер</string>
+    <string name="driver_repositories">Репозитории драйверов</string>
+    <string name="check_for_driver_updates">Проверить обновления драйверов</string>
+    <string name="install_driver_from_file">Установить драйвер из файла</string>
+    <string name="adrenotools_gpu_drivers">GPU-драйверы Adrenotools</string>
+    <string name="install_drivers">Установить драйверы</string>
+    <string name="install_drivers_message">Сейчас вам будет предложено выбрать драйвер. Это должны быть те же драйверы, что используются в других эмуляторах, например Yuzu, Dolphin, Citra и т. д.</string>
+    <string name="install_drivers_warning">Учтите, что из-за ограничений современных эмуляторов ПК драйверы Qualcomm могут не работать на чипсетах ниже 8 Gen2 без патча.</string>
+    <string name="enable_vulkan_api_dump">Включить дамп вызовов Vulkan API в файл.</string>
+    <string name="dll_emulator">32-битный эмулятор</string>
+    <string name="open_with_android_browser">Открывать браузер Android в Wine</string>
+    <string name="share_android_clipboard">Общий буфер обмена Android с Wine</string>
+    <string name="ddraw_wrapper">Обёртка DDraw</string>
+    <string name="fexcore_version">Версия FEXCore</string>
+    <string name="graphics_driver_max_device_memory">Максимум памяти устройства</string>
+    <string name="graphics_driver_sync_frame">Синхронизировать каждый кадр</string>
+    <string name="graphics_driver_disable_present_wait">Отключить KHR_present_wait</string>
+    <string name="graphics_driver_present_modes">Режимы представления</string>
+    <string name="graphics_driver_resource_type">Тип ресурса памяти</string>
+    <string name="graphics_driver_vulkan_version">Версия Vulkan</string>
+    <string name="graphics_driver_bcn_emulation">Эмуляция BCn</string>
+    <string name="graphics_driver_bcn_emulation_type">Тип эмуляции BCn</string>
+    <string name="graphics_driver_bcn_emulation_cache">Кэш эмуляции BCn</string>
+    <string name="vkbasalt">vkBasalt</string>
+    <string name="vkbasalt_sharpness_effects">Эффект резкости</string>
+    <string name="vkbasalt_sharpness_level">Уровень резкости</string>
+    <string name="num_controllers">Количество контроллеров</string>
+    <string name="vkbasalt_sharpness_denoise">Шумоподавление резкости</string>
+    <string name="shutdown">Завершить работу</string>
+    <string name="disable_mouse">Переключить мышь</string>
+    <string name="installing_wine_files">Установка файлов Wine...</string>
+    <string name="installing_drivers_files">Установка системных файлов драйвера...</string>
+    <string name="high_refresh_rate">Включить режим высокой частоты обновления</string>
+    <string name="pause_resume_wine">Приостанавливать Wine, когда приложение в фоне</string>
+    <string name="release_protons">Удалить Proton</string>
+    <string name="available_protons">Доступные Proton</string>
+    <string name="download_from_contents">Скачать из контента</string>
+    <string name="select_local_file">Выбрать локальный файл</string>
+    <string name="download_proton">Скачать Proton</string>
+    <string name="delete_proton">Удалить Proton</string>
+    <string name="select_proton">Выбрать Proton</string>
+    <string name="downloading_proton">Скачивание Proton…</string>
+    <string name="unable_to_install_proton">Не удалось установить Proton</string>
+    <string name="no_protons_to_delete">Не выбран удаляемый Proton</string>
+    <string name="download_proton_description">Установить пакет Proton из релиза GitHub</string>
+    <string name="download_from_contents_description">Просмотреть пакеты Proton или Wine в контенте</string>
+    <string name="select_local_file_description">Установить пакет Proton или Wine из хранилища</string>
+    <string name="delete_proton_description">Удалить выбранный установленный пакет</string>
+    <string name="proton_package_installed">Установлено</string>
+    <string name="proton_package_not_installed">Нажмите, чтобы скачать и установить</string>
+    <string name="install">Установить</string>
+    <string name="select">Выбрать</string>
+    <string name="wine_version_locked_for_existing_container">Версия Wine заблокирована для существующих контейнеров</string>
+    <string name="library">Библиотека</string>
+    <string name="configure_container">Настроить контейнер</string>
+    <string name="launch_environment">Запустить среду</string>
+    <string name="video">Видео</string>
+    <string name="storage">Хранилище</string>
+    <string name="quick_settings">Быстрые настройки</string>
+    <string name="advanced_settings">Дополнительные настройки</string>
+    <string name="global_compatibility_profile">Глобальный профиль совместимости</string>
+    <string name="profile_compatibility">Совместимость</string>
+    <string name="profile_balanced">Сбалансированный</string>
+    <string name="profile_performance">Производительность</string>
+    <string name="profile_custom">Пользовательский</string>
+    <string name="play">Играть</string>
+    <string name="arguments">Аргументы</string>
+    <string name="game_folder">Папка игры</string>
+
+    <string name="magnifier_not_available">Лупа недоступна в режиме DisplayX</string>
+    <string name="codecs">Кодеки</string>
+    <string name="builtin_decoder">Встроенный декодер</string>
+    <string name="software_decoding">Программное декодирование</string>
+    <string name="video_decoder_compatibility_note">Доступные бэкенды зависят от сборки Wine/Proton. FFmpeg требует поддержки переключения winedmo.</string>
+    <string name="steam_cloud_saves">Steam Cloud</string>
+    <string name="steam_cloud_conflict">Конфликт сохранений</string>
+    <string name="steam_cloud_conflict_help">Местные и Steam облачные сбережения отличаются. Выберите, какую копию сохранить. Возвращение отменяет синхронизацию и оставляет обе копии нетронутыми.</string>
+    <string name="steam_cloud_use_remote">Использовать Steam Cloud</string>
+    <string name="steam_cloud_keep_local">Оставить локальное</string>
+    <string name="steam_cloud_failed">Steam Облака не смогла завершить синхронизацию. Игра не была запущена, чтобы защитить ваши сбережения. Возвращайтесь на страницу игры, чтобы попробовать снова или выбрать Offline.</string>
+    <string name="steam_cloud_synced">Последнее синхронизирование: %1$s</string>
+    <string name="steam_cloud_disabled">Steam Cloud недоступна или отключена для этой игры/аккаунта.</string>
+    <string name="steam_cloud_not_synced">Пока нет подтвержденной синхронизации.</string>
+    <string name="steam_cloud_pending">Синхронизация не завершена, локальные записи хранятся.</string>
+    <string name="steam_cloud_help">Steam Клиент загружает хранилища в облаке до запуска и загружает их после нормального выхода, для игр, которые поддерживают Steam Cloud. Местные резервные копии остаются отдельными. Offline/Goldberg может использовать различные папки сохранения и не загружает хранилища или достижения.</string>
+    <string name="steam_cloud_backup">Местные подкрепления</string>
+    <string name="steam_cloud_uploaded">Облачный загрузка подтверждена: %1$s</string>
+    <string name="steam_cloud_downloaded">Облачный загрузка подтверждена: %1$s</string>
+    <string name="steam_download_folder">Папка загрузок Steam</string>
+    <string name="steam_choose_folder">Выбрать папку</string>
+    <string name="steam_default_folder">Использовать по умолчанию</string>
+    <string name="steam_folder_help">Действующие игры и паузированные загрузки сохраняют свою оригинальную папку.</string>
+    <string name="steam_folder_unavailable">Выберите записываемый локальный папку. Облачные/документные провайдеры не являются выполняемыми файлосистемами путями.</string>
+    <string name="steam_friends">Друзья</string>
+    <string name="steam_social_disabled">Включить друзья / чат в настройках магазина.</string>
+    <string name="steam_friends_empty">Подключение к Steam для загрузки друзей. В игровом чате требуется режим Steam Клиент.</string>
+    <string name="steam_friend_ingame">В игре</string>
+    <string name="steam_chat_you">Вы</string>
+    <string name="steam_chat_message">Сообщение</string>
+    <string name="steam_chat_send">Отправить</string>
+    <string name="steam_achievement_notifications">Уведомления о достижениях в игре</string>
+    <string name="steam_achievement_sync">Синхронизировать офлайн-достижения со Steam</string>
+    <string name="steam_achievement_sync_help">Оффлайн-отключения остаются локальными, если синхронизация не включена. Ожиданные отключения загружаются после возвращения в сеть; неудачные или отказанные обновления остаются в очереди. Онлайн-игры используют настоящий Steam API.</string>
+    <string name="steam_play_setup">Запуск игры</string>
+    <string name="steam_cloud_sync_now">Синхронизировать Steam Cloud сейчас</string>
+    <string name="steam_cloud_manual_help">Ручная синхронизация использует сессию Steam без Wine.</string>
+    <string name="steam_native_cloud_help">Синхронизация теперь передает сбережения через сессию Android Steam, без Wine. Существующие контейнеры Windows обеспечивают пути сбережения.</string>
+    <string name="steam_native_cloud_checking">Проверка Steam Cloud…</string>
+    <string name="steam_native_cloud_files">%1$d сохранить файлы; %2$d конфликты.</string>
+    <string name="steam_native_cloud_done">Синхронизация подтверждена. Предыдущие локальные копии: %1$s</string>
+    <string name="steam_native_cloud_busy">Подождите, пока завершится синхронизация облака.</string>
+    <string name="steam_download_verifying">Проверка файлов…</string>
+    <string name="steam_download_estimating">Оценка…</string>
+    <string name="steam_download_timing">%1$s MiB/s · Остаток: %2$s</string>
+    <string name="ui_component_uninstall_failed">Не удалось удалить этот компонент.</string>
+    <string name="steam_cloud_download_action">Скачать из Steam Cloud</string>
+    <string name="steam_cloud_upload_action">Загрузить локальное сохранение</string>
+    <string name="steam_cloud_transfer_done">Перенос завершён</string>
+    <string name="steam_cloud_files_found">%1$d хранить файлы в облаке</string>
+    <string name="steam_cloud_save_date">Дата сохранения: %1$s</string>
+    <string name="steam_cloud_date_unknown">Дата сохранения недоступна</string>
+    <string name="steam_cloud_remote_label">Сбережение в облаке</string>
+    <string name="steam_cloud_local_label">Местное сохранение</string>
+    <string name="steam_cloud_no_remote">Никаких облаков не найдено</string>
+    <string name="steam_cloud_no_local">Никаких местных спасателей не найдено</string>
+    <string name="steam_cloud_last_saved">Последнее сохранение: %1$s</string>
+    <string name="steam_cloud_retry">Повторить</string>
+    <string name="steam_mode_downloading">Загружаю компонент вне интернета...</string>
+    <string name="steam_mode_verifying">Проверяю компонент офлайн...</string>
+    <string name="steam_mode_extracting">Выводы компонентов...</string>
+    <string name="steam_mode_preparing">Подготавливаю режим отключения...</string>
+    <string name="steam_mode_client">Подготавливаю клиента...</string>
+    <string name="steam_cloud_client_fallback">Если хранилище в облаке не может быть загружено, запустите игру с помощью Steam клиента, чтобы восстановить его.</string>
+    <string name="steam_cloud_pending_files">%1$d файлы для передачи</string>
+    <string name="steam_cloud_already_updated">Сбережения уже актуальны</string>
+    <string name="steam_cloud_apply_download">Загрузить и применить</string>
+    <string name="steam_cloud_confirm_upload">Загрузка в Steam Cloud</string>
+    <string name="steam_ui_demos">Демо</string>
+    <string name="steam_ui_no_demos">В вашей библиотеке Steam нет демо</string>
+    <string name="steam_store_details">Подробности</string>
+    <string name="steam_store_dlc">DLC</string>
+    <string name="steam_store_cloud">Облачные сохранения</string>
+    <string name="steam_store_media">Медиа</string>
+    <string name="steam_store_no_data">Подробности игры отсутствуют</string>
+    <string name="steam_store_no_dlc">Нет информации о DLC</string>
+    <string name="steam_store_dlc_count">%1$d записи DLC</string>
+    <string name="steam_store_cloud_setup">Установка и конфигурация игрового контейнера для передачи облачных сбережений.</string>
+    <string name="steam_store_no_media">Нет средств массовой информации</string>
+    <string name="steam_store_videos">Видео</string>
+    <string name="steam_store_game_size">Размер: %1$s</string>
+    <string name="steam_store_size_unknown">Недоступная</string>
+    <string name="steam_store_version">Версия</string>
+    <string name="steam_store_language">Язык</string>
+    <string name="steam_store_apply_options">Скачать выбранную версию/язык</string>
+    <string name="steam_download_cancel_delete">Отменить и удалить</string>
+    <string name="steam_download_cancel_confirm">Удалить все частично загруженные игровые файлы?</string>
+    <string name="ui_frame_generation_engine">Движок генерации кадров</string>
+    <string name="sidebar_frame_generation_switch_failed">Не мог заменить двигатели генерации кадров.</string>
+    <string name="ui_enable_wfg_frame_generation">Включить генерацию кадров WFG</string>
+    <string name="steam_cloud_launch_failed">Steam Облака не смогла завершить синхронизацию. Перепробуйте или начните с локальных сохранений. Начав без синхронизации, автоматические загрузки запуска пропускаются для этой сессии.</string>
+    <string name="steam_cloud_launch_continue">Начать без синхронизации</string>
+    <string name="steam_cloud_launch_retry">Попробуй еще раз.</string>
+    <string name="steam_cloud_launch_cancel">Отменить запуск</string>
+    <string name="ui_lossless_dxbc_translation_failed">Не удалось преобразовать шейдеры DXBC в этой DLL. Предыдущий кэш LSFG сохранён.</string>
+    <string name="storage_backup">Резервное копирование</string>
+    <string name="storage_restore">Восстановить резервную копию</string>
+    <string name="storage_backup_done">Резервная копия сохранена.</string>
+    <string name="storage_restore_done">Резервная копия восстановлена. Перезапустите Ludashi, чтобы перезагрузить все настройки.</string>
+    <string name="storage_restore_confirm">Восстановить компоненты, игры, сохранения и настройки? Существующие файлы будут заменены. Контейнеры не включены.</string>
+    <string name="storage_remove_container">Игры и сохранения в этом контейнере также будут удалены.</string>
+    <string name="ui_hide_cursor">Скрыть курсор мыши</string>
+    <string name="library_show_uninstalled">Неустановленные</string>
+    <string name="storage_settings">Настройки</string>
+<string name="gog_pause_download">Пауза</string>
+<string name="gog_resume_download">Продолжить</string>
+<string name="gog_delete_download">Удалить загрузку</string>
+<string name="gog_download_cancelled">Отменено</string>
+    <string name="steam_demo_access_denied">Steam отказал в доступе к этой демо-загрузке. Если демо все еще предлагается, добавьте его на тот же Steam аккаунт в Steam и попробуйте снова.</string>
+    <string name="itch_remove_installed_help">Эта игра itch.io установлена. Удалить только настройку или удалить игру и удалить ее настройку.</string>
+    <string name="itch_remove_shortcut_only">Удалить только кратчайшие пути</string>
+    <string name="app_info_updates">Обновления приложения</string>
+    <string name="app_info_installed">Установленная версия</string>
+    <string name="app_info_channel">Канал обновлений</string>
+    <string name="app_info_stable">Стабильный</string>
+    <string name="app_info_development">Разработка</string>
+    <string name="app_info_dev_description">Экспериментальные сборки из GitHub Actions.</string>
+    <string name="app_info_stable_description">Получать только стабильные релизы.</string>
+    <string name="app_info_download_install">Скачать и установить</string>
+    <string name="app_info_check_updates">Проверить обновления</string>
+    <string name="app_info_report_issue">Сообщить о проблеме</string>
+    <string name="app_info_close">Закрыть</string>
+    <string name="app_info_developed_by">Разработано</string>
+    <string name="app_info_maintainer">Сопровождающий</string>
+    <string name="app_info_forked_from">Основано на</string>
+</resources>

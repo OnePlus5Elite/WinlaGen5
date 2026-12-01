@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Язык приложения</string>
+    <string name="app_language_system">Системный язык</string>
+    <string name="app_language_english" translatable="false">English</string>
+    <string name="app_language_russian" translatable="false">Русский</string>
+    <string name="app_language_pt_br" translatable="false">Português (Brasil)</string>
+</resources>
