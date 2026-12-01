@@ -1,10 +1,7 @@
-<p align="center">
-  <img src="logo.png" alt="Winlator NeuralScale (Ludashi FSR 4 NPU & Multi-Upscaler Fork)" width="600">
-</p>
+<img width="1536" height="1024" alt="1364083" src="https://github.com/user-attachments/assets/d9876275-535c-49a9-86a5-acc25c8d4e82" />
+# WinlaGen5
 
-# Winlator NeuralScale
-
-**Winlator NeuralScale** is a performance-focused fork of [StevenMXZ/Winlator-Ludashi](https://github.com/StevenMXZ/Winlator-Ludashi) (`5.0` / Winlator Bionic) featuring a **complete, live-switchable multi-backend upscaler suite** powered by **Qualcomm Hexagon HTP NPU offload**, **Adreno Vulkan DP4a compute shaders**, and **Intel XeSS 3.0**, alongside **RTX 2060 DLSS spoofing** and **Winlator VRAM override fixes** for PC games running under Wine / DXVK / vkd3d-proton.
+**WinlaGen5** is a performance-focused fork of [Michaelisomer-cyber/Winlator-NeuralScale](https://github.com/michaelisomer-cyber/Winlator-NeuralScale.git) (`5.0` / Winlator Bionic) featuring a **complete, live-switchable multi-backend upscaler suite** powered by **Qualcomm Hexagon HTP NPU offload**, **Adreno Vulkan DP4a compute shaders**, and **Intel XeSS 3.0**, alongside **RTX 2060 DLSS spoofing** and **Winlator VRAM override fixes** for PC games running under Wine / DXVK / vkd3d-proton.
 
 > Tested and verified on **Snapdragon 8 Elite Gen 5 (Adreno 840 + Hexagon HTP v81)** running **Cyberpunk 2077 (DX12)** and **Red Dead Redemption 2 (Vulkan)**.
 
