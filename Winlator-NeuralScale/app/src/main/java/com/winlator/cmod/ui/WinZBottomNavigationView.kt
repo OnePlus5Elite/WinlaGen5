@@ -6,18 +6,22 @@ import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.text.TextUtils
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.TextViewCompat
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigation.NavigationBarView
-import com.google.android.material.navigationrail.NavigationRailView
 import com.winlator.cmod.ContainersFragment
 import com.winlator.cmod.FileManagerFragment
 import com.winlator.cmod.InputControlsFragment
@@ -33,7 +37,9 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : FrameLayout(context, attrs, defStyleAttr) {
 
-    private var navigation: NavigationBarView
+    private val navigation: BottomNavigationView
+    private val sideNavigation: LinearLayout
+    private val sideItems = LinkedHashMap<Int, TextView>()
     private var sideLayout = isLandscape()
     private var selectedItemId = R.id.bottom_nav_library
     private var itemSelectedListener: NavigationBarView.OnItemSelectedListener? = null
@@ -55,9 +61,24 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             applyInsets(insets)
             insets
         }
-        navigation = createNavigationView(sideLayout)
-        configureNavigation(navigation, sideLayout)
+
+        navigation = BottomNavigationView(
+            context,
+            null,
+            com.google.android.material.R.attr.bottomNavigationStyle
+        )
+        configureBottomNavigation()
         addView(navigation, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+
+        sideNavigation = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, dp(8), 0, dp(8))
+        }
+        addView(sideNavigation, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        buildSideItems()
+
+        updatePresentation()
         updateBackground()
         updateLayoutParams()
         setInitialSelection()
@@ -123,6 +144,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
         syncingSelection = true
         navigation.setSelectedItemId(itemId)
         syncingSelection = false
+        refreshSideItems()
     }
 
     fun setOnItemSelectedListener(listener: NavigationBarView.OnItemSelectedListener?) {
@@ -132,11 +154,13 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     fun setItemIconTintList(tintList: ColorStateList?) {
         iconTintList = tintList
         navigation.itemIconTintList = tintList
+        refreshSideItems()
     }
 
     fun setItemTextColor(color: ColorStateList?) {
         textColor = color
         navigation.itemTextColor = color
+        refreshSideItems()
     }
 
     fun setItemRippleColor(color: ColorStateList?) {
@@ -155,77 +179,93 @@ class WinZBottomNavigationView @JvmOverloads constructor(
         ViewCompat.requestApplyInsets(this)
     }
 
-    private fun updatePresentation() {
-        val desiredSideLayout = isLandscape()
-        if (desiredSideLayout == sideLayout) {
-            updateLayoutParams()
-            return
+    fun refreshSideItems() {
+        val menu = navigation.menu
+        val iconTint = iconTintList
+            ?: ContextCompat.getColorStateList(context, R.color.ui_bottom_navigation_item)
+            ?: ColorStateList.valueOf(Color.WHITE)
+        val labelColor = textColor
+            ?: ContextCompat.getColorStateList(context, R.color.ui_bottom_navigation_item)
+            ?: ColorStateList.valueOf(Color.WHITE)
+        for ((itemId, itemView) in sideItems) {
+            val item = menu.findItem(itemId) ?: continue
+            val selected = itemId == selectedItemId
+            val state = if (selected) intArrayOf(android.R.attr.state_checked) else intArrayOf()
+            itemView.text = item.title
+            itemView.setCompoundDrawablesWithIntrinsicBounds(null, item.icon, null, null)
+            TextViewCompat.setCompoundDrawableTintList(
+                itemView,
+                ColorStateList.valueOf(iconTint.getColorForState(state, iconTint.defaultColor))
+            )
+            itemView.setTextColor(labelColor.getColorForState(state, labelColor.defaultColor))
+            itemView.setBackgroundResource(
+                if (selected) R.drawable.ui_bottom_nav_selected else android.R.color.transparent
+            )
+            itemView.isSelected = selected
         }
-        val previous = navigation
-        val replacement = createNavigationView(desiredSideLayout)
-        configureNavigation(replacement, desiredSideLayout)
-        copyMenuState(previous, replacement)
-        removeView(previous)
-        sideLayout = desiredSideLayout
-        navigation = replacement
-        addView(replacement, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        updateBackground()
-        updateLayoutParams()
-        ViewCompat.requestApplyInsets(this)
     }
 
-    private fun createNavigationView(side: Boolean): NavigationBarView =
-        if (side) NavigationRailView(context)
-        else BottomNavigationView(context, null, com.google.android.material.R.attr.bottomNavigationStyle)
-
-    private fun configureNavigation(view: NavigationBarView, side: Boolean) {
-        view.inflateMenu(R.menu.enhanced_bottom_navigation)
-        view.itemIconSize = dp(24)
-        view.itemIconTintList = iconTintList
+    private fun configureBottomNavigation() {
+        navigation.inflateMenu(R.menu.enhanced_bottom_navigation)
+        navigation.itemIconSize = dp(24)
+        navigation.itemIconTintList = iconTintList
             ?: ContextCompat.getColorStateList(context, R.color.ui_bottom_navigation_item)
-        view.itemTextColor = textColor
+        navigation.itemTextColor = textColor
             ?: ContextCompat.getColorStateList(context, R.color.ui_bottom_navigation_item)
-        view.itemRippleColor = rippleColor ?: ColorStateList.valueOf(0x33FFFFFF)
-        view.itemBackground = ColorDrawable(Color.TRANSPARENT)
-        view.setBackgroundColor(Color.TRANSPARENT)
-        view.setItemTextAppearanceInactive(R.style.BottomNavTextInactive)
-        view.setItemTextAppearanceActive(R.style.BottomNavTextActive)
-        view.labelVisibilityMode = NavigationBarView.LABEL_VISIBILITY_LABELED
-        view.fitsSystemWindows = false
-        if (view is NavigationRailView) {
-            view.menuGravity = Gravity.CENTER
-            view.minimumWidth = sideWidth
-        }
-        ViewCompat.setOnApplyWindowInsetsListener(view) { target, insets ->
-            if (side) target.setPadding(dp(4), dp(8), dp(4), dp(8))
-            else target.setPadding(0, 0, 0, 0)
+        navigation.itemRippleColor = rippleColor ?: ColorStateList.valueOf(0x33FFFFFF)
+        navigation.itemBackground = ColorDrawable(Color.TRANSPARENT)
+        navigation.setBackgroundColor(Color.TRANSPARENT)
+        navigation.setItemTextAppearanceInactive(R.style.BottomNavTextInactive)
+        navigation.setItemTextAppearanceActive(R.style.BottomNavTextActive)
+        navigation.labelVisibilityMode = NavigationBarView.LABEL_VISIBILITY_LABELED
+        navigation.fitsSystemWindows = false
+        ViewCompat.setOnApplyWindowInsetsListener(navigation) { target, insets ->
+            target.setPadding(0, 0, 0, 0)
             insets
         }
-        view.setOnItemSelectedListener { item ->
+        navigation.setOnItemSelectedListener { item ->
             selectedItemId = item.itemId
+            refreshSideItems()
             if (syncingSelection) true
             else itemSelectedListener?.onNavigationItemSelected(item) ?: false
         }
     }
 
-    private fun copyMenuState(from: NavigationBarView, to: NavigationBarView) {
-        for (index in 0 until from.menu.size()) {
-            val oldItem = from.menu.getItem(index)
-            val newItem = to.menu.findItem(oldItem.itemId) ?: continue
-            newItem.icon = oldItem.icon
-            newItem.title = oldItem.title
-            newItem.isCheckable = oldItem.isCheckable
+    private fun buildSideItems() {
+        sideNavigation.removeAllViews()
+        sideItems.clear()
+        val menu = navigation.menu
+        for (index in 0 until menu.size()) {
+            val item = menu.getItem(index)
+            if (!item.isVisible) continue
+            val itemView = TextView(context).apply {
+                id = item.itemId
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
+                maxLines = 2
+                ellipsize = TextUtils.TruncateAt.END
+                includeFontPadding = false
+                setPadding(dp(4), dp(4), dp(4), dp(4))
+                isClickable = true
+                isFocusable = true
+                text = item.title
+                setOnClickListener { navigation.setSelectedItemId(item.itemId) }
+            }
+            itemView.setCompoundDrawablePadding(dp(4))
+            sideNavigation.addView(itemView, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(64)))
+            sideItems[item.itemId] = itemView
         }
-        selectedItemId = from.selectedItemId.takeIf { it != 0 } ?: selectedItemId
-        syncingSelection = true
-        to.setSelectedItemId(selectedItemId)
-        syncingSelection = false
+        refreshSideItems()
     }
 
-    private fun setInitialSelection() {
-        syncingSelection = true
-        navigation.setSelectedItemId(selectedItemId)
-        syncingSelection = false
+    private fun updatePresentation() {
+        sideLayout = isLandscape()
+        navigation.visibility = if (sideLayout) View.GONE else View.VISIBLE
+        sideNavigation.visibility = if (sideLayout) View.VISIBLE else View.GONE
+        updateBackground()
+        updateLayoutParams()
+        refreshSideItems()
+        ViewCompat.requestApplyInsets(this)
     }
 
     private fun updateLayoutParams() {
@@ -286,6 +326,13 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             current is FileManagerFragment ||
             current is StoresHubFragment
         if (topLevel && visibility != View.VISIBLE) visibility = View.VISIBLE
+    }
+
+    private fun setInitialSelection() {
+        syncingSelection = true
+        navigation.setSelectedItemId(selectedItemId)
+        syncingSelection = false
+        refreshSideItems()
     }
 
     private fun isLandscape(): Boolean =

@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -43,6 +44,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.winlator.cmod.R
 import com.winlator.cmod.XServerDisplayActivity
+import com.winlator.cmod.contents.AdrenotoolsManager
+import com.winlator.cmod.ui.container.ContainerVulkanExtensionsV2
+import com.winlator.cmod.ui.container.loadContainerGpuNamesV2
+import com.winlator.cmod.ui.settings.SettingChoice
+import com.winlator.cmod.ui.settings.SettingMappedChoice
+import com.winlator.cmod.ui.settings.SettingToggle
+import com.winlator.cmod.ui.settings.SettingsCard
+import com.winlator.cmod.ui.settings.SettingsDivider
+import com.winlator.cmod.ui.settings.readConfig
+import com.winlator.cmod.ui.settings.writeConfig
 import com.winlator.cmod.ui.theme.*
 import com.winlator.cmod.widget.SeekBar as LegacySlider
 
@@ -180,6 +191,7 @@ private fun Sidebar(state: ModernSidebarController) {
                             LegacyFields(source, revision, true, state::refresh,
                                 stringResource(section.label),
                                 if (panel == R.id.LLSubInput) state else null)
+                        if (panel == R.id.LLSubGraphics) GraphicsAdvancedCard(state, revision)
                     }
                 }
             }
@@ -339,6 +351,188 @@ private fun FullscreenModeSelector(state: ModernSidebarController) {
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GraphicsAdvancedCard(state: ModernSidebarController, revision: Int) {
+    val container = state.activity.container ?: return
+    @Suppress("UNUSED_VARIABLE") val snapshot = revision
+    val context = LocalContext.current
+    var expanded by remember { mutableStateOf(false) }
+    val gpuNames = remember { loadContainerGpuNamesV2(context) }
+    val rendererDrivers = remember {
+        val result = linkedMapOf("system" to "System")
+        runCatching {
+            val manager = AdrenotoolsManager(context)
+            manager.enumerateRendererDrivers().forEach { id ->
+                val label = listOf(manager.getDriverName(id), manager.getDriverVersion(id))
+                    .filter { it.isNotBlank() }
+                    .joinToString(" ")
+                    .ifBlank { id }
+                result[id] = label
+            }
+        }
+        result
+    }
+    fun saveGraphics(key: String, value: String) {
+        container.graphicsDriverConfig = writeConfig(container.graphicsDriverConfig, key, value, ';')
+        container.saveData()
+        state.refresh()
+    }
+    fun saveContainer(update: () -> Unit) {
+        update()
+        container.saveData()
+        state.refresh()
+    }
+
+    val config = container.graphicsDriverConfig
+    val driverVersion = readConfig(config, "version", ';').ifBlank { "System" }
+    val vulkanVersion = readConfig(config, "vulkanVersion", ';').ifBlank { "1.3" }
+    val gpuName = readConfig(config, "gpuName", ';').ifBlank { "Device" }
+    val maxMemory = readConfig(config, "maxDeviceMemory", ';').ifBlank { "0" }
+    val driverPresentMode = readConfig(config, "presentMode", ';').ifBlank { "mailbox" }
+    val resourceType = readConfig(config, "resourceType", ';').ifBlank { "auto" }
+    val bcnEmulation = readConfig(config, "bcnEmulation", ';').ifBlank { "auto" }
+    val bcnType = readConfig(config, "bcnEmulationType", ';').ifBlank { "compute" }
+    val bcnCache = readConfig(config, "bcnEmulationCache", ';') == "1"
+    val blacklistedExtensions = readConfig(config, "blacklistedExtensions", ';')
+    val surfaceFormat = container.surfaceFormat
+    val rendererPresentMode = container.rendererPresentMode
+    val rendererDriver = container.rendererDriverId
+    val filterMode = container.rendererFilterMode
+    val filters = if (container.isRendererNative()) listOf("Bilinear", "Nearest neighbor")
+    else listOf(
+        "Bilinear",
+        "Nearest neighbor",
+        "Snapdragon Super Resolution",
+        "AMD FidelityFX Super Resolution",
+        "Lanczos 2 (16-tap)",
+        "Color Boost"
+    )
+
+    SettingsCard {
+        Surface(
+            onClick = { expanded = !expanded },
+            color = Color.Transparent,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        uiStr(R.string.advanced),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        uiStr(R.string.ui_driver_version_vulkan_resource_and_bcn_settings),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+                Icon(
+                    if (expanded) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
+                    null
+                )
+            }
+        }
+        if (expanded) {
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.ui_surface_format),
+                if (surfaceFormat == "bgra8") "BGRA" else "RGBA",
+                listOf("RGBA", "BGRA")
+            ) { value ->
+                saveContainer { container.surfaceFormat = if (value == "BGRA") "bgra8" else "rgba8" }
+            }
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.ui_present_mode),
+                rendererPresentMode,
+                listOf("mailbox", "fifo")
+            ) { value ->
+                saveContainer { container.rendererPresentMode = value }
+            }
+            SettingsDivider()
+            SettingMappedChoice(
+                uiStr(R.string.ui_renderer_driver),
+                rendererDriver,
+                rendererDrivers
+            ) { value ->
+                saveContainer { container.rendererDriverId = value }
+            }
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.ui_texture_filter),
+                filters.getOrElse(filterMode) { filters.first() },
+                filters
+            ) { value ->
+                saveContainer { container.rendererFilterMode = filters.indexOf(value).coerceAtLeast(0) }
+            }
+            SettingsDivider()
+            ContainerVulkanExtensionsV2(context, driverVersion, blacklistedExtensions) {
+                saveGraphics("blacklistedExtensions", it)
+            }
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.graphics_driver_vulkan_version),
+                vulkanVersion,
+                listOf("1.1", "1.2", "1.3")
+            ) { value ->
+                saveGraphics("vulkanVersion", value)
+            }
+            SettingsDivider()
+            SettingChoice(uiStr(R.string.gpu_name), gpuName, gpuNames) { value ->
+                saveGraphics("gpuName", value)
+            }
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.max_device_memory),
+                maxMemory,
+                listOf("0", "512", "1024", "2048", "4096", "8192", "12288", "16384")
+            ) { value ->
+                saveGraphics("maxDeviceMemory", value)
+            }
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.ui_driver_present_mode),
+                driverPresentMode,
+                listOf("mailbox", "fifo", "immediate", "relaxed")
+            ) { value ->
+                saveGraphics("presentMode", value)
+            }
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.ui_resource_type),
+                resourceType,
+                listOf("auto", "dmabuf", "ahb", "opaque")
+            ) { value ->
+                saveGraphics("resourceType", value)
+            }
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.ui_bcn_emulation),
+                bcnEmulation,
+                listOf("none", "partial", "full", "auto")
+            ) { value ->
+                saveGraphics("bcnEmulation", value)
+            }
+            SettingsDivider()
+            SettingChoice(
+                uiStr(R.string.ui_bcn_emulation_type),
+                bcnType,
+                listOf("software", "compute")
+            ) { value ->
+                saveGraphics("bcnEmulationType", value)
+            }
+            SettingsDivider()
+            SettingToggle(uiStr(R.string.ui_bcn_emulation_cache), bcnCache) { enabled ->
+                saveGraphics("bcnEmulationCache", if (enabled) "1" else "0")
             }
         }
     }

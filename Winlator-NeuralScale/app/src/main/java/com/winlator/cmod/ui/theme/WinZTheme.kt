@@ -9,12 +9,6 @@ import android.content.ContextWrapper
 import android.content.res.ColorStateList
 import android.view.View
 import androidx.appcompat.widget.Toolbar
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -22,9 +16,9 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,7 +48,12 @@ enum class WinlatorThemeType(
     private val descriptionId: Int
 ) {
     AMOLED("amoled", "AMOLED", R.string.ui_pure_black_background_for_oled_displays),
-    RAINBOW("rainbow", "Rainbow", R.string.ui_iridescent_rainbow_colors);
+    WHITE("white", "White", R.string.ui_theme_white_desc),
+    OCEAN("ocean", "Ocean", R.string.ui_theme_ocean_desc),
+    FOREST("forest", "Forest", R.string.ui_theme_forest_desc),
+    SUNSET("sunset", "Sunset", R.string.ui_theme_sunset_desc),
+    VIOLET("violet", "Violet", R.string.ui_theme_violet_desc),
+    CRIMSON("crimson", "Crimson", R.string.ui_theme_crimson_desc);
 
     val displayName: String get() = uiOptionLabel(nameKey)
     val description: String get() = uiStr(descriptionId)
@@ -114,40 +113,98 @@ private val AmoledColors = darkColorScheme(
     error = Color(0xFFFFB4AB), onError = Color(0xFF690005)
 )
 
-private fun rainbowColor(phase: Float, saturation: Float, value: Float): Color {
-    val hue = (((phase % 1f) + 1f) % 1f) * 360f
-    return Color.hsv(hue, saturation.coerceIn(0f, 1f), value.coerceIn(0f, 1f))
-}
+private val WhiteColors = lightColorScheme(
+    primary = Color(0xFF1F1F1F), onPrimary = Color.White,
+    primaryContainer = Color(0xFFE2E2E2), onPrimaryContainer = Color(0xFF101010),
+    secondary = Color(0xFF4A4A4A), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFEAEAEA), onSecondaryContainer = Color(0xFF1A1A1A),
+    tertiary = Color(0xFF6B6B6B), onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFF0F0F0), onTertiaryContainer = Color(0xFF1F1F1F),
+    background = Color.White, onBackground = Color(0xFF111111),
+    surface = Color(0xFFFAFAFA), onSurface = Color(0xFF111111),
+    surfaceVariant = Color(0xFFF0F0F0), onSurfaceVariant = Color(0xFF555555),
+    outline = Color(0xFFBDBDBD), outlineVariant = Color(0xFFE0E0E0),
+    error = Color(0xFFBA1A1A), onError = Color.White
+)
 
-internal fun rainbowColorScheme(phase: Float): ColorScheme {
-    val primary = rainbowColor(phase, 0.78f, 1f)
-    val secondary = rainbowColor(phase + 0.33f, 0.72f, 1f)
-    val tertiary = rainbowColor(phase + 0.66f, 0.75f, 1f)
-    return darkColorScheme(
-        primary = primary, onPrimary = Color(0xFF0B0714),
-        primaryContainer = rainbowColor(phase + 0.02f, 0.65f, 0.28f),
-        onPrimaryContainer = rainbowColor(phase + 0.02f, 0.32f, 0.96f),
-        secondary = secondary, onSecondary = Color(0xFF0B0714),
-        secondaryContainer = rainbowColor(phase + 0.35f, 0.62f, 0.26f),
-        onSecondaryContainer = rainbowColor(phase + 0.35f, 0.30f, 0.96f),
-        tertiary = tertiary, onTertiary = Color(0xFF0B0714),
-        tertiaryContainer = rainbowColor(phase + 0.68f, 0.62f, 0.26f),
-        onTertiaryContainer = rainbowColor(phase + 0.68f, 0.30f, 0.96f),
-        background = rainbowColor(phase + 0.08f, 0.55f, 0.07f),
-        onBackground = Color(0xFFF8F5FF),
-        surface = rainbowColor(phase + 0.12f, 0.55f, 0.14f),
-        onSurface = Color(0xFFF8F5FF),
-        surfaceVariant = rainbowColor(phase + 0.18f, 0.50f, 0.22f),
-        onSurfaceVariant = rainbowColor(phase + 0.16f, 0.24f, 0.78f),
-        outline = rainbowColor(phase + 0.20f, 0.60f, 0.65f),
-        outlineVariant = rainbowColor(phase + 0.24f, 0.50f, 0.36f),
-        error = Color(0xFFFFB4AB), onError = Color(0xFF690005)
-    )
-}
+private val OceanColors = darkColorScheme(
+    primary = Color(0xFF4FC3F7), onPrimary = Color(0xFF00131F),
+    primaryContainer = Color(0xFF0A3A57), onPrimaryContainer = Color(0xFFB3E5FC),
+    secondary = Color(0xFF4DD0E1), onSecondary = Color(0xFF00151A),
+    secondaryContainer = Color(0xFF0B3B47), onSecondaryContainer = Color(0xFFB2EBF2),
+    tertiary = Color(0xFF82B1FF), onTertiary = Color(0xFF001A3D),
+    tertiaryContainer = Color(0xFF16345C), onTertiaryContainer = Color(0xFFD6E4FF),
+    background = Color(0xFF04121F), onBackground = Color(0xFFE6F4FF),
+    surface = Color(0xFF071A2C), onSurface = Color(0xFFEAF6FF),
+    surfaceVariant = Color(0xFF0D2740), onSurfaceVariant = Color(0xFFA9C7DB),
+    outline = Color(0xFF3D6B8A), outlineVariant = Color(0xFF1C3D55),
+    error = Color(0xFFFFB4AB), onError = Color(0xFF690005)
+)
+
+private val ForestColors = darkColorScheme(
+    primary = Color(0xFF66E39A), onPrimary = Color(0xFF00190B),
+    primaryContainer = Color(0xFF0F4428), onPrimaryContainer = Color(0xFFB9F6D0),
+    secondary = Color(0xFFA5D66F), onSecondary = Color(0xFF101F00),
+    secondaryContainer = Color(0xFF2A3D12), onSecondaryContainer = Color(0xFFDDF7B8),
+    tertiary = Color(0xFF5BD6C0), onTertiary = Color(0xFF002019),
+    tertiaryContainer = Color(0xFF0D4038), onTertiaryContainer = Color(0xFFB8F4E8),
+    background = Color(0xFF05140C), onBackground = Color(0xFFE8F7ED),
+    surface = Color(0xFF081F13), onSurface = Color(0xFFEDFBF1),
+    surfaceVariant = Color(0xFF0E2E1D), onSurfaceVariant = Color(0xFFAECBB9),
+    outline = Color(0xFF3F7457), outlineVariant = Color(0xFF1C4430),
+    error = Color(0xFFFFB4AB), onError = Color(0xFF690005)
+)
+
+private val SunsetColors = darkColorScheme(
+    primary = Color(0xFFFFB067), onPrimary = Color(0xFF2A1200),
+    primaryContainer = Color(0xFF5A2E10), onPrimaryContainer = Color(0xFFFFDCC2),
+    secondary = Color(0xFFFF8A65), onSecondary = Color(0xFF2A0A00),
+    secondaryContainer = Color(0xFF5C2415), onSecondaryContainer = Color(0xFFFFD9CE),
+    tertiary = Color(0xFFFFD54F), onTertiary = Color(0xFF261A00),
+    tertiaryContainer = Color(0xFF4D3B00), onTertiaryContainer = Color(0xFFFFE9A8),
+    background = Color(0xFF1A0B05), onBackground = Color(0xFFFFF1E6),
+    surface = Color(0xFF241008), onSurface = Color(0xFFFFF3EA),
+    surfaceVariant = Color(0xFF33180D), onSurfaceVariant = Color(0xFFD9B49C),
+    outline = Color(0xFF8C5636), outlineVariant = Color(0xFF4A2917),
+    error = Color(0xFFFFB4AB), onError = Color(0xFF690005)
+)
+
+private val VioletColors = darkColorScheme(
+    primary = Color(0xFFC9A7FF), onPrimary = Color(0xFF1A0038),
+    primaryContainer = Color(0xFF3D1F66), onPrimaryContainer = Color(0xFFEBD9FF),
+    secondary = Color(0xFFFF9BD6), onSecondary = Color(0xFF330A26),
+    secondaryContainer = Color(0xFF4F1D3E), onSecondaryContainer = Color(0xFFFFD7EF),
+    tertiary = Color(0xFF9FC6FF), onTertiary = Color(0xFF001A3D),
+    tertiaryContainer = Color(0xFF1E3A66), onTertiaryContainer = Color(0xFFD7E6FF),
+    background = Color(0xFF0E061A), onBackground = Color(0xFFF3EAFF),
+    surface = Color(0xFF160B26), onSurface = Color(0xFFF6EEFF),
+    surfaceVariant = Color(0xFF241538), onSurfaceVariant = Color(0xFFCDBBE3),
+    outline = Color(0xFF6D5690), outlineVariant = Color(0xFF3A2954),
+    error = Color(0xFFFFB4AB), onError = Color(0xFF690005)
+)
+
+private val CrimsonColors = darkColorScheme(
+    primary = Color(0xFFFF8A9E), onPrimary = Color(0xFF33000D),
+    primaryContainer = Color(0xFF5C1424), onPrimaryContainer = Color(0xFFFFD9DF),
+    secondary = Color(0xFFFFB07A), onSecondary = Color(0xFF2B1200),
+    secondaryContainer = Color(0xFF4D2410), onSecondaryContainer = Color(0xFFFFDEC8),
+    tertiary = Color(0xFFE7C66B), onTertiary = Color(0xFF261C00),
+    tertiaryContainer = Color(0xFF463700), onTertiaryContainer = Color(0xFFFFE9A8),
+    background = Color(0xFF17060A), onBackground = Color(0xFFFFECEF),
+    surface = Color(0xFF220A10), onSurface = Color(0xFFFFF0F3),
+    surfaceVariant = Color(0xFF31121A), onSurfaceVariant = Color(0xFFDCB4BE),
+    outline = Color(0xFF8A4C5C), outlineVariant = Color(0xFF4A2530),
+    error = Color(0xFFFFB4AB), onError = Color(0xFF690005)
+)
 
 internal fun winlatorColorScheme(theme: WinlatorThemeType): ColorScheme = when (theme) {
     WinlatorThemeType.AMOLED -> AmoledColors
-    WinlatorThemeType.RAINBOW -> rainbowColorScheme(0.90f)
+    WinlatorThemeType.WHITE -> WhiteColors
+    WinlatorThemeType.OCEAN -> OceanColors
+    WinlatorThemeType.FOREST -> ForestColors
+    WinlatorThemeType.SUNSET -> SunsetColors
+    WinlatorThemeType.VIOLET -> VioletColors
+    WinlatorThemeType.CRIMSON -> CrimsonColors
 }
 
 internal val WinlatorTypography = Typography(
@@ -171,21 +228,7 @@ internal val WinlatorShapes = Shapes(
 fun WinlatorTheme(content: @Composable () -> Unit) {
     com.winlator.cmod.ui.UiStrings.install(LocalContext.current)
     val theme = WinlatorThemeManager.currentTheme()
-    val colors = if (theme == WinlatorThemeType.RAINBOW) {
-        val transition = rememberInfiniteTransition(label = "rainbowTransition")
-        val phase by transition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 12000, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "rainbowPhase"
-        )
-        rainbowColorScheme(phase)
-    } else {
-        winlatorColorScheme(theme)
-    }
+    val colors = winlatorColorScheme(theme)
     val chromeColors = remember(theme) { winlatorColorScheme(theme) }
     ConfigureComposeHostFocus()
     HideSystemBars(theme, chromeColors)
@@ -247,8 +290,9 @@ private fun HideSystemBars(theme: WinlatorThemeType, colors: ColorScheme) {
             val controller = WindowInsetsControllerCompat(window, window.decorView)
             controller.hide(WindowInsetsCompat.Type.systemBars())
             controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            controller.isAppearanceLightStatusBars = false
-            controller.isAppearanceLightNavigationBars = false
+            val lightBars = theme == WinlatorThemeType.WHITE
+            controller.isAppearanceLightStatusBars = lightBars
+            controller.isAppearanceLightNavigationBars = lightBars
         }
         onDispose { }
     }

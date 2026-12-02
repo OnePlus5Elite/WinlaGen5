@@ -37,7 +37,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -84,7 +83,7 @@ private fun ThemeChoiceRow(
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            ThemePreview(theme, preview)
+            ThemePreview(preview)
             Spacer(Modifier.width(13.dp))
             Column(Modifier.weight(1f)) {
                 Text(theme.displayName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -103,29 +102,16 @@ private fun ThemeChoiceRow(
 }
 
 @Composable
-private fun ThemePreview(theme: WinlatorThemeType, colors: ThemePreviewColors) {
-    val rainbow = remember {
-        Brush.sweepGradient(
-            listOf(
-                Color(0xFFFF5F8D), Color(0xFFFFD166), Color(0xFF63F5C8),
-                Color(0xFF63A9FF), Color(0xFFC77DFF), Color(0xFFFF5F8D)
-            )
-        )
-    }
+private fun ThemePreview(colors: ThemePreviewColors) {
     Surface(
         modifier = Modifier.size(48.dp),
         shape = RoundedCornerShape(12.dp),
-        color = if (theme == WinlatorThemeType.RAINBOW) Color.Transparent else colors.background,
+        color = colors.background,
         border = BorderStroke(1.dp, colors.outline)
     ) {
         Box(
             Modifier
                 .fillMaxSize()
-                .then(
-                    if (theme == WinlatorThemeType.RAINBOW) {
-                        Modifier.background(rainbow, RoundedCornerShape(12.dp))
-                    } else Modifier
-                )
                 .padding(8.dp)
         ) {
             Box(
@@ -225,8 +211,28 @@ internal fun winlatorThemePreview(theme: WinlatorThemeType): ThemePreviewColors 
         background = Color.Black, surface = Color(0xFF080808),
         accent = Color.White, outline = Color(0xFF2A2A2A)
     )
-    WinlatorThemeType.RAINBOW -> ThemePreviewColors(
-        background = Color(0xFF0B0714), surface = Color(0xFF1C1230),
-        accent = Color(0xFFFF7AD9), outline = Color(0xFF6D5A9E)
+    WinlatorThemeType.WHITE -> ThemePreviewColors(
+        background = Color.White, surface = Color(0xFFF2F2F2),
+        accent = Color(0xFF1F1F1F), outline = Color(0xFFBDBDBD)
+    )
+    WinlatorThemeType.OCEAN -> ThemePreviewColors(
+        background = Color(0xFF04121F), surface = Color(0xFF071A2C),
+        accent = Color(0xFF4FC3F7), outline = Color(0xFF3D6B8A)
+    )
+    WinlatorThemeType.FOREST -> ThemePreviewColors(
+        background = Color(0xFF05140C), surface = Color(0xFF081F13),
+        accent = Color(0xFF66E39A), outline = Color(0xFF3F7457)
+    )
+    WinlatorThemeType.SUNSET -> ThemePreviewColors(
+        background = Color(0xFF1A0B05), surface = Color(0xFF241008),
+        accent = Color(0xFFFFB067), outline = Color(0xFF8C5636)
+    )
+    WinlatorThemeType.VIOLET -> ThemePreviewColors(
+        background = Color(0xFF0E061A), surface = Color(0xFF160B26),
+        accent = Color(0xFFC9A7FF), outline = Color(0xFF6D5690)
+    )
+    WinlatorThemeType.CRIMSON -> ThemePreviewColors(
+        background = Color(0xFF17060A), surface = Color(0xFF220A10),
+        accent = Color(0xFFFF8A9E), outline = Color(0xFF8A4C5C)
     )
 }

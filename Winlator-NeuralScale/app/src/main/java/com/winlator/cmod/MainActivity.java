@@ -46,8 +46,6 @@ import com.winlator.cmod.R;
 import com.winlator.cmod.core.Callback;
 import com.winlator.cmod.core.ImageUtils;
 import com.winlator.cmod.core.PreloaderDialog;
-import com.winlator.cmod.container.ContainerManager;
-import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.ui.WinZBottomNavigationView;
 import com.winlator.cmod.ui.container.ContainerCreateComposeFragment;
 import com.winlator.cmod.core.WineThemeManager;
@@ -56,7 +54,6 @@ import com.winlator.cmod.services.NotificationService;
 import com.winlator.cmod.stores.StoresHubFragment;
 
 import java.io.File;
-import java.util.List;
 
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     public static final @IntRange(from = 1, to = 19) byte CONTAINER_PATTERN_COMPRESSION_LEVEL = 9;
@@ -80,7 +77,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private int selectedProfileId;
     private Intent notificationService;
     private SharedPreferences sharedPreferences;
-    private ContainerManager containerManager;
     private boolean isDarkMode;
     private boolean syncingBottomNavigation;
     private int lastBottomDestination = R.id.bottom_nav_library;
@@ -199,8 +195,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (!winlatorDir.exists())
             winlatorDir.mkdirs();
 
-        containerManager = new ContainerManager(this);
-
         Intent intent = getIntent();
         editInputControls = intent.getBooleanExtra("edit_input_controls", false);
         if (editInputControls) {
@@ -217,15 +211,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 if (actionBar != null) actionBar.setDisplayHomeAsUpEnabled(false);
                 showStoresHub();
             } else {
-                int menuItemId;
-                if (selectedMenuItemId > 0) {
-                    menuItemId = selectedMenuItemId;
-                } else {
-                    List<Shortcut> shortcuts = containerManager.loadShortcuts();
-                    menuItemId = (shortcuts != null && !shortcuts.isEmpty())
-                            ? R.id.main_menu_shortcuts
-                            : R.id.main_menu_containers;
-                }
+                int menuItemId = selectedMenuItemId > 0 ? selectedMenuItemId : R.id.main_menu_shortcuts;
+                if (menuItemId == R.id.main_menu_containers) menuItemId = R.id.main_menu_shortcuts;
 
                 if (actionBar != null) actionBar.setDisplayHomeAsUpEnabled(false);
                 onNavigationItemSelected(navigationView.getMenu().findItem(menuItemId));
@@ -532,6 +519,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (stores != null) stores.setIcon(selectedId == R.id.bottom_nav_stores ? R.drawable.ui_nav_stores_filled : R.drawable.ui_nav_stores);
         if (controls != null) controls.setIcon(selectedId == R.id.bottom_nav_controls ? R.drawable.ui_nav_controls_filled : R.drawable.ui_nav_controls);
         if (settings != null) settings.setIcon(selectedId == R.id.bottom_nav_settings ? R.drawable.ui_nav_settings_filled : R.drawable.ui_nav_settings);
+        bottomNavigation.refreshSideItems();
     }
 
     private void applyBottomNavigationInsets() {

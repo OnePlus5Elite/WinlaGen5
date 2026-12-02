@@ -17,20 +17,105 @@
         <item name="colorControlActivated">#ffffff</item>
     </style>
 
-    <style name="IngameSidebarTheme_Rainbow">
-        <item name="ingameSidebarBackground">#0b0714</item>
-        <item name="ingameSidebarSurface">#171026</item>
-        <item name="ingameSidebarSurfaceVariant">#241a3b</item>
-        <item name="ingameSidebarOnSurface">#fbf7ff</item>
-        <item name="ingameSidebarOnSurfaceVariant">#cbb8e8</item>
-        <item name="ingameSidebarPrimary">#ff7ad9</item>
-        <item name="ingameSidebarPrimaryContainer">#3a1f53</item>
-        <item name="ingameSidebarOutline">#8868ad</item>
-        <item name="android:textColorPrimary">#fbf7ff</item>
-        <item name="android:textColorSecondary">#cbb8e8</item>
-        <item name="android:colorAccent">#ff7ad9</item>
-        <item name="colorAccent">#ff7ad9</item>
-        <item name="colorControlNormal">#cbb8e8</item>
-        <item name="colorControlActivated">#ff7ad9</item>
+    <style name="IngameSidebarTheme_White">
+        <item name="ingameSidebarBackground">#ffffff</item>
+        <item name="ingameSidebarSurface">#fafafa</item>
+        <item name="ingameSidebarSurfaceVariant">#f0f0f0</item>
+        <item name="ingameSidebarOnSurface">#111111</item>
+        <item name="ingameSidebarOnSurfaceVariant">#555555</item>
+        <item name="ingameSidebarPrimary">#1f1f1f</item>
+        <item name="ingameSidebarPrimaryContainer">#e2e2e2</item>
+        <item name="ingameSidebarOutline">#bdbdbd</item>
+        <item name="android:textColorPrimary">#111111</item>
+        <item name="android:textColorSecondary">#555555</item>
+        <item name="android:colorAccent">#1f1f1f</item>
+        <item name="colorAccent">#1f1f1f</item>
+        <item name="colorControlNormal">#555555</item>
+        <item name="colorControlActivated">#1f1f1f</item>
+    </style>
+
+    <style name="IngameSidebarTheme_Ocean">
+        <item name="ingameSidebarBackground">#04121f</item>
+        <item name="ingameSidebarSurface">#071a2c</item>
+        <item name="ingameSidebarSurfaceVariant">#0d2740</item>
+        <item name="ingameSidebarOnSurface">#eaf6ff</item>
+        <item name="ingameSidebarOnSurfaceVariant">#a9c7db</item>
+        <item name="ingameSidebarPrimary">#4fc3f7</item>
+        <item name="ingameSidebarPrimaryContainer">#0a3a57</item>
+        <item name="ingameSidebarOutline">#3d6b8a</item>
+        <item name="android:textColorPrimary">#eaf6ff</item>
+        <item name="android:textColorSecondary">#a9c7db</item>
+        <item name="android:colorAccent">#4fc3f7</item>
+        <item name="colorAccent">#4fc3f7</item>
+        <item name="colorControlNormal">#a9c7db</item>
+        <item name="colorControlActivated">#4fc3f7</item>
+    </style>
+
+    <style name="IngameSidebarTheme_Forest">
+        <item name="ingameSidebarBackground">#05140c</item>
+        <item name="ingameSidebarSurface">#081f13</item>
+        <item name="ingameSidebarSurfaceVariant">#0e2e1d</item>
+        <item name="ingameSidebarOnSurface">#edfbf1</item>
+        <item name="ingameSidebarOnSurfaceVariant">#aecbb9</item>
+        <item name="ingameSidebarPrimary">#66e39a</item>
+        <item name="ingameSidebarPrimaryContainer">#0f4428</item>
+        <item name="ingameSidebarOutline">#3f7457</item>
+        <item name="android:textColorPrimary">#edfbf1</item>
+        <item name="android:textColorSecondary">#aecbb9</item>
+        <item name="android:colorAccent">#66e39a</item>
+        <item name="colorAccent">#66e39a</item>
+        <item name="colorControlNormal">#aecbb9</item>
+        <item name="colorControlActivated">#66e39a</item>
+    </style>
+
+    <style name="IngameSidebarTheme_Sunset">
+        <item name="ingameSidebarBackground">#1a0b05</item>
+        <item name="ingameSidebarSurface">#241008</item>
+        <item name="ingameSidebarSurfaceVariant">#33180d</item>
+        <item name="ingameSidebarOnSurface">#fff3ea</item>
+        <item name="ingameSidebarOnSurfaceVariant">#d9b49c</item>
+        <item name="ingameSidebarPrimary">#ffb067</item>
+        <item name="ingameSidebarPrimaryContainer">#5a2e10</item>
+        <item name="ingameSidebarOutline">#8c5636</item>
+        <item name="android:textColorPrimary">#fff3ea</item>
+        <item name="android:textColorSecondary">#d9b49c</item>
+        <item name="android:colorAccent">#ffb067</item>
+        <item name="colorAccent">#ffb067</item>
+        <item name="colorControlNormal">#d9b49c</item>
+        <item name="colorControlActivated">#ffb067</item>
+    </style>
+
+    <style name="IngameSidebarTheme_Violet">
+        <item name="ingameSidebarBackground">#0e061a</item>
+        <item name="ingameSidebarSurface">#160b26</item>
+        <item name="ingameSidebarSurfaceVariant">#241538</item>
+        <item name="ingameSidebarOnSurface">#f6eeff</item>
+        <item name="ingameSidebarOnSurfaceVariant">#cdbbe3</item>
+        <item name="ingameSidebarPrimary">#c9a7ff</item>
+        <item name="ingameSidebarPrimaryContainer">#3d1f66</item>
+        <item name="ingameSidebarOutline">#6d5690</item>
+        <item name="android:textColorPrimary">#f6eeff</item>
+        <item name="android:textColorSecondary">#cdbbe3</item>
+        <item name="android:colorAccent">#c9a7ff</item>
+        <item name="colorAccent">#c9a7ff</item>
+        <item name="colorControlNormal">#cdbbe3</item>
+        <item name="colorControlActivated">#c9a7ff</item>
+    </style>
+
+    <style name="IngameSidebarTheme_Crimson">
+        <item name="ingameSidebarBackground">#17060a</item>
+        <item name="ingameSidebarSurface">#220a10</item>
+        <item name="ingameSidebarSurfaceVariant">#31121a</item>
+        <item name="ingameSidebarOnSurface">#fff0f3</item>
+        <item name="ingameSidebarOnSurfaceVariant">#dcb4be</item>
+        <item name="ingameSidebarPrimary">#ff8a9e</item>
+        <item name="ingameSidebarPrimaryContainer">#5c1424</item>
+        <item name="ingameSidebarOutline">#8a4c5c</item>
+        <item name="android:textColorPrimary">#fff0f3</item>
+        <item name="android:textColorSecondary">#dcb4be</item>
+        <item name="android:colorAccent">#ff8a9e</item>
+        <item name="colorAccent">#ff8a9e</item>
+        <item name="colorControlNormal">#dcb4be</item>
+        <item name="colorControlActivated">#ff8a9e</item>
     </style>
 </resources>

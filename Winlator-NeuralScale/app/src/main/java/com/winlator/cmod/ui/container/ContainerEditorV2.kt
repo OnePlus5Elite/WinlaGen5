@@ -1166,7 +1166,7 @@ private fun ContainerCategoryV2(
 }
 
 @Composable
-private fun ContainerVulkanExtensionsV2(
+internal fun ContainerVulkanExtensionsV2(
     context: Context,
     driver: String,
     blacklisted: String,
@@ -1220,7 +1220,7 @@ private fun ContainerVulkanExtensionsV2(
     }
 }
 
-private fun loadContainerGpuNamesV2(context: Context): List<String> {
+internal fun loadContainerGpuNamesV2(context: Context): List<String> {
     val result = linkedSetOf("Device")
     runCatching {
         val array = JSONArray(FileUtils.readString(context, "gpu_cards.json"))

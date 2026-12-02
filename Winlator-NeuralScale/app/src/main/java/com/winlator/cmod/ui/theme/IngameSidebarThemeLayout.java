@@ -54,10 +54,27 @@ public class IngameSidebarThemeLayout extends FrameLayout {
     private static void applyChosenTheme(Context context) {
         String theme = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
                 .getString("winlator_ui_theme", "amoled");
-        int overlay = "rainbow".equals(theme)
-                ? R.style.IngameSidebarTheme_Rainbow
-                : R.style.IngameSidebarTheme_Amoled;
-        context.getTheme().applyStyle(overlay, true);
+        context.getTheme().applyStyle(styleForTheme(theme), true);
+    }
+
+    private static int styleForTheme(String theme) {
+        switch (theme) {
+            case "white":
+                return R.style.IngameSidebarTheme_White;
+            case "ocean":
+                return R.style.IngameSidebarTheme_Ocean;
+            case "forest":
+                return R.style.IngameSidebarTheme_Forest;
+            case "sunset":
+                return R.style.IngameSidebarTheme_Sunset;
+            case "violet":
+                return R.style.IngameSidebarTheme_Violet;
+            case "crimson":
+                return R.style.IngameSidebarTheme_Crimson;
+            case "amoled":
+            default:
+                return R.style.IngameSidebarTheme_Amoled;
+        }
     }
 
     @Override

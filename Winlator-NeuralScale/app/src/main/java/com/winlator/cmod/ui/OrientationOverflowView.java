@@ -1,5 +1,6 @@
 package com.winlator.cmod.ui;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -17,10 +18,10 @@ import android.widget.TextView;
 
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.core.widget.CompoundButtonCompat;
-import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
+import com.winlator.cmod.ui.theme.WinlatorLegacyTheme;
 
 public final class OrientationOverflowView extends AppCompatImageButton {
     private final MainActivity activity;
@@ -142,25 +143,12 @@ public final class OrientationOverflowView extends AppCompatImageButton {
     }
 
     private void refreshPalette() {
-        String theme = PreferenceManager.getDefaultSharedPreferences(getContext().getApplicationContext())
-                .getString("winlator_ui_theme", "amoled");
-        switch (theme) {
-            case "rainbow":
-                surface = Color.rgb(11, 7, 20);
-                onSurface = Color.rgb(251, 247, 255);
-                onSurfaceVariant = Color.rgb(203, 184, 232);
-                primary = Color.rgb(255, 122, 217);
-                outline = Color.rgb(68, 48, 96);
-                break;
-            case "amoled":
-            default:
-                surface = Color.rgb(5, 5, 5);
-                onSurface = Color.rgb(247, 247, 247);
-                onSurfaceVariant = Color.rgb(170, 170, 170);
-                primary = Color.WHITE;
-                outline = Color.rgb(32, 32, 32);
-                break;
-        }
+        Context context = getContext().getApplicationContext();
+        surface = WinlatorLegacyTheme.surface(context);
+        onSurface = WinlatorLegacyTheme.onSurface(context);
+        onSurfaceVariant = WinlatorLegacyTheme.onSurfaceVariant(context);
+        primary = WinlatorLegacyTheme.primary(context);
+        outline = WinlatorLegacyTheme.outlineVariant(context);
     }
 
     private int dp(int value) {
