@@ -295,9 +295,9 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
 
             host.findViewById<WinZBottomNavigationView>(R.id.BottomNavigation)?.let { bottom ->
                 bottom.setNavigationBackgroundTint(ColorStateList.valueOf(surface))
-                bottom.itemIconTintList = bottomNavTint
-                bottom.itemTextColor = bottomNavTint
-                bottom.itemRippleColor = ColorStateList.valueOf(colors.onSurface.copy(alpha = 0.14f).toArgb())
+                bottom.setItemIconTintList(bottomNavTint)
+                bottom.setItemTextColor(bottomNavTint)
+                bottom.setItemRippleColor(ColorStateList.valueOf(colors.onSurface.copy(alpha = 0.14f).toArgb()))
             }
 
             host.findViewById<NavigationView>(R.id.NavigationView)?.let { drawer ->
