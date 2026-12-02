@@ -14,6 +14,7 @@ object WinlatorLegacyTheme {
     @JvmStatic fun onSurfaceVariant(context: Context): Int = colors(context).onSurfaceVariant.toArgb()
     @JvmStatic fun primary(context: Context): Int = colors(context).primary.toArgb()
     @JvmStatic fun onPrimary(context: Context): Int = colors(context).onPrimary.toArgb()
+    @JvmStatic fun primaryContainer(context: Context): Int = colors(context).primaryContainer.toArgb()
     @JvmStatic fun outlineVariant(context: Context): Int = colors(context).outlineVariant.toArgb()
-    @JvmStatic fun isLight(context: Context): Boolean = WinlatorThemeManager.currentTheme(context) == WinlatorThemeType.WHITE
+    @JvmStatic fun isLight(context: Context): Boolean = WinlatorThemeManager.currentTheme(context).mode == ThemeMode.LIGHT
 }

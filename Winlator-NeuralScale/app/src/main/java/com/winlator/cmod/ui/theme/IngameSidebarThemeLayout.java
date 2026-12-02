@@ -263,18 +263,13 @@ public class IngameSidebarThemeLayout extends FrameLayout {
     }
 
     private void readPalette() {
-        background = resolveColor(R.attr.ingameSidebarBackground, Color.BLACK);
-        surfaceVariant = resolveColor(R.attr.ingameSidebarSurfaceVariant, Color.rgb(28, 29, 35));
-        onSurface = resolveColor(R.attr.ingameSidebarOnSurface, Color.WHITE);
-        onSurfaceVariant = resolveColor(R.attr.ingameSidebarOnSurfaceVariant, Color.LTGRAY);
-        primary = resolveColor(R.attr.ingameSidebarPrimary, Color.WHITE);
-        primaryContainer = resolveColor(R.attr.ingameSidebarPrimaryContainer, surfaceVariant);
-    }
-
-    private int resolveColor(int attr, int fallback) {
-        TypedValue value = new TypedValue();
-        if (getContext().getTheme().resolveAttribute(attr, value, true)) return value.data;
-        return fallback;
+        Context context = getContext();
+        background = WinlatorLegacyTheme.background(context);
+        surfaceVariant = WinlatorLegacyTheme.surfaceVariant(context);
+        onSurface = WinlatorLegacyTheme.onSurface(context);
+        onSurfaceVariant = WinlatorLegacyTheme.onSurfaceVariant(context);
+        primary = WinlatorLegacyTheme.primary(context);
+        primaryContainer = WinlatorLegacyTheme.primaryContainer(context);
     }
 
     private void normalizeLegacyTree(View view) {

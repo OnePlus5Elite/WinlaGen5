@@ -8,15 +8,14 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
-import android.util.TypedValue;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 import androidx.core.widget.ImageViewCompat;
-import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.ui.theme.WinlatorLegacyTheme;
 
 public class SidebarNavItemView extends LinearLayout {
     private final Paint indicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -66,25 +65,10 @@ public class SidebarNavItemView extends LinearLayout {
     }
 
     private void refreshPalette() {
-        int primary = resolveColor(R.attr.ingameSidebarPrimary, Color.WHITE);
-        inactiveTint = resolveColor(R.attr.ingameSidebarOnSurfaceVariant, Color.GRAY);
-
-        String theme = PreferenceManager.getDefaultSharedPreferences(
-                getContext().getApplicationContext()).getString("winlator_ui_theme", "amoled");
-        neutralDarkTheme = "amoled".equals(theme);
-
-        if ("amoled".equals(theme)) {
-            navAccent = Color.rgb(208, 208, 208);
-        } else {
-            navAccent = primary;
-        }
+        navAccent = WinlatorLegacyTheme.primary(getContext());
+        inactiveTint = WinlatorLegacyTheme.onSurfaceVariant(getContext());
+        neutralDarkTheme = false;
         indicatorPaint.setColor(navAccent);
-    }
-
-    private int resolveColor(int attr, int fallback) {
-        TypedValue value = new TypedValue();
-        if (getContext().getTheme().resolveAttribute(attr, value, true)) return value.data;
-        return fallback;
     }
 
     private void applyStateBackground() {
