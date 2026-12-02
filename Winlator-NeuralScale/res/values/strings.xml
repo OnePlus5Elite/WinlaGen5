@@ -810,7 +810,7 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="app_info_channel">Update channel</string>
     <string name="app_info_stable">Stable</string>
     <string name="app_info_development">Development</string>
-    <string name="app_info_dev_description">Experimental builds from GitHub Actions.</string>
+    <string name="app_info_dev_description">Experimental pre-releases from GitHub.</string>
     <string name="app_info_stable_description">Receive stable releases only.</string>
     <string name="app_info_download_install">Download &amp; install</string>
     <string name="app_info_check_updates">Check for updates</string>

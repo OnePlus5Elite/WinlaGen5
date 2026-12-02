@@ -52,15 +52,10 @@ class WinZBottomNavigationView @JvmOverloads constructor(
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        post {
-            if (newConfig.orientation == Configuration.ORIENTATION_PORTRAIT) {
-                restoreForCurrentOrientation()
-            }
-        }
+        post { restoreForCurrentOrientation() }
     }
 
     private fun restoreForCurrentOrientation() {
-        if (resources.configuration.orientation != Configuration.ORIENTATION_PORTRAIT) return
         val activity = context.findMainActivity() ?: return
         val current = activity.supportFragmentManager.findFragmentById(R.id.FLFragmentContainer)
         val topLevel = current is ShortcutsFragment ||

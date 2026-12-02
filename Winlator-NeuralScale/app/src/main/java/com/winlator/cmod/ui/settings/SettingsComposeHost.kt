@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Apps
@@ -88,6 +87,7 @@ import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.ui.LandscapeMainNavigation
+import com.winlator.cmod.ui.navigationBottomPadding
 import com.winlator.cmod.ui.theme.WinZTheme
 import com.winlator.cmod.ui.theme.WinlatorThemePreferenceCard
 import kotlin.math.roundToInt
@@ -167,6 +167,7 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val landscape = configuration.screenWidthDp > configuration.screenHeightDp
+    val bottomPadding = navigationBottomPadding(!landscape)
     val activity = context as? MainActivity
     var updateNotice by remember { mutableStateOf<UpstreamUpdates.AvailableUpdate?>(null) }
     var openedUpdater by remember { mutableStateOf(false) }
@@ -234,18 +235,13 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
         if (landscape) LandscapeMainNavigation(activity, R.id.main_menu_settings, uiStr(R.string.settings))
         LazyColumn(
             modifier = Modifier.fillMaxWidth().weight(1f),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 30.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = bottomPadding),
             verticalArrangement = Arrangement.spacedBy(7.dp)
         ) {
             item("appearance-title") { SectionTitle(uiStr(R.string.ui_appearance)) }
             item("theme") { WinlatorThemePreferenceCard() }
             item("language") { GroupCard { AppLanguagePreference() } }
 
-            item("stores") {
-                NavigationRow(Icons.Outlined.Storefront, uiStr(R.string.steam_ui_stores), null) {
-                    context.startActivity(Intent(context, com.winlator.cmod.steam.StoresActivity::class.java))
-                }
-            }
             item("environment-title") { SectionTitle(uiStr(R.string.ui_environments)) }
             item("components") {
                 NavigationRow(Icons.Outlined.Apps, uiStr(R.string.ui_components), null, callbacks::onOpenComponents)

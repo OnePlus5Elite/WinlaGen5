@@ -11,7 +11,7 @@
     <string name="add">Добавить</string>
     <string name="shortcuts">Ярлыки</string>
     <string name="containers">Контейнеры</string>
-    <string name="input_controls">Элементы управления</string>
+    <string name="input_controls">Управление</string>
     <string name="no_items_to_display">Нет элементов для отображения</string>
     <string name="new_container">Создать новый контейнер</string>
     <string name="edit_container">Изменить контейнер</string>
@@ -810,7 +810,7 @@
     <string name="app_info_channel">Канал обновлений</string>
     <string name="app_info_stable">Стабильный</string>
     <string name="app_info_development">Разработка</string>
-    <string name="app_info_dev_description">Экспериментальные сборки из GitHub Actions.</string>
+    <string name="app_info_dev_description">Экспериментальные предварительные сборки из GitHub.</string>
     <string name="app_info_stable_description">Получать только стабильные релизы.</string>
     <string name="app_info_download_install">Скачать и установить</string>
     <string name="app_info_check_updates">Проверить обновления</string>

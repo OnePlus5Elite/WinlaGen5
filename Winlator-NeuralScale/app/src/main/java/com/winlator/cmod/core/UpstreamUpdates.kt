@@ -32,8 +32,6 @@ import java.security.MessageDigest
 
 /** Opt-in checks. Patches save bandwidth; Android still installs a normally signed APK. */
 object UpstreamUpdates {
-    const val MANIFEST = "https://raw.githubusercontent.com/Other-backup/winlator-imagefs-v2/upstream-updates/update.json"
-
     @JvmStatic fun show(activity: Activity) {
         show(activity, onDismiss = {})
     }
@@ -41,38 +39,21 @@ object UpstreamUpdates {
     internal fun sizeText(bytes: Long): String =
         String.format(Locale.US, "%.1f MB", bytes / 1e6)
 
-    internal data class AvailableUpdate(val development: Boolean, val artifact: ActionsUpdates.Artifact? = null,
-                                        val manifest: JSONObject? = null, val patch: JSONObject? = null) {
-        val title: String get() = artifact?.title?.ifBlank { "Development build #" + artifact.build.number }
+    internal data class AvailableUpdate(val development: Boolean, val manifest: JSONObject? = null,
+                                        val patch: JSONObject? = null, val release: GitHubReleases.Release? = null) {
+        val title: String get() = release?.let { "Version " + it.version }
             ?: "Version " + manifest?.optString("versionName").orEmpty()
-        val description: String get() = artifact?.let {
-            "Development · Build #" + it.build.number + " · " + it.build.sha.take(7)
+        val description: String get() = release?.let {
+            if (it.prerelease) "Development · Pre-release" else "Stable"
         } ?: "Stable"
-        val fullSize: Long get() = artifact?.size ?: manifest?.optLong("size") ?: 0L
-        val downloadSize: Long get() = artifact?.downloadSize ?: patch?.optLong("size") ?: fullSize
-        val key: String get() = artifact?.let { "dev:" + it.build.branch + ":" + it.build.number + ":" + it.build.attempt + ":" + it.build.sha }
+        val fullSize: Long get() = release?.size ?: manifest?.optLong("size") ?: 0L
+        val downloadSize: Long get() = patch?.optLong("size") ?: fullSize
+        val key: String get() = release?.let { "release:" + it.tag + ":" + it.digest }
             ?: "stable:" + manifest?.optLong("versionCode") + ":" + manifest?.optString("sha256")
     }
 
     internal suspend fun available(activity: Activity, development: Boolean): AvailableUpdate? =
-        withContext(Dispatchers.IO) {
-            if (development) {
-                val installed = ActionsUpdates.installedBuild(activity)
-                // A CI build can update in place; non-CI builds need a higher versionCode.
-                val next = ActionsUpdates.latest(installed, installed?.let { ApkPatcher.sha256(File(activity.applicationInfo.sourceDir)) })
-                next?.let { AvailableUpdate(true, artifact = it) }
-            } else {
-                val next = JSONObject(ComponentDownloads.downloadString(MANIFEST) ?: error("Could not check for updates"))
-                val current = activity.packageManager.getPackageInfo(activity.packageName, 0).longVersionCode
-                check(next.getString("packageName") == activity.packageName)
-                if (next.getLong("versionCode") > current && next.optString("apkUrl").startsWith("https://"))
-                    AvailableUpdate(false, manifest = next, patch = next.optJSONObject("patches")
-                        ?.optJSONObject(ApkPatcher.sha256(File(activity.applicationInfo.sourceDir)))
-                        ?.takeIf { it.optLong("size") in 1 until next.optLong("size") &&
-                            it.optString("url").startsWith("https://") &&
-                            it.optString("sha256").matches(Regex("[0-9a-fA-F]{64}")) }) else null
-            }
-        }
+        withContext(Dispatchers.IO) { GitHubReleases.available(activity, development) }
 
     internal fun show(activity: Activity, onDismiss: () -> Unit, forceDevelopment: Boolean = false,
                       initial: AvailableUpdate? = null) {
@@ -93,7 +74,13 @@ object UpstreamUpdates {
         val installed = pm.getPackageInfo(activity.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
         val next = pm.getPackageArchiveInfo(apk.path, PackageManager.GET_SIGNING_CERTIFICATES) ?: error("Invalid APK")
         check(next.packageName == activity.packageName) { "This APK is for a different app variant" }
-        check(next.longVersionCode == manifest.getLong("versionCode") && next.longVersionCode > installed.longVersionCode) { "APK version does not match this update" }
+        if (manifest.has("versionCode")) {
+            check(next.longVersionCode == manifest.getLong("versionCode") && next.longVersionCode > installed.longVersionCode) {
+                "APK version does not match this update"
+            }
+        } else {
+            check(next.longVersionCode >= installed.longVersionCode) { "This APK is not newer than the installed app" }
+        }
         check(signers(installed).isNotEmpty() && signers(next) == signers(installed)) {
             "This APK uses a different signing key. It cannot update this installation. Export your containers before changing installation."
         }
@@ -113,13 +100,14 @@ object UpstreamUpdates {
     @Composable private fun UpdatePage(activity: Activity, close: () -> Unit, forceDevelopment: Boolean, initial: AvailableUpdate?) {
         val scope = rememberCoroutineScope()
         val preferences = remember { PreferenceManager.getDefaultSharedPreferences(activity) }
-        val installedBuild = remember { ActionsUpdates.installedBuild(activity) }
+        val installedBuild = remember { AppMetadata.installedBuild(activity) }
         val installedCode = remember { activity.packageManager.getPackageInfo(activity.packageName, 0).longVersionCode }
+        val installedVersion = remember { AppMetadata.installedVersion(activity) }
         val serviceState by ActionsUpdateService.state.collectAsState()
-        val transfer = serviceState.takeIf { state ->
-            state.update?.artifact?.build?.let { next -> installedBuild?.let { next.newerThan(it) } ?: true } == true ||
-                (state.update?.manifest?.optLong("versionCode") ?: 0L) > installedCode
-        }
+        fun AvailableUpdate.newerThanInstalled(): Boolean =
+            release?.let { AppMetadata.isNewerTag(it.tag, installedVersion) }
+                ?: ((manifest?.optLong("versionCode") ?: 0L) > installedCode)
+        val transfer = serviceState.takeIf { state -> state.update?.newerThanInstalled() == true }
         var development by remember {
             mutableStateOf(transfer?.update?.development ?: initial?.development ?:
                 (forceDevelopment || preferences.getBoolean("app_update_development", false)))
@@ -152,7 +140,7 @@ object UpstreamUpdates {
             found = null; checked = false; status = ""
         }
         androidx.activity.compose.BackHandler { if (!busy) close() }
-        val version = remember { activity.packageManager.getPackageInfo(activity.packageName, 0).versionName.orEmpty() }
+        val version = installedVersion
         Column(Modifier.padding(20.dp)) {
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(14.dp)) {

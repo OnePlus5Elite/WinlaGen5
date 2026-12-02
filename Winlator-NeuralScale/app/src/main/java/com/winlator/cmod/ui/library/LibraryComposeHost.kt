@@ -43,7 +43,6 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
-import com.winlator.cmod.ui.LibraryToolbarActions
 import com.winlator.cmod.ui.applyAppFullscreen
 import com.winlator.cmod.ui.theme.WinZTheme
 import com.winlator.cmod.ui.uiStr
@@ -73,6 +72,7 @@ interface LibraryCallbacks {
     fun onGridViewChanged(gridView: Boolean)
     fun onAction(shortcutPath: String, action: String)
     fun onArtworkNeeded(shortcutPath: String, kind: String)
+    fun onImportShortcut()
 }
 
 class LibraryComposeController internal constructor(
@@ -138,7 +138,6 @@ object LibraryComposeHost {
     ): LibraryComposeBinding {
         val activity = context as? MainActivity
         applyAppFullscreen(activity)
-        activity?.let(LibraryToolbarActions::install)
 
         val items = mutableStateOf<List<LibraryItem>>(emptyList())
         val grid = mutableStateOf(initialGridView)
@@ -186,7 +185,6 @@ object LibraryComposeHost {
                             value = withContext(Dispatchers.IO) { StoreSessions.items(context, LudashiStore.ITCH, itch, mainLibraryOnly = !showUninstalled.value) }
                         }
                         val enabled = SteamSettings.enabled(context)
-                        val steamFilterAvailable = steamLibraryFilterAvailable(enabled, steam.signedIn, steam.savedAccount)
                         LaunchedEffect(enabled) {
                             val saved = withContext(Dispatchers.IO) { enabled && SteamCredentials.load(context) != null }
                             if (saved) context.startForegroundService(Intent(context, SteamService::class.java))
@@ -226,6 +224,7 @@ object LibraryComposeHost {
                                 else callbacks.onAction(path, action)
                             }
                             override fun onArtworkNeeded(path: String, kind: String) { if (SteamLibrary.appId(path) != null) SteamLibrary.requestArtwork(context, path, kind) else if (GogLibrary.id(path) != null) GogLibrary.requestArt(context, path) else if (LudashiStore.fromPath(path) != null) StoreSessions.requestArt(context, path) else callbacks.onArtworkNeeded(path, kind) }
+                            override fun onImportShortcut() = callbacks.onImportShortcut()
                         } }
                         pendingStoreRemoval.value?.let { path ->
                             val store = LudashiStore.ITCH
@@ -266,7 +265,7 @@ object LibraryComposeHost {
                                 LandscapeDownloadStrip(steam, gog.takeIf { gogEnabled }, itch.takeIf { itchEnabled })
                             }
                             Box(Modifier.weight(1f)) {
-                                LibraryRootWithoutEmptyDescription(merged, grid.value, query.value, selectedShortcutPath, combined, showAddGames, steamFilterAvailable)
+                                LibraryRootWithoutEmptyDescription(merged, grid.value, query.value, selectedShortcutPath, combined, showAddGames, controller::setSearchQuery)
                             }
                         }
                     }

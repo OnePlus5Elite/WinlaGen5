@@ -20,7 +20,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.winlator.cmod.R
-import com.winlator.cmod.core.ActionsUpdates
+import com.winlator.cmod.core.AppMetadata
 
 object AboutComposeDialog {
     private val projects = listOf(
@@ -44,8 +44,8 @@ object AboutComposeDialog {
 
     @Suppress("DEPRECATION")
     @Composable private fun AboutPage(activity: Activity, close: () -> Unit) {
-        val info = remember { activity.packageManager.getPackageInfo(activity.packageName, 0) }
-        val build = remember { ActionsUpdates.installedBuild(activity) }
+        val version = remember { AppMetadata.installedVersion(activity) }
+        val build = remember { AppMetadata.installedBuild(activity) }
         val icon = remember {
             activity.packageManager.getApplicationIcon(activity.applicationInfo)
                 .toBitmap(192, 192).asImageBitmap()
@@ -59,7 +59,7 @@ object AboutComposeDialog {
                     Image(icon, contentDescription = null, modifier = Modifier.size(68.dp))
                     Text("WinlaGen5", style = MaterialTheme.typography.headlineSmall,
                         textAlign = TextAlign.Center)
-                    Text(uiStr(R.string.version) + " " + info.versionName.orEmpty(),
+                    Text(uiStr(R.string.version) + " " + version,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     build?.let {
@@ -71,13 +71,13 @@ object AboutComposeDialog {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val horizontal = maxWidth >= 260.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.2f
                     val github: @Composable (Modifier) -> Unit = { modifier ->
-                        OutlinedButton(onClick = { uri.openUri("https://github.com/StevenMXZ/Winlator-Ludashi") },
+                        OutlinedButton(onClick = { uri.openUri(AppMetadata.GITHUB_URL) },
                             modifier = modifier, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
                             Text("GitHub", style = MaterialTheme.typography.labelMedium)
                         }
                     }
                     val report: @Composable (Modifier) -> Unit = { modifier ->
-                        OutlinedButton(onClick = { uri.openUri("https://github.com/StevenMXZ/Winlator-Ludashi/issues") },
+                        OutlinedButton(onClick = { uri.openUri(AppMetadata.ISSUES_URL) },
                             modifier = modifier, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
                             Text(uiStr(R.string.app_info_report_issue), style = MaterialTheme.typography.labelMedium)
                         }
@@ -94,9 +94,9 @@ object AboutComposeDialog {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(uiStr(R.string.app_info_developed_by), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton(onClick = { uri.openUri("https://github.com/StevenMXZ") },
+                    TextButton(onClick = { uri.openUri(AppMetadata.DEVELOPER_URL) },
                         modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(vertical = 8.dp)) {
-                        Text("StevenMXZ", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
+                        Text(AppMetadata.DEVELOPER, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface)
                         Text(uiStr(R.string.app_info_maintainer), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)

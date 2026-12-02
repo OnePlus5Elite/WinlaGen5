@@ -133,9 +133,7 @@ class ActionsUpdateService : Service() {
                         }
                     }
                 val status: (String) -> Unit = { message -> publish(mutable.value.copy(message = message, speed = 0)) }
-                val apk = if (update.artifact != null)
-                    ActionsUpdates.download(this@ActionsUpdateService, update.artifact, cancelled, report, status)
-                else StableApkTransfer.download(this@ActionsUpdateService, update, cancelled, report, status)
+                val apk = StableApkTransfer.download(this@ActionsUpdateService, update, cancelled, report, status)
                 mutable.value.copy(active = false, message = "Download and verification completed.",
                     ready = apk, done = mutable.value.total, speed = 0)
             } catch (e: Exception) {

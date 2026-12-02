@@ -21,6 +21,7 @@ import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.ProgressBar;
 import android.app.NotificationChannel;
@@ -35,6 +36,8 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -82,6 +85,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private ContainerManager containerManager;
     private boolean isDarkMode;
     private boolean syncingBottomNavigation;
+    private int lastBottomDestination = R.id.bottom_nav_library;
     private boolean orientationLocked;
     private String orientationMode = ORIENTATION_MODE_AUTO;
     private static final String PREF_ORIENTATION_LOCKED = "library_orientation_locked";
@@ -162,16 +166,25 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         bottomNavigation = findViewById(R.id.BottomNavigation);
         bottomNavigation.setOnItemSelectedListener(item -> {
             if (syncingBottomNavigation) return true;
+            int itemId = item.getItemId();
+            if (itemId == R.id.bottom_nav_stores) {
+                startActivity(new Intent(this, com.winlator.cmod.steam.StoresActivity.class));
+                syncingBottomNavigation = true;
+                bottomNavigation.setSelectedItemId(lastBottomDestination);
+                syncingBottomNavigation = false;
+                updateBottomNavigationIcons(lastBottomDestination);
+                return true;
+            }
             int target;
-            if (item.getItemId() == R.id.bottom_nav_library) target = R.id.main_menu_shortcuts;
-            else if (item.getItemId() == R.id.bottom_nav_containers) target = R.id.main_menu_containers;
-            else if (item.getItemId() == R.id.bottom_nav_controls) target = R.id.main_menu_input_controls;
-            else if (item.getItemId() == R.id.bottom_nav_settings) target = R.id.main_menu_settings;
+            if (itemId == R.id.bottom_nav_library) target = R.id.main_menu_shortcuts;
+            else if (itemId == R.id.bottom_nav_controls) target = R.id.main_menu_input_controls;
+            else if (itemId == R.id.bottom_nav_settings) target = R.id.main_menu_settings;
             else return false;
             MenuItem destination = navigationView.getMenu().findItem(target);
             navigationView.setCheckedItem(target);
             return onNavigationItemSelected(destination);
         });
+        applyBottomNavigationInsets();
         updateStorageFooter();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             getWindow().setStatusBarColor(Color.BLACK);
@@ -435,14 +448,41 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (bottomNavigation == null) return;
         int bottomId = 0;
         if (menuItemId == R.id.main_menu_shortcuts) bottomId = R.id.bottom_nav_library;
-        else if (menuItemId == R.id.main_menu_containers) bottomId = R.id.bottom_nav_containers;
         else if (menuItemId == R.id.main_menu_input_controls) bottomId = R.id.bottom_nav_controls;
         else if (menuItemId == R.id.main_menu_settings) bottomId = R.id.bottom_nav_settings;
+        if (bottomId != 0) lastBottomDestination = bottomId;
         if (bottomId != 0 && bottomNavigation.getSelectedItemId() != bottomId) {
             syncingBottomNavigation = true;
             bottomNavigation.setSelectedItemId(bottomId);
             syncingBottomNavigation = false;
         }
+        if (bottomId != 0) updateBottomNavigationIcons(bottomId);
+    }
+
+    private void updateBottomNavigationIcons(int selectedId) {
+        MenuItem library = bottomNavigation.getMenu().findItem(R.id.bottom_nav_library);
+        MenuItem stores = bottomNavigation.getMenu().findItem(R.id.bottom_nav_stores);
+        MenuItem controls = bottomNavigation.getMenu().findItem(R.id.bottom_nav_controls);
+        MenuItem settings = bottomNavigation.getMenu().findItem(R.id.bottom_nav_settings);
+        if (library != null) library.setIcon(selectedId == R.id.bottom_nav_library ? R.drawable.ui_nav_home_filled : R.drawable.ui_nav_home);
+        if (stores != null) stores.setIcon(R.drawable.ui_nav_stores);
+        if (controls != null) controls.setIcon(selectedId == R.id.bottom_nav_controls ? R.drawable.ui_nav_controls_filled : R.drawable.ui_nav_controls);
+        if (settings != null) settings.setIcon(selectedId == R.id.bottom_nav_settings ? R.drawable.ui_nav_settings_filled : R.drawable.ui_nav_settings);
+    }
+
+    private void applyBottomNavigationInsets() {
+        View navigation = findViewById(R.id.BottomNavigation);
+        if (navigation == null || !(navigation.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) return;
+        ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) navigation.getLayoutParams();
+        int baseBottom = Math.round(16 * getResources().getDisplayMetrics().density);
+        ViewCompat.setOnApplyWindowInsetsListener(navigation, (view, insets) -> {
+            int navigationBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
+            params.bottomMargin = baseBottom + navigationBars;
+            view.setPadding(0, 0, 0, 0);
+            view.setLayoutParams(params);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(navigation);
     }
 
     private boolean isLandscapeOrientation() {
@@ -451,7 +491,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     public void setBottomNavigationVisible(boolean visible) {
         if (bottomNavigation == null) return;
-        bottomNavigation.setVisibility((visible && !isLandscapeOrientation()) ? View.VISIBLE : View.GONE);
+        bottomNavigation.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
     public void setMainToolbarVisible(boolean visible) {

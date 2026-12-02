@@ -289,12 +289,16 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
             )
             val navColors = intArrayOf(colors.primary.toArgb(), colors.onSurfaceVariant.toArgb())
             val tint = ColorStateList(selectedStates, navColors)
+            val bottomNavTint = ColorStateList(
+                selectedStates,
+                intArrayOf(colors.onSurface.toArgb(), colors.onSurfaceVariant.toArgb())
+            )
 
             host.findViewById<BottomNavigationView>(R.id.BottomNavigation)?.let { bottom ->
                 ViewCompat.setBackgroundTintList(bottom, ColorStateList.valueOf(surface))
-                bottom.itemIconTintList = tint
-                bottom.itemTextColor = tint
-                bottom.itemRippleColor = ColorStateList.valueOf(colors.primary.copy(alpha = 0.14f).toArgb())
+                bottom.itemIconTintList = bottomNavTint
+                bottom.itemTextColor = bottomNavTint
+                bottom.itemRippleColor = ColorStateList.valueOf(colors.onSurface.copy(alpha = 0.14f).toArgb())
             }
 
             host.findViewById<NavigationView>(R.id.NavigationView)?.let { drawer ->

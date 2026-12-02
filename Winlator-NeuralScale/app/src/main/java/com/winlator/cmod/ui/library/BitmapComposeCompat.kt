@@ -3,11 +3,8 @@ package com.winlator.cmod.ui.library
 import androidx.lifecycle.repeatOnLifecycle
 
 import com.winlator.cmod.ui.uiStr
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.outlined.ExpandMore
 import android.graphics.Bitmap
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -26,6 +23,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -41,17 +40,17 @@ import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.ScreenRotation
 import androidx.compose.material.icons.outlined.Photo
 import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.ViewList
@@ -62,6 +61,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -80,11 +80,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap as composeAsImageBitmap
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -112,38 +113,23 @@ internal fun LibraryRoot(
     selectedShortcutPath: MutableState<String?>,
     cb: LibraryCallbacks,
     showAddGames: MutableState<Boolean>,
-    steamFilterAvailable: Boolean
+    onSearchQueryChanged: (String) -> Unit
 ) {
     var filterName by rememberSaveable { mutableStateOf(LibraryFilter.All.name) }
+    var searchOpen by rememberSaveable { mutableStateOf(false) }
     val selectedFilter = LibraryFilter.valueOf(filterName)
     val filter = if (selectedFilter == LibraryFilter.Steam) LibraryFilter.All else selectedFilter
-    val context = LocalContext.current
-    val storePrefs = remember(context) { context.getSharedPreferences("library_compose_state", 0) }
-    var storeMask by rememberSaveable { mutableStateOf(storePrefs.getInt("store-mask", 15)) }
-    val changeStores: (Int) -> Unit = { mask -> storeMask = mask; storePrefs.edit().putInt("store-mask", mask).apply() }
-    LaunchedEffect(Unit) {
-        if ((storeMask and 16) != 0) changeStores((storeMask and 15).takeIf { it != 0 } ?: 15)
-        if (storePrefs.getInt("store-mask-version", 0) < 2 && storeMask == 7) changeStores(15)
-        storePrefs.edit().putInt("store-mask-version", 3).apply()
-        if (filterName == LibraryFilter.Steam.name) {
-            filterName = LibraryFilter.All.name
-            changeStores(if (steamFilterAvailable) 2 else 15)
-        }
-    }
-    val visible = remember(items, filter, query, storeMask) {
-        val source = filterLibraryStores(filterLibraryItems(items, filter), storeMask)
+    val visible = remember(items, filter, query) {
+        val source = filterLibraryItems(items, filter)
         if (query.isBlank()) source else source.filter { it.name.contains(query, true) }
     }
     val configuration = LocalConfiguration.current
     val landscape = configuration.screenWidthDp > configuration.screenHeightDp
     val activity = LocalContext.current as? MainActivity
     DisposableEffect(activity, landscape) {
-        activity?.setBottomNavigationVisible(!landscape)
+        activity?.setBottomNavigationVisible(true)
         activity?.setMainToolbarVisible(!landscape)
-        onDispose {
-            activity?.setBottomNavigationVisible(true)
-            activity?.setMainToolbarVisible(true)
-        }
+        onDispose { activity?.setMainToolbarVisible(true) }
     }
 
     if (showAddGames.value) {
@@ -157,130 +143,195 @@ internal fun LibraryRoot(
                 Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 30.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                LibraryAddGamesChoice("Stores", Icons.Outlined.Storefront) {
+                LibraryAddGamesChoice(uiStr(R.string.steam_ui_stores), Icons.Outlined.Storefront) {
                     showAddGames.value = false
                     activity?.startActivity(Intent(activity, com.winlator.cmod.steam.StoresActivity::class.java))
                 }
-                LibraryAddGamesChoice("File Manager", Icons.Outlined.FolderOpen) {
+                LibraryAddGamesChoice(uiStr(R.string.ui_file_manager), Icons.Outlined.FolderOpen) {
                     showAddGames.value = false
                     activity?.navigateToMainDestination(R.id.main_menu_file_manager)
+                }
+                LibraryAddGamesChoice(uiStr(R.string.ui_preset_import_shortcut), Icons.Outlined.FileUpload) {
+                    showAddGames.value = false
+                    cb.onImportShortcut()
                 }
             }
         }
     }
 
+    if (searchOpen) LibrarySearchSheet(query, onSearchQueryChanged) { searchOpen = false }
+
     if (landscape && visible.isNotEmpty() && !grid) {
         var menu by remember { mutableStateOf<LibraryItem?>(null) }
-        LandscapePagerCore(
-            items = visible,
-            selectedShortcutPath = selectedShortcutPath,
-            callbacks = cb,
-            header = {
-                LibraryLandscapeHeader(
-                    activity = activity,
-                    grid = grid,
-                    onArtwork = true,
-                    onAddGames = { showAddGames.value = true },
-                    onGridViewChanged = cb::onGridViewChanged
-                )
-                Spacer(Modifier.height(7.dp))
-                LibraryFilters(filter, { filterName = it.name }, storeMask, changeStores)
-            },
-            footerActions = { item ->
-                IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, uiStr(R.string.ui_more_options), tint = Color.White) }
-            }
-        )
+        Box(Modifier.fillMaxSize()) {
+            LandscapePagerCore(
+                items = visible,
+                selectedShortcutPath = selectedShortcutPath,
+                callbacks = cb,
+                header = {
+                    LibraryLandscapeHeader(onArtwork = true)
+                    Spacer(Modifier.height(7.dp))
+                    LibraryFilters(filter, { filterName = it.name })
+                },
+                footerActions = { item ->
+                    IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, uiStr(R.string.ui_more_options), tint = Color.White) }
+                }
+            )
+            LibraryActionRail(
+                activity = activity,
+                grid = grid,
+                onSearch = { searchOpen = true },
+                onGridViewChanged = cb::onGridViewChanged,
+                onAddGames = { showAddGames.value = true },
+                modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 16.dp, bottom = 104.dp)
+            )
+        }
         menu?.let { LibraryItemMenuCompat(it, cb) { menu = null } }
         return
     }
 
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(horizontal = 14.dp)) {
-        if (landscape) {
-            LibraryLandscapeHeader(
-                activity = activity,
-                grid = grid,
-                onArtwork = false,
-                onAddGames = { showAddGames.value = true },
-                onGridViewChanged = cb::onGridViewChanged
-            )
-            Spacer(Modifier.height(7.dp))
-        }
-        LibraryFilters(filter, { filterName = it.name }, storeMask, changeStores)
-        if (visible.isEmpty()) {
-            if (query.isNotBlank() || (filter != LibraryFilter.All && items.isNotEmpty())) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        if (query.isNotBlank()) uiStr(R.string.ui_no_games_match_your_search) else uiStr(R.string.ui_no_games_in_this_section),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 14.dp)) {
+            if (landscape) {
+                LibraryLandscapeHeader(onArtwork = false)
+                Spacer(Modifier.height(7.dp))
+            }
+            LibraryFilters(filter, { filterName = it.name })
+            if (visible.isEmpty()) {
+                if (query.isNotBlank() || (filter != LibraryFilter.All && items.isNotEmpty())) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            if (query.isNotBlank()) uiStr(R.string.ui_no_games_match_your_search) else uiStr(R.string.ui_no_games_in_this_section),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                } else {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            uiStr(R.string.ui_no_games_in_this_section),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             } else {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Surface(
-                        onClick = { showAddGames.value = true },
-                        modifier = Modifier.widthIn(max = 320.dp).fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                    ) {
-                        Column(
-                            Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 28.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Surface(
-                                modifier = Modifier.size(72.dp),
-                                shape = RoundedCornerShape(20.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant
-                            ) {
-                                Box(contentAlignment = Alignment.Center) { Icon(Icons.Outlined.Add, null, modifier = Modifier.size(34.dp)) }
-                            }
-                            Spacer(Modifier.height(16.dp))
-                            Text(uiStr(R.string.ui_add_games), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                        }
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(if (grid) 172.dp else 360.dp),
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 168.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    items(visible, key = { it.id }) { item ->
+                        if (grid) CoverArtworkCard(item, cb) else CompactArtworkCard(item, cb)
                     }
                 }
             }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(if (grid) 172.dp else 360.dp),
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 112.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                items(visible, key = { it.id }) { item ->
-                    if (grid) CoverArtworkCard(item, cb) else CompactArtworkCard(item, cb)
-                }
-            }
         }
+        LibraryActionRail(
+            activity = activity,
+            grid = grid,
+            onSearch = { searchOpen = true },
+            onGridViewChanged = cb::onGridViewChanged,
+            onAddGames = { showAddGames.value = true },
+            modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 16.dp, bottom = 104.dp)
+        )
     }
 }
 
 @Composable
-private fun LibraryLandscapeHeader(
+private fun LibraryLandscapeHeader(onArtwork: Boolean) {
+    Text(
+        uiStr(R.string.library),
+        color = if (onArtwork) Color.White else MaterialTheme.colorScheme.onBackground,
+        style = MaterialTheme.typography.headlineSmall,
+        fontWeight = FontWeight.Medium
+    )
+}
+
+@Composable
+private fun LibraryActionRail(
     activity: MainActivity?,
     grid: Boolean,
-    onArtwork: Boolean,
+    onSearch: () -> Unit,
+    onGridViewChanged: (Boolean) -> Unit,
     onAddGames: () -> Unit,
-    onGridViewChanged: (Boolean) -> Unit
+    modifier: Modifier = Modifier
 ) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            uiStr(R.string.library),
-            color = if (onArtwork) Color.White else MaterialTheme.colorScheme.onBackground,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Medium
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LibraryActionButton(Icons.Outlined.Search, uiStr(R.string.ui_search_games), onSearch)
+        LibraryActionButton(
+            if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView,
+            uiStr(if (grid) R.string.ui_list_view else R.string.ui_grid_view),
+            onClick = { onGridViewChanged(!grid) }
         )
-        Spacer(Modifier.weight(1f))
-        LibraryTopIcon(if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView, false) {
-            onGridViewChanged(!grid)
-        }
-        LibraryTopIcon(Icons.Outlined.Add, false, onAddGames)
-        LibraryTopIcon(Icons.Outlined.Home, true) {}
-        LibraryTopIcon(Icons.Outlined.Dns, false) { activity?.navigateToMainDestination(R.id.main_menu_containers) }
-        LibraryTopIcon(Icons.Outlined.SportsEsports, false) { activity?.navigateToMainDestination(R.id.main_menu_input_controls) }
-        LibraryTopIcon(Icons.Outlined.Settings, false) { activity?.navigateToMainDestination(R.id.main_menu_settings) }
         LibraryOrientationMenu(activity)
+        LibraryActionButton(Icons.Outlined.Add, uiStr(R.string.ui_add_games), onAddGames, accent = true)
+    }
+}
+
+@Composable
+private fun LibraryActionButton(
+    icon: ImageVector,
+    description: String,
+    onClick: () -> Unit,
+    accent: Boolean = false
+) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.size(56.dp),
+        shape = RoundedCornerShape(18.dp),
+        color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = if (accent) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+        border = if (accent) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shadowElevation = 8.dp
+    ) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Icon(icon, description, modifier = Modifier.size(24.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LibrarySearchSheet(
+    query: String,
+    onQueryChanged: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surface,
+        dragHandle = null
+    ) {
+        Column(
+            Modifier.fillMaxWidth().imePadding().padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 30.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                uiStr(R.string.ui_search_games),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold
+            )
+            OutlinedTextField(
+                value = query,
+                onValueChange = onQueryChanged,
+                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
+                placeholder = { Text(uiStr(R.string.ui_search_games)) },
+                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                trailingIcon = {
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { onQueryChanged("") }) {
+                            Icon(Icons.Outlined.Close, uiStr(R.string.ui_clear_search))
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp)
+            )
+        }
     }
 }
 
@@ -299,12 +350,20 @@ private fun LibraryOrientationMenu(activity: MainActivity?) {
     Box {
         Surface(
             onClick = { expanded = true },
-            modifier = Modifier.padding(horizontal = 3.dp),
-            shape = RoundedCornerShape(12.dp),
-            color = Color.Transparent
+            modifier = Modifier.size(56.dp),
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            shadowElevation = 8.dp
         ) {
-            Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_orientation), null, Modifier.size(23.dp), tint = Color.White.copy(alpha = .68f))
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Icon(
+                    painterResource(R.drawable.ic_orientation),
+                    uiStr(R.string.ui_screen_orientation),
+                    Modifier.size(24.dp),
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
             }
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -334,21 +393,6 @@ private fun OrientationToggleMenuItem(label: String, checked: Boolean, onClick: 
 }
 
 @Composable
-private fun LibraryTopIcon(icon: ImageVector, selected: Boolean, click: () -> Unit) {
-    val whiteTheme = MaterialTheme.colorScheme.background.luminance() > .65f
-    val background = if (whiteTheme) Color.Black.copy(if (selected) .90f else .78f)
-    else if (selected) Color.White.copy(.16f) else Color.Transparent
-    val content = if (whiteTheme) Color.White else Color.White.copy(if (selected) 1f else .68f)
-    Surface(
-        onClick = click,
-        modifier = Modifier.padding(horizontal = 3.dp),
-        shape = RoundedCornerShape(12.dp),
-        color = background,
-        contentColor = content
-    ) { Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { Icon(icon, null, modifier = Modifier.size(23.dp)) } }
-}
-
-@Composable
 private fun LibraryAddGamesChoice(label: String, icon: ImageVector, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
@@ -361,7 +405,7 @@ private fun LibraryAddGamesChoice(label: String, icon: ImageVector, onClick: () 
             Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(icon, null, Modifier.size(25.dp))
+            Icon(icon, label, Modifier.size(25.dp))
             Spacer(Modifier.width(16.dp))
             Text(label, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.weight(1f))
@@ -389,34 +433,10 @@ private fun LibraryStoreLabel(item: LibraryItem, onArtwork: Boolean) {
 }
 
 @Composable
-private fun LibraryFilters(filter: LibraryFilter, select: (LibraryFilter) -> Unit, mask: Int, stores: (Int) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    val context = LocalContext.current
-    val showUninstalled = LocalShowUninstalled.current
+private fun LibraryFilters(filter: LibraryFilter, select: (LibraryFilter) -> Unit) {
     Row(Modifier.padding(vertical = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         listOf(LibraryFilter.All, LibraryFilter.Favorites, LibraryFilter.Recent).forEach { option ->
             LibraryFilterChip(option.name, option == filter) { select(option) }
-        }
-        Box {
-            OutlinedButton(onClick = { expanded = true }, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
-                Icon(Icons.Outlined.SportsEsports, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp)); Text(uiStr(R.string.steam_ui_stores)); Icon(Icons.Outlined.ExpandMore, null)
-            }
-            DropdownMenu(expanded, { expanded = false }) {
-                DropdownMenuItem(text = { Text(uiStr(R.string.gog_all_stores)) }, leadingIcon = { Checkbox(mask == 15, null) }, onClick = { stores(if (mask == 15) 0 else 15) })
-                listOf(1 to uiStr(R.string.gog_local_games), 2 to "Steam", 4 to "GOG", 8 to "itch.io").forEach { (bit, name) ->
-                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { Checkbox(mask and bit != 0, null) }, onClick = { stores(mask xor bit) })
-                }
-                androidx.compose.material3.HorizontalDivider()
-                DropdownMenuItem(text = { Text(uiStr(R.string.library_show_uninstalled)) },
-                    leadingIcon = { Checkbox(showUninstalled.value, null) }, onClick = {
-                        showUninstalled.value = !showUninstalled.value
-                        context.getSharedPreferences("library_compose_state", 0).edit().putBoolean("show-uninstalled", showUninstalled.value).apply()
-                    })
-                DropdownMenuItem(text = { Text(uiStr(R.string.gog_manage_stores)) }, onClick = {
-                    expanded = false; context.startActivity(Intent(context, com.winlator.cmod.steam.StoresActivity::class.java))
-                })
-            }
         }
     }
 }

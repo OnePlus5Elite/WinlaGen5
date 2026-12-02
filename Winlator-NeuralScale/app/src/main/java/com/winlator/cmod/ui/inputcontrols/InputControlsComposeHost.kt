@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.ui.LandscapeMainNavigation
+import com.winlator.cmod.ui.navigationBottomPadding
 import com.winlator.cmod.ui.theme.WinZTheme
 import kotlin.math.roundToInt
 
@@ -154,7 +155,7 @@ private fun InputControlsScreen(model: InputControlsModel, callbacks: InputContr
             ) {
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxHeight(),
-                    contentPadding = PaddingValues(bottom = 18.dp),
+                    contentPadding = PaddingValues(bottom = navigationBottomPadding(false)),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     item { ProfileSection(model, selectedName, callbacks) }
@@ -164,7 +165,7 @@ private fun InputControlsScreen(model: InputControlsModel, callbacks: InputContr
                 }
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxHeight(),
-                    contentPadding = PaddingValues(bottom = 18.dp),
+                    contentPadding = PaddingValues(bottom = navigationBottomPadding(false)),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     item {
@@ -192,7 +193,7 @@ private fun PortraitContent(model: InputControlsModel, selectedName: String, cal
     val visible = model.controllers.filter { showBlocked || !it.blocked }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 28.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = navigationBottomPadding(true)),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item { ProfileSection(model, selectedName, callbacks) }

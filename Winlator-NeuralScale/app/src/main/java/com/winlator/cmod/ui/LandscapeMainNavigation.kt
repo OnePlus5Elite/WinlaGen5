@@ -14,11 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -76,7 +71,7 @@ fun KeepLandscapeChromeHidden(activity: MainActivity?, restoreChromeOnPortrait: 
         fun forceLandscapeChrome() {
             if (activity?.resources?.configuration?.orientation == Configuration.ORIENTATION_LANDSCAPE) {
                 toolbar?.visibility = View.GONE
-                bottomNavigation?.visibility = View.GONE
+                bottomNavigation?.visibility = View.VISIBLE
                 drawer?.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             }
         }
@@ -106,15 +101,16 @@ fun KeepLandscapeChromeHidden(activity: MainActivity?, restoreChromeOnPortrait: 
 
     LaunchedEffect(activity) {
         applyAppFullscreen(activity)
-        activity?.setBottomNavigationVisible(false)
+        activity?.setBottomNavigationVisible(true)
         activity?.setMainToolbarVisible(false)
         withFrameNanos { }
         applyAppFullscreen(activity)
-        activity?.setBottomNavigationVisible(false)
+        activity?.setBottomNavigationVisible(true)
         activity?.setMainToolbarVisible(false)
     }
 }
 
+@Suppress("UNUSED_PARAMETER")
 @Composable
 fun LandscapeMainNavigation(
     activity: MainActivity?,
@@ -143,18 +139,6 @@ fun LandscapeMainNavigation(
         if (actionIcon != null && onAction != null) {
             Destination(actionIcon, actionDescription, false, onAction)
         }
-        Destination(Icons.Outlined.Home, uiStr(R.string.library), selected == R.id.main_menu_shortcuts) {
-            activity?.navigateToMainDestination(R.id.main_menu_shortcuts)
-        }
-        Destination(Icons.Outlined.Dns, uiStr(R.string.containers), selected == R.id.main_menu_containers) {
-            activity?.navigateToMainDestination(R.id.main_menu_containers)
-        }
-        Destination(Icons.Outlined.SportsEsports, uiStr(R.string.input_controls), selected == R.id.main_menu_input_controls) {
-            activity?.navigateToMainDestination(R.id.main_menu_input_controls)
-        }
-        Destination(Icons.Outlined.Settings, uiStr(R.string.settings), selected == R.id.main_menu_settings) {
-            activity?.navigateToMainDestination(R.id.main_menu_settings)
-        }
     }
 }
 
@@ -165,11 +149,23 @@ private fun Destination(
     selected: Boolean,
     onClick: () -> Unit
 ) {
+    Destination(description, selected, onClick) {
+        Icon(icon, description, modifier = Modifier.size(23.dp))
+    }
+}
+
+@Composable
+private fun Destination(
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    content: @Composable () -> Unit
+) {
     val whiteTheme = MaterialTheme.colorScheme.background.luminance() > .65f
-    val normalIcon = if (selected) MaterialTheme.colorScheme.primary
-        else MaterialTheme.colorScheme.onBackground.copy(alpha = .68f)
+    val normalIcon = if (selected) MaterialTheme.colorScheme.onSurface
+        else MaterialTheme.colorScheme.onSurfaceVariant
     val iconColor = if (whiteTheme) Color.White else normalIcon
-    val selectedBackground = MaterialTheme.colorScheme.primary.copy(alpha = .12f)
+    val selectedBackground = MaterialTheme.colorScheme.onSurface.copy(alpha = .12f)
     val background = if (whiteTheme) {
         Color.Black.copy(alpha = if (selected) .90f else .78f)
     } else if (selected) selectedBackground else Color.Transparent
@@ -182,7 +178,7 @@ private fun Destination(
         contentColor = iconColor
     ) {
         Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-            Icon(icon, description, modifier = Modifier.size(23.dp))
+            content()
         }
     }
 }
