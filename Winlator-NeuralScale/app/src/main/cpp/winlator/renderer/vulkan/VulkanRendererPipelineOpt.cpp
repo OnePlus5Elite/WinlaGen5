@@ -2,6 +2,7 @@
 #include "VulkanRendererContext.h"
 
 #include <android/log.h>
+#include "logging.h" // [LOG-OPT]
 
 #include "window_vert.h"
 #include "window_frag.h"
@@ -118,12 +119,12 @@ VkPipeline VulkanRendererGetOpaquePipeline(VulkanRendererContext* ctx) {
     ctx->opaquePipelineAttempted = true;
     ctx->opaquePipeline = createOpaquePipeline(ctx);
     if (ctx->opaquePipeline != VK_NULL_HANDLE) {
-        __android_log_print(ANDROID_LOG_INFO, LOG_TAG,
+        WLOG_INFO(LOG_TAG, // [LOG-OPT]
             "RendererOpt: USING opaque window pipeline (blend OFF; cursor alpha isolated)");
         return ctx->opaquePipeline;
     }
 
-    __android_log_print(ANDROID_LOG_WARN, LOG_TAG,
+    WLOG_WARN(LOG_TAG, // [LOG-OPT]
         "RendererOpt: SKIPPED opaque pipeline - falling back to alpha-blended window pipeline");
     return ctx->pipeline;
 }

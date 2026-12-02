@@ -56,13 +56,14 @@ add_library(winlator SHARED
         winlator/renderer/view_transformation.cpp
         winlator/renderer/displayx.cpp
         winlator/renderer/effectcomposer/effect_composer.cpp
+        logging.cpp # [LOG-OPT]
 )
 
 add_dependencies(winlator labs_cube_shaders)
 target_include_directories(winlator PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 target_compile_options(winlator PRIVATE -Wall -Wextra)
 target_compile_features(winlator PRIVATE cxx_std_17)
-target_include_directories(winlator PRIVATE winlator/renderer winlator/renderer/effectcomposer winlator/include)
+target_include_directories(winlator PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} winlator/renderer winlator/renderer/effectcomposer winlator/include) # [LOG-OPT]
 
 target_link_libraries(winlator
         log
@@ -255,6 +256,7 @@ add_library(vulkan_renderer SHARED
         winlator/renderer/vulkan/VulkanRendererWfg.cpp
         winlator/renderer/vulkan/VulkanRendererPipelineOpt.cpp
         winlator/renderer/vulkan/vk_dispatch.c
+        logging.cpp # [LOG-OPT]
 
         winlator/renderer/vulkan/lsfg/lsfg_dll.c
         winlator/renderer/vulkan/lsfg/lsfg_common.cpp
@@ -291,6 +293,8 @@ set_target_properties(vulkan_renderer PROPERTIES
 target_compile_options(vulkan_renderer PRIVATE
         -Wall -Wextra -fvisibility=hidden
 )
+
+target_include_directories(vulkan_renderer PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}) # [LOG-OPT]
 
 target_compile_definitions(vulkan_renderer PRIVATE LSFG_DXBC_TRANSLATION=1)
 

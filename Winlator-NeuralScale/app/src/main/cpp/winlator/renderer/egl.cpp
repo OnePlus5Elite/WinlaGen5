@@ -1,7 +1,8 @@
 #include "egl.hpp"
+#include "logging.h" // [LOG-OPT]
 
 #define LOG_TAG "EGLRenderer"
-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
 
 void EGLRenderer::start() {
     renderingThread = std::thread(&EGLRenderer::renderingThreadLoop, this);

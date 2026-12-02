@@ -2346,7 +2346,7 @@ bool VulkanRendererContext::reattachSurface(ANativeWindow* newWindow) {
     ci.sType  = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR;
     ci.window = window;
     if (vk_.CreateAndroidSurfaceKHR(instance, &ci, nullptr, &surface) != VK_SUCCESS) {
-        __android_log_print(ANDROID_LOG_ERROR, "Winlator_Renderer", "reattachSurface: CreateAndroidSurface failed");
+        WLOG_ERROR("Winlator_Renderer", "reattachSurface: CreateAndroidSurface failed"); // [LOG-OPT]
         ANativeWindow_release(window); window = nullptr;
         return false;
     }
@@ -2358,7 +2358,7 @@ bool VulkanRendererContext::reattachSurface(ANativeWindow* newWindow) {
             createCmdBufs();
             imgInFlight.assign(swapchainImages.size(), VK_NULL_HANDLE);
         } catch (...) {
-            __android_log_print(ANDROID_LOG_ERROR, "Winlator_Renderer", "reattachSurface: swapchain recreate failed");
+            WLOG_ERROR("Winlator_Renderer", "reattachSurface: swapchain recreate failed"); // [LOG-OPT]
             return false;
         }
 
@@ -2369,7 +2369,7 @@ bool VulkanRendererContext::reattachSurface(ANativeWindow* newWindow) {
     }
     needsRender.store(true, std::memory_order_release);
     dirtyCV.notify_all();
-    __android_log_print(ANDROID_LOG_DEBUG, "Winlator_Renderer", "reattachSurface: OK");
+    WLOG_DEBUG("Winlator_Renderer", "reattachSurface: OK"); // [LOG-OPT]
     return true;
 }
 
@@ -2666,23 +2666,24 @@ void VulkanRendererContext::cleanupAllAHBCache() {
 void VulkanRendererContext::dumpRendererInfo() {
     VkPhysicalDeviceProperties props{};
     vk_.GetPhysicalDeviceProperties(physicalDevice,&props);
-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,"=== RENDERER INFO ===");
-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
+    // [LOG-OPT]
+    WLOG_DEBUG(WLOG_TAG,"=== RENDERER INFO ===");
+    WLOG_DEBUG(WLOG_TAG, // [LOG-OPT]
         "GPU: %s vendorID=0x%x driverVersion=0x%x apiVersion=%d.%d.%d",
         props.deviceName,props.vendorID,props.driverVersion,
         VK_VERSION_MAJOR(props.apiVersion),VK_VERSION_MINOR(props.apiVersion),VK_VERSION_PATCH(props.apiVersion));
-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
+    WLOG_DEBUG(WLOG_TAG,
         "Swapchain: %dx%d fmt=%d",swapchainExt.width,swapchainExt.height,(int)swapchainFmt);
     std::string pmList;
     for(auto pm:availablePresentModes) pmList+=std::to_string((int)pm)+" ";
-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
+    WLOG_DEBUG(WLOG_TAG,
         "SupportedPresentModes: [%s] current=%d",pmList.c_str(),(int)requestedPresentMode);
-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
+    WLOG_DEBUG(WLOG_TAG,
         "Filter: mode=%d (%s)",
         filterMode, filterMode==3?"FSR1":filterMode==2?"SGSR":filterMode==1?"NEAREST":"LINEAR");
-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
+    WLOG_DEBUG(WLOG_TAG,
         "Surface: %dx%d container: %dx%d",surfaceWidth,surfaceHeight,containerWidth,containerHeight);
-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,"=== END RENDERER INFO ===");
+    WLOG_DEBUG(WLOG_TAG,"=== END RENDERER INFO ===");
 }
 
 void VulkanRendererContext::setFilterMode(int mode) {

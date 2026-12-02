@@ -113,10 +113,11 @@ struct VkTable {
 
 #include <android/log.h>
 #include <string>
+#include "logging.h" // [LOG-OPT]
 #define WLOG_TAG "Winlator_Renderer"
-#define RLOG(...) do { if (verboseLog) __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,__VA_ARGS__); } while (0)
-#define RLOG_E(...) __android_log_print(ANDROID_LOG_ERROR,WLOG_TAG,__VA_ARGS__)
-#define FGLOG_E(...) __android_log_print(ANDROID_LOG_ERROR,WLOG_TAG,__VA_ARGS__)
+#define RLOG(...) do { if (verboseLog) WLOG_DEBUG(WLOG_TAG, __VA_ARGS__); } while (0) // [LOG-OPT]
+#define RLOG_E(...) WLOG_ERROR(WLOG_TAG, __VA_ARGS__) // [LOG-OPT]
+#define FGLOG_E(...) WLOG_ERROR(WLOG_TAG, __VA_ARGS__) // [LOG-OPT]
 
 #include <vulkan/vulkan_android.h>
 #include <android/hardware_buffer.h>

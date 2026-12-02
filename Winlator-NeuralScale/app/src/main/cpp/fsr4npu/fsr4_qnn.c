@@ -20,6 +20,7 @@
 #include <unistd.h>
 
 #define F4_TAG "WinlatorFSR4NPU"
+#define F4_LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, F4_TAG, __VA_ARGS__) // [LOG-OPT]
 #define F4_LOGI(...) __android_log_print(ANDROID_LOG_INFO, F4_TAG, __VA_ARGS__)
 #define F4_LOGW(...) __android_log_print(ANDROID_LOG_WARN, F4_TAG, __VA_ARGS__)
 #define F4_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, F4_TAG, __VA_ARGS__)
@@ -145,7 +146,7 @@ static void qnn_log_cb(const char *fmt, uint32_t level, uint64_t ts, va_list arg
     size_t n = strlen(msg);
     while (n > 0 && (msg[n - 1] == '\n' || msg[n - 1] == '\r')) msg[--n] = 0;
     if (level <= QNN_LOG_LEVEL_ERROR) F4_LOGE("QNN: %s", msg);
-    else F4_LOGI("QNN: %s", msg);
+    else F4_LOGD("QNN: %s", msg); // [LOG-OPT]
 }
 
 static void ensure_adsp_path(const char *fsr4_dir) {

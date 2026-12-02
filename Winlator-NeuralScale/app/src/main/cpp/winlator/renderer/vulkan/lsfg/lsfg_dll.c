@@ -4,6 +4,7 @@
 #endif
 
 #include <android/log.h>
+#include "logging.h" // [LOG-OPT]
 #include <fcntl.h>
 #include <limits.h>
 #include <stdio.h>
@@ -14,7 +15,7 @@
 #include <unistd.h>
 
 #define LOG_TAG "LsfgDll"
-#define LSFG_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+#define LSFG_LOGE(...) WLOG_ERROR(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
 
 #define DOS_MAGIC          0x5A4Du
 #define PE_SIGNATURE       0x00004550u

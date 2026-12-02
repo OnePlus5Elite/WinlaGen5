@@ -1,5 +1,6 @@
 #pragma once
 #include <android/log.h>
+#include "logging.h" // [LOG-OPT]
 #include <dlfcn.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -11,14 +12,14 @@ inline void* openAdrenotoolsDriver(const char* driverPath, const char* libraryNa
                                    const char* nativeLibDir) {
     if (!driverPath || !libraryName || !nativeLibDir) return nullptr;
     if (access(driverPath, F_OK) != 0) {
-        __android_log_print(ANDROID_LOG_ERROR,"Winlator_Renderer",
+        WLOG_ERROR("Winlator_Renderer",
             "openAdrenotoolsDriver: driverPath not accessible: %s", driverPath);
         return nullptr;
     }
     char tmpdir[512];
     snprintf(tmpdir, sizeof(tmpdir), "%stemp", driverPath);
     mkdir(tmpdir, S_IRWXU | S_IRWXG);
-    __android_log_print(ANDROID_LOG_DEBUG,"Winlator_Renderer",
+    WLOG_DEBUG("Winlator_Renderer",
         "openAdrenotoolsDriver: driverPath=%s lib=%s nativeLibDir=%s tmp=%s",
         driverPath, libraryName, nativeLibDir, tmpdir);
     setenv("ADRENOTOOLS_DRIVER_PATH", driverPath, 1);
@@ -41,10 +42,10 @@ inline void* openAdrenotoolsDriver(const char* driverPath, const char* libraryNa
         (redirectDir && redirectDir[0] != '\0') ? redirectDir : nullptr,
         nullptr);
     if (!handle) {
-        __android_log_print(ANDROID_LOG_ERROR,"Winlator_Renderer",
+        WLOG_ERROR("Winlator_Renderer",
             "openAdrenotoolsDriver: adrenotools_open_libvulkan failed");
     } else {
-        __android_log_print(ANDROID_LOG_DEBUG,"Winlator_Renderer",
+        WLOG_DEBUG("Winlator_Renderer",
             "openAdrenotoolsDriver: SUCCESS handle=%p", handle);
     }
     return handle;

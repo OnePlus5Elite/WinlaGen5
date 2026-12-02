@@ -6,9 +6,10 @@
 #include "lsfg_dll.h"
 
 #include <android/log.h>
+#include "logging.h" // [LOG-OPT]
 
 #define LOG_TAG "LsfgShaders"
-#define SHADER_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+#define SHADER_LOGE(...) WLOG_ERROR(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
 
 namespace lsfg {
 

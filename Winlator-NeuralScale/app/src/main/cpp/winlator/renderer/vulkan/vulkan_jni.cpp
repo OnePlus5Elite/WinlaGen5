@@ -10,6 +10,7 @@
 #include <exception>
 #include "../../../adrenotools/include/adrenotools/driver.h"
 #include "VulkanRendererContext.h"
+#include "logging.h" // [LOG-OPT]
 
 #include "VulkanDriver.h"
 
@@ -53,13 +54,13 @@ Java_com_winlator_cmod_widget_VulkanXServerView_nativeInit(
             new VulkanRendererContext(win, w, h, adrenotoolsHandle,
                                       validationEnabled == JNI_TRUE));
     } catch (const std::exception& error) {
-        __android_log_print(ANDROID_LOG_ERROR, "Winlator_Renderer",
+        WLOG_ERROR("Winlator_Renderer", // [LOG-OPT]
                            "Vulkan renderer initialization failed: %s", error.what());
         ANativeWindow_release(win);
         if (adrenotoolsHandle) dlclose(adrenotoolsHandle);
         return 0;
     } catch (...) {
-        __android_log_print(ANDROID_LOG_ERROR, "Winlator_Renderer",
+        WLOG_ERROR("Winlator_Renderer",
                            "Vulkan renderer initialization failed with an unknown exception");
         ANativeWindow_release(win);
         if (adrenotoolsHandle) dlclose(adrenotoolsHandle);

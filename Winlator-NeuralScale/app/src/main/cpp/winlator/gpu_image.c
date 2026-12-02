@@ -1,5 +1,6 @@
 #include <android/log.h>
 #include <android/hardware_buffer.h>
+#include "logging.h" // [LOG-OPT]
 #include <android/native_window.h>
 
 #define EGL_EGLEXT_PROTOTYPES
@@ -14,7 +15,7 @@
 #include <string.h>
 
 #define LOG_TAG "System.out"
-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
 #define HAL_PIXEL_FORMAT_BGRA_8888 5
 
 AHardwareBuffer* createHardwareBuffer(int width, int height) {

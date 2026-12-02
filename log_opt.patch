@@ -1,0 +1,572 @@
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/CMakeLists.txt b/Winlator-NeuralScale/app/src/main/cpp/CMakeLists.txt
+index 4ab5b884..2eaf078c 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/CMakeLists.txt
++++ b/Winlator-NeuralScale/app/src/main/cpp/CMakeLists.txt
+@@ -56,13 +56,14 @@ add_library(winlator SHARED
+         winlator/renderer/view_transformation.cpp
+         winlator/renderer/displayx.cpp
+         winlator/renderer/effectcomposer/effect_composer.cpp
++        logging.cpp # [LOG-OPT]
+ )
+ 
+ add_dependencies(winlator labs_cube_shaders)
+ target_include_directories(winlator PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+ target_compile_options(winlator PRIVATE -Wall -Wextra)
+ target_compile_features(winlator PRIVATE cxx_std_17)
+-target_include_directories(winlator PRIVATE winlator/renderer winlator/renderer/effectcomposer winlator/include)
++target_include_directories(winlator PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} winlator/renderer winlator/renderer/effectcomposer winlator/include) # [LOG-OPT]
+ 
+ target_link_libraries(winlator
+         log
+@@ -255,6 +256,7 @@ add_library(vulkan_renderer SHARED
+         winlator/renderer/vulkan/VulkanRendererWfg.cpp
+         winlator/renderer/vulkan/VulkanRendererPipelineOpt.cpp
+         winlator/renderer/vulkan/vk_dispatch.c
++        logging.cpp # [LOG-OPT]
+ 
+         winlator/renderer/vulkan/lsfg/lsfg_dll.c
+         winlator/renderer/vulkan/lsfg/lsfg_common.cpp
+@@ -292,6 +294,8 @@ target_compile_options(vulkan_renderer PRIVATE
+         -Wall -Wextra -fvisibility=hidden
+ )
+ 
++target_include_directories(vulkan_renderer PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}) # [LOG-OPT]
++
+ target_compile_definitions(vulkan_renderer PRIVATE LSFG_DXBC_TRANSLATION=1)
+ 
+ target_link_libraries(vulkan_renderer
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/fsr4npu/fsr4_qnn.c b/Winlator-NeuralScale/app/src/main/cpp/fsr4npu/fsr4_qnn.c
+index e6b64ca5..082be4bc 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/fsr4npu/fsr4_qnn.c
++++ b/Winlator-NeuralScale/app/src/main/cpp/fsr4npu/fsr4_qnn.c
+@@ -20,6 +20,7 @@
+ #include <unistd.h>
+ 
+ #define F4_TAG "WinlatorFSR4NPU"
++#define F4_LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, F4_TAG, __VA_ARGS__) // [LOG-OPT]
+ #define F4_LOGI(...) __android_log_print(ANDROID_LOG_INFO, F4_TAG, __VA_ARGS__)
+ #define F4_LOGW(...) __android_log_print(ANDROID_LOG_WARN, F4_TAG, __VA_ARGS__)
+ #define F4_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, F4_TAG, __VA_ARGS__)
+@@ -145,7 +146,7 @@ static void qnn_log_cb(const char *fmt, uint32_t level, uint64_t ts, va_list arg
+     size_t n = strlen(msg);
+     while (n > 0 && (msg[n - 1] == '\n' || msg[n - 1] == '\r')) msg[--n] = 0;
+     if (level <= QNN_LOG_LEVEL_ERROR) F4_LOGE("QNN: %s", msg);
+-    else F4_LOGI("QNN: %s", msg);
++    else F4_LOGD("QNN: %s", msg); // [LOG-OPT]
+ }
+ 
+ static void ensure_adsp_path(const char *fsr4_dir) {
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/drawable.c b/Winlator-NeuralScale/app/src/main/cpp/winlator/drawable.c
+index b59c7634..01cacee9 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/drawable.c
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/drawable.c
+@@ -8,10 +8,11 @@
+ #include <android/hardware_buffer.h>
+ #include <android/bitmap.h>
+ #include <android/log.h>
++#include "logging.h" // [LOG-OPT]
+ 
+ #define WHITE 0xffffff
+ #define BLACK 0x000000
+-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, "Drawable", __VA_ARGS__);
++#define printf(...) WLOG_DEBUG("Drawable", __VA_ARGS__); // [LOG-OPT]
+ #define HAL_PIXEL_FORMAT_BGRA_8888 5
+ 
+ enum GCFunction {GCF_CLEAR, GCF_AND, GCF_AND_REVERSE, GCF_COPY, GCF_AND_INVERTED, GCF_NO_OP, GCF_XOR, GCF_OR, GCF_NOR, GCF_EQUIV, GCF_INVERT, GCF_OR_REVERSE, GCF_COPY_INVERTED, GCF_OR_INVERTED, GCF_NAND, GCF_SET};
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/gpu_image.c b/Winlator-NeuralScale/app/src/main/cpp/winlator/gpu_image.c
+index 74237293..2273a1bb 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/gpu_image.c
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/gpu_image.c
+@@ -1,5 +1,6 @@
+ #include <android/log.h>
+ #include <android/hardware_buffer.h>
++#include "logging.h" // [LOG-OPT]
+ #include <android/native_window.h>
+ 
+ #define EGL_EGLEXT_PROTOTYPES
+@@ -14,7 +15,7 @@
+ #include <string.h>
+ 
+ #define LOG_TAG "System.out"
+-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
++#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ #define HAL_PIXEL_FORMAT_BGRA_8888 5
+ 
+ AHardwareBuffer* createHardwareBuffer(int width, int height) {
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/displayx.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/displayx.cpp
+index 81c26d2a..a8ebb22d 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/displayx.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/displayx.cpp
+@@ -16,9 +16,10 @@
+ #include <android/native_window.h>
+ 
+ #include "displayx.hpp"
++#include "logging.h" // [LOG-OPT]
+ 
+ #define LOG_TAG "DisplayX"
+-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
++#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ 
+ using PFNASURFACETRANSACTIONSETPOSITION = void (*)(ASurfaceTransaction*, ASurfaceControl*, int32_t, int32_t);
+ using PFNASURFACETRANSACTIONSETBUFFER = void (*)(ASurfaceTransaction*, ASurfaceControl*, AHardwareBuffer*, int);
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/effectcomposer/effect_composer.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/effectcomposer/effect_composer.cpp
+index 3fcf43bb..b142282b 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/effectcomposer/effect_composer.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/effectcomposer/effect_composer.cpp
+@@ -1,8 +1,9 @@
+ #include "effect_composer.hpp"
+ #include "color_swap_spv.h"
++#include "logging.h" // [LOG-OPT]
+ 
+ #define LOG_TAG "EffectComposer"
+-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
++#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ 
+ static bool enable_validation = false;
+ 
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/egl.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/egl.cpp
+index 7e964e02..debfc7f5 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/egl.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/egl.cpp
+@@ -1,7 +1,8 @@
+-#include "egl.hpp"
+-
++#include "egl.hpp"
++#include "logging.h" // [LOG-OPT]
++
+ #define LOG_TAG "EGLRenderer"
+-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
++#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ 
+ void EGLRenderer::start() {
+     renderingThread = std::thread(&EGLRenderer::renderingThreadLoop, this);
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/renderer_jni.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/renderer_jni.cpp
+index 095aebf3..6d678338 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/renderer_jni.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/renderer_jni.cpp
+@@ -1,13 +1,14 @@
+ #include "egl.hpp"
+ #include "effect_composer.hpp"
+ #include "displayx.hpp"
++#include "logging.h" // [LOG-OPT]
+ #include <cstdint>
+ 
+ #define STB_IMAGE_IMPLEMENTATION
+ #include "stb_image.h"
+ 
+ #define LOG_TAG "Renderer"
+-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
++#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ 
+ JNICache cache;
+ JNIXServer xserver;
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanDriver.h b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanDriver.h
+index 8ec9cf46..d67ac79e 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanDriver.h
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanDriver.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include <android/log.h>
++#include "logging.h" // [LOG-OPT]
+ #include <dlfcn.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+@@ -11,14 +12,14 @@ inline void* openAdrenotoolsDriver(const char* driverPath, const char* libraryNa
+                                    const char* nativeLibDir) {
+     if (!driverPath || !libraryName || !nativeLibDir) return nullptr;
+     if (access(driverPath, F_OK) != 0) {
+-        __android_log_print(ANDROID_LOG_ERROR,"Winlator_Renderer",
++        WLOG_ERROR("Winlator_Renderer",
+             "openAdrenotoolsDriver: driverPath not accessible: %s", driverPath);
+         return nullptr;
+     }
+     char tmpdir[512];
+     snprintf(tmpdir, sizeof(tmpdir), "%stemp", driverPath);
+     mkdir(tmpdir, S_IRWXU | S_IRWXG);
+-    __android_log_print(ANDROID_LOG_DEBUG,"Winlator_Renderer",
++    WLOG_DEBUG("Winlator_Renderer",
+         "openAdrenotoolsDriver: driverPath=%s lib=%s nativeLibDir=%s tmp=%s",
+         driverPath, libraryName, nativeLibDir, tmpdir);
+     setenv("ADRENOTOOLS_DRIVER_PATH", driverPath, 1);
+@@ -41,10 +42,10 @@ inline void* openAdrenotoolsDriver(const char* driverPath, const char* libraryNa
+         (redirectDir && redirectDir[0] != '\0') ? redirectDir : nullptr,
+         nullptr);
+     if (!handle) {
+-        __android_log_print(ANDROID_LOG_ERROR,"Winlator_Renderer",
++        WLOG_ERROR("Winlator_Renderer",
+             "openAdrenotoolsDriver: adrenotools_open_libvulkan failed");
+     } else {
+-        __android_log_print(ANDROID_LOG_DEBUG,"Winlator_Renderer",
++        WLOG_DEBUG("Winlator_Renderer",
+             "openAdrenotoolsDriver: SUCCESS handle=%p", handle);
+     }
+     return handle;
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererContext.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererContext.cpp
+index 32003a70..8782604c 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererContext.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererContext.cpp
+@@ -2346,7 +2346,7 @@ bool VulkanRendererContext::reattachSurface(ANativeWindow* newWindow) {
+     ci.sType  = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR;
+     ci.window = window;
+     if (vk_.CreateAndroidSurfaceKHR(instance, &ci, nullptr, &surface) != VK_SUCCESS) {
+-        __android_log_print(ANDROID_LOG_ERROR, "Winlator_Renderer", "reattachSurface: CreateAndroidSurface failed");
++        WLOG_ERROR("Winlator_Renderer", "reattachSurface: CreateAndroidSurface failed"); // [LOG-OPT]
+         ANativeWindow_release(window); window = nullptr;
+         return false;
+     }
+@@ -2358,7 +2358,7 @@ bool VulkanRendererContext::reattachSurface(ANativeWindow* newWindow) {
+             createCmdBufs();
+             imgInFlight.assign(swapchainImages.size(), VK_NULL_HANDLE);
+         } catch (...) {
+-            __android_log_print(ANDROID_LOG_ERROR, "Winlator_Renderer", "reattachSurface: swapchain recreate failed");
++            WLOG_ERROR("Winlator_Renderer", "reattachSurface: swapchain recreate failed"); // [LOG-OPT]
+             return false;
+         }
+ 
+@@ -2369,7 +2369,7 @@ bool VulkanRendererContext::reattachSurface(ANativeWindow* newWindow) {
+     }
+     needsRender.store(true, std::memory_order_release);
+     dirtyCV.notify_all();
+-    __android_log_print(ANDROID_LOG_DEBUG, "Winlator_Renderer", "reattachSurface: OK");
++    WLOG_DEBUG("Winlator_Renderer", "reattachSurface: OK"); // [LOG-OPT]
+     return true;
+ }
+ 
+@@ -2666,23 +2666,24 @@ void VulkanRendererContext::cleanupAllAHBCache() {
+ void VulkanRendererContext::dumpRendererInfo() {
+     VkPhysicalDeviceProperties props{};
+     vk_.GetPhysicalDeviceProperties(physicalDevice,&props);
+-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,"=== RENDERER INFO ===");
+-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
++    // [LOG-OPT]
++    WLOG_DEBUG(WLOG_TAG,"=== RENDERER INFO ===");
++    WLOG_DEBUG(WLOG_TAG, // [LOG-OPT]
+         "GPU: %s vendorID=0x%x driverVersion=0x%x apiVersion=%d.%d.%d",
+         props.deviceName,props.vendorID,props.driverVersion,
+         VK_VERSION_MAJOR(props.apiVersion),VK_VERSION_MINOR(props.apiVersion),VK_VERSION_PATCH(props.apiVersion));
+-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
++    WLOG_DEBUG(WLOG_TAG,
+         "Swapchain: %dx%d fmt=%d",swapchainExt.width,swapchainExt.height,(int)swapchainFmt);
+     std::string pmList;
+     for(auto pm:availablePresentModes) pmList+=std::to_string((int)pm)+" ";
+-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
++    WLOG_DEBUG(WLOG_TAG,
+         "SupportedPresentModes: [%s] current=%d",pmList.c_str(),(int)requestedPresentMode);
+-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
++    WLOG_DEBUG(WLOG_TAG,
+         "Filter: mode=%d (%s)",
+         filterMode, filterMode==3?"FSR1":filterMode==2?"SGSR":filterMode==1?"NEAREST":"LINEAR");
+-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,
++    WLOG_DEBUG(WLOG_TAG,
+         "Surface: %dx%d container: %dx%d",surfaceWidth,surfaceHeight,containerWidth,containerHeight);
+-    __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,"=== END RENDERER INFO ===");
++    WLOG_DEBUG(WLOG_TAG,"=== END RENDERER INFO ===");
+ }
+ 
+ void VulkanRendererContext::setFilterMode(int mode) {
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererContext.h b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererContext.h
+index 482be991..723ed2e1 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererContext.h
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererContext.h
+@@ -113,10 +113,11 @@ struct VkTable {
+ 
+ #include <android/log.h>
+ #include <string>
++#include "logging.h" // [LOG-OPT]
+ #define WLOG_TAG "Winlator_Renderer"
+-#define RLOG(...) do { if (verboseLog) __android_log_print(ANDROID_LOG_DEBUG,WLOG_TAG,__VA_ARGS__); } while (0)
+-#define RLOG_E(...) __android_log_print(ANDROID_LOG_ERROR,WLOG_TAG,__VA_ARGS__)
+-#define FGLOG_E(...) __android_log_print(ANDROID_LOG_ERROR,WLOG_TAG,__VA_ARGS__)
++#define RLOG(...) do { if (verboseLog) WLOG_DEBUG(WLOG_TAG, __VA_ARGS__); } while (0) // [LOG-OPT]
++#define RLOG_E(...) WLOG_ERROR(WLOG_TAG, __VA_ARGS__) // [LOG-OPT]
++#define FGLOG_E(...) WLOG_ERROR(WLOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ 
+ #include <vulkan/vulkan_android.h>
+ #include <android/hardware_buffer.h>
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererPipelineOpt.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererPipelineOpt.cpp
+index a60c2feb..ca00d2aa 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererPipelineOpt.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/VulkanRendererPipelineOpt.cpp
+@@ -2,6 +2,7 @@
+ #include "VulkanRendererContext.h"
+ 
+ #include <android/log.h>
++#include "logging.h" // [LOG-OPT]
+ 
+ #include "window_vert.h"
+ #include "window_frag.h"
+@@ -118,12 +119,12 @@ VkPipeline VulkanRendererGetOpaquePipeline(VulkanRendererContext* ctx) {
+     ctx->opaquePipelineAttempted = true;
+     ctx->opaquePipeline = createOpaquePipeline(ctx);
+     if (ctx->opaquePipeline != VK_NULL_HANDLE) {
+-        __android_log_print(ANDROID_LOG_INFO, LOG_TAG,
++        WLOG_INFO(LOG_TAG, // [LOG-OPT]
+             "RendererOpt: USING opaque window pipeline (blend OFF; cursor alpha isolated)");
+         return ctx->opaquePipeline;
+     }
+ 
+-    __android_log_print(ANDROID_LOG_WARN, LOG_TAG,
++    WLOG_WARN(LOG_TAG, // [LOG-OPT]
+         "RendererOpt: SKIPPED opaque pipeline - falling back to alpha-blended window pipeline");
+     return ctx->pipeline;
+ }
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/lsfg_dll.c b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/lsfg_dll.c
+index fd181086..04e112eb 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/lsfg_dll.c
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/lsfg_dll.c
+@@ -4,6 +4,7 @@
+ #endif
+ 
+ #include <android/log.h>
++#include "logging.h" // [LOG-OPT]
+ #include <fcntl.h>
+ #include <limits.h>
+ #include <stdio.h>
+@@ -14,7 +15,7 @@
+ #include <unistd.h>
+ 
+ #define LOG_TAG "LsfgDll"
+-#define LSFG_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
++#define LSFG_LOGE(...) WLOG_ERROR(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ 
+ #define DOS_MAGIC          0x5A4Du
+ #define PE_SIGNATURE       0x00004550u
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/lsfg_shaders.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/lsfg_shaders.cpp
+index 8aed7150..c67bc2e3 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/lsfg_shaders.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/lsfg_shaders.cpp
+@@ -6,9 +6,10 @@
+ #include "lsfg_dll.h"
+ 
+ #include <android/log.h>
++#include "logging.h" // [LOG-OPT]
+ 
+ #define LOG_TAG "LsfgShaders"
+-#define SHADER_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
++#define SHADER_LOGE(...) WLOG_ERROR(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ 
+ namespace lsfg {
+ 
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/vkr_lsfg.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/vkr_lsfg.cpp
+index e2639ef7..55dd42be 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/vkr_lsfg.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/lsfg/vkr_lsfg.cpp
+@@ -10,8 +10,9 @@
+ #include <string>
+ 
+ #include <android/log.h>
++#include "logging.h" // [LOG-OPT]
+ 
+-#define LSFG_LOGW(...) __android_log_print(ANDROID_LOG_WARN, "VkrLsfg", __VA_ARGS__)
++#define LSFG_LOGW(...) WLOG_WARN("VkrLsfg", __VA_ARGS__) // [LOG-OPT]
+ 
+ namespace {
+ 
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/vulkan_jni.cpp b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/vulkan_jni.cpp
+index 912ec3ef..d030a75f 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/vulkan_jni.cpp
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/renderer/vulkan/vulkan_jni.cpp
+@@ -10,6 +10,7 @@
+ #include <exception>
+ #include "../../../adrenotools/include/adrenotools/driver.h"
+ #include "VulkanRendererContext.h"
++#include "logging.h" // [LOG-OPT]
+ 
+ #include "VulkanDriver.h"
+ 
+@@ -53,13 +54,13 @@ Java_com_winlator_cmod_widget_VulkanXServerView_nativeInit(
+             new VulkanRendererContext(win, w, h, adrenotoolsHandle,
+                                       validationEnabled == JNI_TRUE));
+     } catch (const std::exception& error) {
+-        __android_log_print(ANDROID_LOG_ERROR, "Winlator_Renderer",
++        WLOG_ERROR("Winlator_Renderer", // [LOG-OPT]
+                            "Vulkan renderer initialization failed: %s", error.what());
+         ANativeWindow_release(win);
+         if (adrenotoolsHandle) dlclose(adrenotoolsHandle);
+         return 0;
+     } catch (...) {
+-        __android_log_print(ANDROID_LOG_ERROR, "Winlator_Renderer",
++        WLOG_ERROR("Winlator_Renderer",
+                            "Vulkan renderer initialization failed with an unknown exception");
+         ANativeWindow_release(win);
+         if (adrenotoolsHandle) dlclose(adrenotoolsHandle);
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/sysvshared_memory.c b/Winlator-NeuralScale/app/src/main/cpp/winlator/sysvshared_memory.c
+index 05e6d944..14c71eb4 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/sysvshared_memory.c
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/sysvshared_memory.c
+@@ -12,11 +12,12 @@
+ #include <sys/syscall.h>
+ #include <jni.h>
+ #include <android/log.h>
++#include "logging.h" // [LOG-OPT]
+ 
+ #define __u32 uint32_t
+ #include <linux/ashmem.h>
+ 
+-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, "System.out", __VA_ARGS__);
++#define printf(...) WLOG_DEBUG("System.out", __VA_ARGS__); // [LOG-OPT]
+ 
+ static int ashmemCreateRegion(const char* name, int64_t size) {
+     int fd = open("/dev/ashmem", O_RDWR);
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/winlator/vulkan.c b/Winlator-NeuralScale/app/src/main/cpp/winlator/vulkan.c
+index 26207b05..73b60a6a 100644
+--- a/Winlator-NeuralScale/app/src/main/cpp/winlator/vulkan.c
++++ b/Winlator-NeuralScale/app/src/main/cpp/winlator/vulkan.c
+@@ -14,9 +14,10 @@
+ #include <fcntl.h>
+ #include <android/api-level.h>
+ #include "../adrenotools/include/adrenotools/driver.h"
++#include "logging.h" // [LOG-OPT]
+ 
+ #define LOG_TAG "System.out"
+-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
++#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
+ 
+ VkInstance instance;
+ VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/logging.h b/Winlator-NeuralScale/app/src/main/cpp/logging.h
+new file mode 100644
+index 00000000..f720b391
+--- /dev/null
++++ b/Winlator-NeuralScale/app/src/main/cpp/logging.h
+@@ -0,0 +1,46 @@
++#pragma once
++// [LOG-OPT]
++
++#include <stdarg.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++typedef enum {
++    WINLATOR_LOG_TRACE = 0,
++    WINLATOR_LOG_DEBUG = 1,
++    WINLATOR_LOG_INFO = 2,
++    WINLATOR_LOG_WARN = 3,
++    WINLATOR_LOG_ERROR = 4
++} WinlatorLogLevel;
++
++int winlator_log_enabled(WinlatorLogLevel level);
++void winlator_log_set_level(WinlatorLogLevel level);
++void winlator_log_write(WinlatorLogLevel level, const char* tag, const char* fmt, ...)
++#if defined(__GNUC__) || defined(__clang__)
++        __attribute__((format(printf, 3, 4)))
++#endif
++        ;
++
++#ifdef __cplusplus
++}
++#endif
++
++#define WLOG_TRACE(tag, ...) \
++    do { if (winlator_log_enabled(WINLATOR_LOG_TRACE)) winlator_log_write(WINLATOR_LOG_TRACE, tag, __VA_ARGS__); } while (0)
++#define WLOG_DEBUG(tag, ...) \
++    do { if (winlator_log_enabled(WINLATOR_LOG_DEBUG)) winlator_log_write(WINLATOR_LOG_DEBUG, tag, __VA_ARGS__); } while (0)
++#define WLOG_INFO(tag, ...) \
++    do { if (winlator_log_enabled(WINLATOR_LOG_INFO)) winlator_log_write(WINLATOR_LOG_INFO, tag, __VA_ARGS__); } while (0)
++#define WLOG_WARN(tag, ...) \
++    do { if (winlator_log_enabled(WINLATOR_LOG_WARN)) winlator_log_write(WINLATOR_LOG_WARN, tag, __VA_ARGS__); } while (0)
++#define WLOG_ERROR(tag, ...) \
++    do { if (winlator_log_enabled(WINLATOR_LOG_ERROR)) winlator_log_write(WINLATOR_LOG_ERROR, tag, __VA_ARGS__); } while (0)
++
++#if defined(NDEBUG) || defined(WINLAGEN_DISABLE_LOGS)
++#undef WLOG_TRACE
++#undef WLOG_DEBUG
++#define WLOG_TRACE(...) ((void)0)
++#define WLOG_DEBUG(...) ((void)0)
++#endif
+diff --git a/Winlator-NeuralScale/app/src/main/cpp/logging.cpp b/Winlator-NeuralScale/app/src/main/cpp/logging.cpp
+new file mode 100644
+index 00000000..cd961c60
+--- /dev/null
++++ b/Winlator-NeuralScale/app/src/main/cpp/logging.cpp
+@@ -0,0 +1,88 @@
++// [LOG-OPT]
++#include "logging.h"
++
++#include <android/log.h>
++
++#include <atomic>
++#include <cctype>
++#include <cstdlib>
++
++namespace {
++
++constexpr int kLogOff = 5;
++constexpr int kLogUninitialized = -1;
++
++std::atomic<int> g_level{kLogUninitialized};
++
++bool equals_ignore_case(const char* value, const char* expected) {
++    if (!value || !expected) return false;
++    while (*value && *expected) {
++        if (std::tolower(static_cast<unsigned char>(*value)) !=
++            std::tolower(static_cast<unsigned char>(*expected))) {
++            return false;
++        }
++        ++value;
++        ++expected;
++    }
++    return *value == '\0' && *expected == '\0';
++}
++
++int parse_level(const char* value) {
++    if (!value) return WINLATOR_LOG_INFO;
++    if (equals_ignore_case(value, "trace")) return WINLATOR_LOG_TRACE;
++    if (equals_ignore_case(value, "debug")) return WINLATOR_LOG_DEBUG;
++    if (equals_ignore_case(value, "info")) return WINLATOR_LOG_INFO;
++    if (equals_ignore_case(value, "warn")) return WINLATOR_LOG_WARN;
++    if (equals_ignore_case(value, "warning")) return WINLATOR_LOG_WARN;
++    if (equals_ignore_case(value, "error")) return WINLATOR_LOG_ERROR;
++    if (equals_ignore_case(value, "off")) return kLogOff;
++    return WINLATOR_LOG_INFO;
++}
++
++void ensure_initialized() {
++    int level = g_level.load(std::memory_order_acquire);
++    if (level >= 0) return;
++    const char* env = std::getenv("WINLATOR_LOG_LEVEL");
++    if (!env) env = std::getenv("WINLAGEN_LOG_LEVEL");
++    const int parsed = parse_level(env);
++    g_level.compare_exchange_strong(level, parsed, std::memory_order_acq_rel);
++}
++
++int android_priority(WinlatorLogLevel level) {
++    switch (level) {
++        case WINLATOR_LOG_TRACE:
++            return ANDROID_LOG_VERBOSE;
++        case WINLATOR_LOG_DEBUG:
++            return ANDROID_LOG_DEBUG;
++        case WINLATOR_LOG_WARN:
++            return ANDROID_LOG_WARN;
++        case WINLATOR_LOG_ERROR:
++            return ANDROID_LOG_ERROR;
++        case WINLATOR_LOG_INFO:
++        default:
++            return ANDROID_LOG_INFO;
++    }
++}
++
++}
++
++extern "C" int winlator_log_enabled(WinlatorLogLevel level) {
++    ensure_initialized();
++    return static_cast<int>(level) >= g_level.load(std::memory_order_relaxed);
++}
++
++extern "C" void winlator_log_set_level(WinlatorLogLevel level) {
++    int value = static_cast<int>(level);
++    if (value < WINLATOR_LOG_TRACE) value = WINLATOR_LOG_TRACE;
++    if (value > WINLATOR_LOG_ERROR) value = WINLATOR_LOG_ERROR;
++    g_level.store(value, std::memory_order_release);
++}
++
++extern "C" void winlator_log_write(WinlatorLogLevel level, const char* tag, const char* fmt, ...) {
++    if (!fmt) return;
++    ensure_initialized();
++    va_list args;
++    va_start(args, fmt);
++    __android_log_vprint(android_priority(level), tag ? tag : "Winlator", fmt, args);
++    va_end(args);
++}

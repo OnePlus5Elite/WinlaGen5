@@ -1,13 +1,14 @@
 #include "egl.hpp"
 #include "effect_composer.hpp"
 #include "displayx.hpp"
+#include "logging.h" // [LOG-OPT]
 #include <cstdint>
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
 #define LOG_TAG "Renderer"
-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
 
 JNICache cache;
 JNIXServer xserver;

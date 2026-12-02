@@ -10,8 +10,9 @@
 #include <string>
 
 #include <android/log.h>
+#include "logging.h" // [LOG-OPT]
 
-#define LSFG_LOGW(...) __android_log_print(ANDROID_LOG_WARN, "VkrLsfg", __VA_ARGS__)
+#define LSFG_LOGW(...) WLOG_WARN("VkrLsfg", __VA_ARGS__) // [LOG-OPT]
 
 namespace {
 

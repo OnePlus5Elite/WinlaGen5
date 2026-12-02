@@ -12,11 +12,12 @@
 #include <sys/syscall.h>
 #include <jni.h>
 #include <android/log.h>
+#include "logging.h" // [LOG-OPT]
 
 #define __u32 uint32_t
 #include <linux/ashmem.h>
 
-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, "System.out", __VA_ARGS__);
+#define printf(...) WLOG_DEBUG("System.out", __VA_ARGS__); // [LOG-OPT]
 
 static int ashmemCreateRegion(const char* name, int64_t size) {
     int fd = open("/dev/ashmem", O_RDWR);

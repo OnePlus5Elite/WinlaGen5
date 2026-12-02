@@ -14,9 +14,10 @@
 #include <fcntl.h>
 #include <android/api-level.h>
 #include "../adrenotools/include/adrenotools/driver.h"
+#include "logging.h" // [LOG-OPT]
 
 #define LOG_TAG "System.out"
-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+#define printf(...) WLOG_DEBUG(LOG_TAG, __VA_ARGS__) // [LOG-OPT]
 
 VkInstance instance;
 VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;

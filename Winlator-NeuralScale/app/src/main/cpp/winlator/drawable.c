@@ -8,10 +8,11 @@
 #include <android/hardware_buffer.h>
 #include <android/bitmap.h>
 #include <android/log.h>
+#include "logging.h" // [LOG-OPT]
 
 #define WHITE 0xffffff
 #define BLACK 0x000000
-#define printf(...) __android_log_print(ANDROID_LOG_DEBUG, "Drawable", __VA_ARGS__);
+#define printf(...) WLOG_DEBUG("Drawable", __VA_ARGS__); // [LOG-OPT]
 #define HAL_PIXEL_FORMAT_BGRA_8888 5
 
 enum GCFunction {GCF_CLEAR, GCF_AND, GCF_AND_REVERSE, GCF_COPY, GCF_AND_INVERTED, GCF_NO_OP, GCF_XOR, GCF_OR, GCF_NOR, GCF_EQUIV, GCF_INVERT, GCF_OR_REVERSE, GCF_COPY_INVERTED, GCF_OR_INVERTED, GCF_NAND, GCF_SET};
