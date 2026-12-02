@@ -39,15 +39,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.preference.PreferenceManager
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigation.NavigationView
 import com.winlator.cmod.R
+import com.winlator.cmod.ui.WinZBottomNavigationView
 
 enum class WinlatorThemeType(
     val id: String,
@@ -294,8 +293,8 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
                 intArrayOf(colors.onSurface.toArgb(), colors.onSurfaceVariant.toArgb())
             )
 
-            host.findViewById<BottomNavigationView>(R.id.BottomNavigation)?.let { bottom ->
-                ViewCompat.setBackgroundTintList(bottom, ColorStateList.valueOf(surface))
+            host.findViewById<WinZBottomNavigationView>(R.id.BottomNavigation)?.let { bottom ->
+                bottom.setNavigationBackgroundTint(ColorStateList.valueOf(surface))
                 bottom.itemIconTintList = bottomNavTint
                 bottom.itemTextColor = bottomNavTint
                 bottom.itemRippleColor = ColorStateList.valueOf(colors.onSurface.copy(alpha = 0.14f).toArgb())

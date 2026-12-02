@@ -25,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -56,11 +58,27 @@ class SteamActivity : ImmersiveSteamActivity() {
             if (state.signedIn || state.savedAccount) {
                 SteamManagerScreen(state, intent.getIntExtra("steam_tab", 0), { finish() }, ::signOut, ::showDetail)
             } else {
+                var enabled by remember { mutableStateOf(SteamSettings.enabled(this@SteamActivity)) }
                 Column(Modifier.fillMaxSize().imePadding()) {
                     Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)).padding(if (androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) 4.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { finish() }) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, uiStr(R.string.steam_ui_back)) }
                         Icon(androidx.compose.ui.res.painterResource(com.winlator.cmod.R.drawable.ic_steam), null, Modifier.size(30.dp))
-                        Text("Steam", Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleLarge)
+                        Text("Steam", Modifier.weight(1f).padding(start = 12.dp), style = MaterialTheme.typography.titleLarge)
+                        Switch(
+                            checked = enabled,
+                            onCheckedChange = { value ->
+                                runCatching { SteamSettings.setEnabled(this@SteamActivity, value) }.onSuccess {
+                                    enabled = value
+                                    if (!value) finish()
+                                }
+                            },
+                            modifier = Modifier.semantics {
+                                contentDescription = uiStr(R.string.store_integration, uiStr(R.string.store_name_steam))
+                            }
+                        )
+                        IconButton(onClick = { startActivity(Intent(this@SteamActivity, StoreSettingsActivity::class.java)) }) {
+                            Icon(Icons.Outlined.Settings, uiStr(R.string.gog_store_settings))
+                        }
                     }
                     LoginForm(state)
                 }

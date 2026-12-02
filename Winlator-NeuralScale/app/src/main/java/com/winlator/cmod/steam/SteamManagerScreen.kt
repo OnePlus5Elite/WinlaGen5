@@ -23,6 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -41,6 +43,7 @@ import java.io.File
     var menu by remember { mutableStateOf(false) }
     var sorting by remember { mutableStateOf(false) }
     var sort by rememberSaveable { mutableStateOf("Recent") }
+    var enabled by remember { mutableStateOf(SteamSettings.enabled(context)) }
     val apps = rememberSteamLibrary(context, state.library)
     val demos = rememberSteamLibrary(context, state.library, filterType = "demo")
     val installedApps = remember(apps, demos) { (apps + demos).filter { it.containerName == "Steam · Installed" } }
@@ -62,6 +65,21 @@ import java.io.File
             IconButton(enabled = !state.gameActive && !state.downloading, onClick = {
                 if (state.signedIn) { SteamSession.retryLibrary(); SteamUserData.refreshProfile(context, true) } else SteamSession.reconnect()
             }) { Icon(Icons.Outlined.Refresh, uiStr(R.string.steam_ui_refresh)) }
+            Switch(
+                checked = enabled,
+                onCheckedChange = { value ->
+                    runCatching { SteamSettings.setEnabled(context, value) }.onSuccess {
+                        enabled = value
+                        if (!value) onBack()
+                    }
+                },
+                modifier = Modifier.semantics {
+                    contentDescription = uiStr(R.string.store_integration, uiStr(R.string.store_name_steam))
+                }
+            )
+            IconButton(onClick = { context.startActivity(android.content.Intent(context, StoreSettingsActivity::class.java)) }) {
+                Icon(Icons.Outlined.Settings, uiStr(R.string.gog_store_settings))
+            }
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, uiStr(R.string.steam_ui_options)) }
                 DropdownMenu(menu, { menu = false }) {

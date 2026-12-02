@@ -41,24 +41,12 @@
 
             <com.winlator.cmod.ui.WinZBottomNavigationView
                 android:id="@+id/BottomNavigation"
-                android:layout_width="match_parent"
-                android:layout_height="72dp"
-                android:layout_gravity="bottom"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="16dp"
-                android:background="@drawable/ui_bottom_nav_shell"
+                android:layout_width="88dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:background="@drawable/ui_side_nav_shell"
                 android:clipToOutline="true"
-                android:elevation="12dp"
-                app:itemBackground="@android:color/transparent"
-                app:itemIconSize="24dp"
-                app:itemIconTint="@color/ui_bottom_navigation_item"
-                app:itemRippleColor="#33FFFFFF"
-                app:itemTextAppearanceActive="@style/BottomNavTextActive"
-                app:itemTextAppearanceInactive="@style/BottomNavTextInactive"
-                app:itemTextColor="@color/ui_bottom_navigation_item"
-                app:labelVisibilityMode="labeled"
-                app:menu="@menu/enhanced_bottom_navigation" />
+                android:elevation="12dp" />
         </FrameLayout>
     </LinearLayout>
 

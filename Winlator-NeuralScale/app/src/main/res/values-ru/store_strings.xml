@@ -50,4 +50,10 @@
     <string name="store_get_game">Получить игру на itch.io</string>
     <string name="store_itch_search_login">Войдите с помощью API-ключа itch.io для поиска игр.</string>
     <string name="store_remove_library">Удалить из библиотеки</string>
+    <string name="store_name_itch">itch.io</string>
+    <string name="store_name_steam">Steam</string>
+    <string name="store_name_gog">GOG</string>
+    <string name="store_hub_subtitle">Магазин, поиск и твоя библиотека</string>
+    <string name="stores_hub_description">Витрина магазина с жанрами, поиск и твоя библиотека: вход в аккаунт, установка игр в контейнер и их удаление.</string>
+    <string name="store_open">Открыть %1$s</string>
 </resources>

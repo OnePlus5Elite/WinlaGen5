@@ -19,6 +19,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -54,6 +56,7 @@ class StoreActivity : ImmersiveSteamActivity() {
         var query by rememberSaveable { mutableStateOf("") }
         var grid by rememberSaveable { mutableStateOf(true) }
         var menu by remember { mutableStateOf(false) }
+        var enabled by remember { mutableStateOf(store.enabled(this@StoreActivity)) }
         var user by remember { mutableStateOf("") }
         LaunchedEffect(state.signedIn) {
             user = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { StoreVault.load(applicationContext, store)?.optString("username").orEmpty() }
@@ -76,13 +79,27 @@ class StoreActivity : ImmersiveSteamActivity() {
                     Text(store.title, style = MaterialTheme.typography.headlineLarge)
                     Text(user.ifBlank { uiStr(R.string.store_library_subtitle, store.title) }, style = MaterialTheme.typography.bodySmall)
                 }
+                Switch(
+                    checked = enabled,
+                    onCheckedChange = { value ->
+                        runCatching { store.setEnabled(applicationContext, value) }.onSuccess {
+                            enabled = value
+                            if (!value) finish()
+                        }
+                    },
+                    modifier = Modifier.semantics {
+                        contentDescription = uiStr(R.string.store_integration, store.title)
+                    }
+                )
+                IconButton(onClick = { startActivity(Intent(this@StoreActivity, StoreSettingsScreen::class.java).putExtra("store", store.id)) }) {
+                    Icon(Icons.Outlined.Settings, uiStr(R.string.gog_store_settings))
+                }
                 IconButton(enabled = !state.loading && !StoreSessions.paused, onClick = {
                     if (tab == 0) ItchCatalog.open(applicationContext, force = true) else if (state.signedIn && !state.busy) StoreSessions.refresh(applicationContext, store)
                 }) { Icon(Icons.Outlined.Refresh, uiStr(R.string.steam_ui_refresh_info)) }
                 Box {
                     IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, uiStr(R.string.ui_more_options)) }
                     DropdownMenu(menu, { menu = false }) {
-                        DropdownMenuItem(text = { Text(uiStr(R.string.gog_store_settings)) }, onClick = { menu = false; startActivity(Intent(this@StoreActivity, StoreSettingsScreen::class.java).putExtra("store", store.id)) })
                         DropdownMenuItem(text = { Text(uiStr(R.string.store_sign_in, store.title)) }, enabled = !state.busy && !state.loading,
                             onClick = { menu = false; login.launch(Intent(this@StoreActivity, StoreLoginActivity::class.java).putExtra("store", store.id)) })
                         if (state.signedIn) DropdownMenuItem(text = { Text(uiStr(R.string.store_sign_out, store.title)) }, enabled = !state.busy && !state.loading,

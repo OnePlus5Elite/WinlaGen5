@@ -26,8 +26,8 @@
     <string name="gog_manage_stores">Управление магазинами</string>
     <string name="gog_store_help">Войдите, просматривайте библиотеку и устанавливайте игры Windows без DRM.</string>
     <string name="gog_integration">GOG интеграция</string>
-    <string name="gog_integration_disabled">Интеграционная инвалидность</string>
-    <string name="gog_store_settings">Настройки хранения</string>
+    <string name="gog_integration_disabled">Интеграция отключена</string>
+    <string name="gog_store_settings">Настройки магазина</string>
     <string name="gog_settings_title">GOG настройки</string>
     <string name="gog_steam_settings_title">Steam настройки</string>
 </resources>

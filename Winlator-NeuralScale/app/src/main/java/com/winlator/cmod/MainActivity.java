@@ -21,7 +21,6 @@ import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.ProgressBar;
 import android.app.NotificationChannel;
@@ -36,15 +35,12 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.PreferenceManager;
 
 import com.google.android.material.navigation.NavigationView;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.winlator.cmod.FileManagerFragment;
 import com.winlator.cmod.R;
 import com.winlator.cmod.core.Callback;
@@ -52,10 +48,12 @@ import com.winlator.cmod.core.ImageUtils;
 import com.winlator.cmod.core.PreloaderDialog;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.ui.WinZBottomNavigationView;
 import com.winlator.cmod.ui.container.ContainerCreateComposeFragment;
 import com.winlator.cmod.core.WineThemeManager;
 import com.winlator.cmod.xenvironment.ImageFsInstaller;
 import com.winlator.cmod.services.NotificationService;
+import com.winlator.cmod.stores.StoresHubFragment;
 
 import java.io.File;
 import java.util.List;
@@ -75,7 +73,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private static final String ORIENTATION_MODE_HORIZONTAL = "horizontal";
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
-    private BottomNavigationView bottomNavigation;
+    private WinZBottomNavigationView bottomNavigation;
     private View mainToolbar;
     public final PreloaderDialog preloaderDialog = new PreloaderDialog(this);
     private boolean editInputControls = false;
@@ -105,6 +103,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     protected void onResume() {
         super.onResume();
         com.winlator.cmod.stores.StoreSessions.resumeForLibrary();
+        syncBottomNavigationWithCurrentFragment();
     }
 
     @Override
@@ -168,11 +167,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             if (syncingBottomNavigation) return true;
             int itemId = item.getItemId();
             if (itemId == R.id.bottom_nav_stores) {
-                startActivity(new Intent(this, com.winlator.cmod.steam.StoresActivity.class));
-                syncingBottomNavigation = true;
-                bottomNavigation.setSelectedItemId(lastBottomDestination);
-                syncingBottomNavigation = false;
-                updateBottomNavigationIcons(lastBottomDestination);
+                showStoresHub();
                 return true;
             }
             int target;
@@ -218,20 +213,25 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             navigationView.setCheckedItem(R.id.main_menu_input_controls);
         } else {
             int selectedMenuItemId = intent.getIntExtra("selected_menu_item_id", 0);
-            int menuItemId;
-            if (selectedMenuItemId > 0) {
-                menuItemId = selectedMenuItemId;
+            if (selectedMenuItemId == R.id.bottom_nav_stores) {
+                if (actionBar != null) actionBar.setDisplayHomeAsUpEnabled(false);
+                showStoresHub();
             } else {
-                List<Shortcut> shortcuts = containerManager.loadShortcuts();
-                menuItemId = (shortcuts != null && !shortcuts.isEmpty())
-                        ? R.id.main_menu_shortcuts
-                        : R.id.main_menu_containers;
-            }
+                int menuItemId;
+                if (selectedMenuItemId > 0) {
+                    menuItemId = selectedMenuItemId;
+                } else {
+                    List<Shortcut> shortcuts = containerManager.loadShortcuts();
+                    menuItemId = (shortcuts != null && !shortcuts.isEmpty())
+                            ? R.id.main_menu_shortcuts
+                            : R.id.main_menu_containers;
+                }
 
-            if (actionBar != null) actionBar.setDisplayHomeAsUpEnabled(false);
-            onNavigationItemSelected(navigationView.getMenu().findItem(menuItemId));
-            navigationView.setCheckedItem(menuItemId);
-            selectBottomDestination(menuItemId);
+                if (actionBar != null) actionBar.setDisplayHomeAsUpEnabled(false);
+                onNavigationItemSelected(navigationView.getMenu().findItem(menuItemId));
+                navigationView.setCheckedItem(menuItemId);
+                selectBottomDestination(menuItemId);
+            }
 
             if (!ImageFsInstaller.installIfNeeded(this, () -> requestAppPermissions())) {
                 if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
@@ -459,30 +459,84 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (bottomId != 0) updateBottomNavigationIcons(bottomId);
     }
 
+    public void navigateToStores() {
+        if (bottomNavigation == null) return;
+        showStoresHub();
+    }
+
+    private void showStoresHub() {
+        if (bottomNavigation == null) return;
+        setDetailMode(false);
+        setMainToolbarVisible(true);
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayHomeAsUpEnabled(false);
+            actionBar.setTitle(R.string.steam_ui_stores);
+        }
+        selectStoresDestination();
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.FLFragmentContainer);
+        if (current instanceof StoresHubFragment) return;
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        if (fragmentManager.getBackStackEntryCount() > 0) {
+            fragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        }
+        show(new StoresHubFragment(), false);
+    }
+
+    private void selectStoresDestination() {
+        if (bottomNavigation == null) return;
+        lastBottomDestination = R.id.bottom_nav_stores;
+        if (bottomNavigation.getSelectedItemId() != R.id.bottom_nav_stores) {
+            syncingBottomNavigation = true;
+            bottomNavigation.setSelectedItemId(R.id.bottom_nav_stores);
+            syncingBottomNavigation = false;
+        }
+        updateBottomNavigationIcons(R.id.bottom_nav_stores);
+    }
+
+    private void syncBottomNavigationWithCurrentFragment() {
+        if (bottomNavigation == null) return;
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.FLFragmentContainer);
+        int bottomId;
+        int menuId = 0;
+        if (current instanceof StoresHubFragment) {
+            bottomId = R.id.bottom_nav_stores;
+        } else if (current instanceof ShortcutsFragment) {
+            bottomId = R.id.bottom_nav_library;
+            menuId = R.id.main_menu_shortcuts;
+        } else if (current instanceof InputControlsFragment) {
+            bottomId = R.id.bottom_nav_controls;
+            menuId = R.id.main_menu_input_controls;
+        } else if (current instanceof SettingsFragment) {
+            bottomId = R.id.bottom_nav_settings;
+            menuId = R.id.main_menu_settings;
+        } else {
+            return;
+        }
+        lastBottomDestination = bottomId;
+        if (bottomNavigation.getSelectedItemId() != bottomId) {
+            syncingBottomNavigation = true;
+            bottomNavigation.setSelectedItemId(bottomId);
+            syncingBottomNavigation = false;
+        }
+        updateBottomNavigationIcons(bottomId);
+        if (menuId != 0 && navigationView != null) navigationView.setCheckedItem(menuId);
+    }
+
     private void updateBottomNavigationIcons(int selectedId) {
         MenuItem library = bottomNavigation.getMenu().findItem(R.id.bottom_nav_library);
         MenuItem stores = bottomNavigation.getMenu().findItem(R.id.bottom_nav_stores);
         MenuItem controls = bottomNavigation.getMenu().findItem(R.id.bottom_nav_controls);
         MenuItem settings = bottomNavigation.getMenu().findItem(R.id.bottom_nav_settings);
         if (library != null) library.setIcon(selectedId == R.id.bottom_nav_library ? R.drawable.ui_nav_home_filled : R.drawable.ui_nav_home);
-        if (stores != null) stores.setIcon(R.drawable.ui_nav_stores);
+        if (stores != null) stores.setIcon(selectedId == R.id.bottom_nav_stores ? R.drawable.ui_nav_stores_filled : R.drawable.ui_nav_stores);
         if (controls != null) controls.setIcon(selectedId == R.id.bottom_nav_controls ? R.drawable.ui_nav_controls_filled : R.drawable.ui_nav_controls);
         if (settings != null) settings.setIcon(selectedId == R.id.bottom_nav_settings ? R.drawable.ui_nav_settings_filled : R.drawable.ui_nav_settings);
     }
 
     private void applyBottomNavigationInsets() {
-        View navigation = findViewById(R.id.BottomNavigation);
-        if (navigation == null || !(navigation.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) return;
-        ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) navigation.getLayoutParams();
-        int baseBottom = Math.round(16 * getResources().getDisplayMetrics().density);
-        ViewCompat.setOnApplyWindowInsetsListener(navigation, (view, insets) -> {
-            int navigationBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
-            params.bottomMargin = baseBottom + navigationBars;
-            view.setPadding(0, 0, 0, 0);
-            view.setLayoutParams(params);
-            return insets;
-        });
-        ViewCompat.requestApplyInsets(navigation);
+        WinZBottomNavigationView navigation = findViewById(R.id.BottomNavigation);
+        if (navigation != null) navigation.refreshForOrientation();
     }
 
     private boolean isLandscapeOrientation() {

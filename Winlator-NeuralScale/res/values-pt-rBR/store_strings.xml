@@ -50,4 +50,10 @@
     <string name="store_get_game">Obter jogo na itch.io</string>
     <string name="store_itch_search_login">Entre com sua chave de API da itch.io para buscar jogos.</string>
     <string name="store_remove_library">Remover da biblioteca</string>
+    <string name="store_name_itch">itch.io</string>
+    <string name="store_name_steam">Steam</string>
+    <string name="store_name_gog">GOG</string>
+    <string name="store_hub_subtitle">Loja, busca e sua biblioteca</string>
+    <string name="stores_hub_description">Vitrine com gêneros, busca e sua biblioteca: entre na conta, instale jogos no container e remova-os.</string>
+    <string name="store_open">Abrir %1$s</string>
 </resources>

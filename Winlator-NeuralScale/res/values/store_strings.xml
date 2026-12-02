@@ -50,4 +50,10 @@
     <string name="store_get_game">Get game on itch.io</string>
     <string name="store_itch_search_login">Sign in with your itch.io API key to search games.</string>
     <string name="store_remove_library">Remove from library</string>
+    <string name="store_name_itch">itch.io</string>
+    <string name="store_name_steam">Steam</string>
+    <string name="store_name_gog">GOG</string>
+    <string name="store_hub_subtitle">Store, search and your library</string>
+    <string name="stores_hub_description">A storefront with genres, search and your library: sign in to your account, install games into a container and remove them.</string>
+    <string name="store_open">Open %1$s</string>
 </resources>

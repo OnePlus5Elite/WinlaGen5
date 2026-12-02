@@ -145,7 +145,7 @@ internal fun LibraryRoot(
             ) {
                 LibraryAddGamesChoice(uiStr(R.string.steam_ui_stores), Icons.Outlined.Storefront) {
                     showAddGames.value = false
-                    activity?.startActivity(Intent(activity, com.winlator.cmod.steam.StoresActivity::class.java))
+                    activity?.navigateToStores()
                 }
                 LibraryAddGamesChoice(uiStr(R.string.ui_file_manager), Icons.Outlined.FolderOpen) {
                     showAddGames.value = false

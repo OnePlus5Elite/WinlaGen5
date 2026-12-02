@@ -21,6 +21,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
 import com.winlator.cmod.steam.ImmersiveSteamActivity
@@ -52,6 +54,7 @@ class GogActivity : ImmersiveSteamActivity() {
         var grid by rememberSaveable { mutableStateOf(true) }
         var query by rememberSaveable { mutableStateOf("") }
         var accountMenu by remember { mutableStateOf(false) }
+        var enabled by remember { mutableStateOf(GogSettings.enabled(this@GogActivity)) }
         val login = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) result.data?.getStringExtra("code")?.let { GogLibrary.signIn(applicationContext, it) }
         }
@@ -69,12 +72,24 @@ class GogActivity : ImmersiveSteamActivity() {
                     Text(uiStr(R.string.gog_library_subtitle), style = MaterialTheme.typography.bodySmall)
                 }
                 IconButton(enabled = state.signedIn && !state.loading && !state.busy, onClick = { GogLibrary.refresh(applicationContext) }) { Icon(Icons.Outlined.Refresh, uiStr(R.string.steam_ui_refresh_info)) }
+                Switch(
+                    checked = enabled,
+                    onCheckedChange = { value ->
+                        runCatching { GogSettings.setEnabled(applicationContext, value) }.onSuccess {
+                            enabled = value
+                            if (!value) finish()
+                        }
+                    },
+                    modifier = Modifier.semantics {
+                        contentDescription = uiStr(R.string.store_integration, uiStr(R.string.store_name_gog))
+                    }
+                )
+                IconButton(onClick = { startActivity(Intent(this@GogActivity, GogSettingsActivity::class.java)) }) {
+                    Icon(Icons.Outlined.Settings, uiStr(R.string.gog_store_settings))
+                }
                 Box {
                     IconButton(onClick = { accountMenu = true }) { Icon(Icons.Outlined.MoreVert, uiStr(R.string.ui_more_options)) }
                     DropdownMenu(accountMenu, { accountMenu = false }) {
-                        DropdownMenuItem(text = { Text(uiStr(R.string.gog_store_settings)) }, onClick = {
-                            accountMenu = false; startActivity(Intent(this@GogActivity, GogSettingsActivity::class.java))
-                        })
                         DropdownMenuItem(text = { Text(uiStr(if (state.signedIn) R.string.gog_sign_out else R.string.gog_sign_in)) }, enabled = !state.busy && !state.loading,
                             onClick = { accountMenu = false; if (state.signedIn) GogLibrary.signOut(applicationContext) else login.launch(Intent(this@GogActivity, GogLoginActivity::class.java)) })
                     }
