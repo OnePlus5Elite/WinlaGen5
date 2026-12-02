@@ -1,4 +1,4 @@
-name: Ludashi 5.0 APK artifact
+name: WinlaGen5 APK artifact
 
 on:
   workflow_dispatch:
@@ -225,14 +225,15 @@ jobs:
           package = (root / 'release-package.txt').read_text()
           assert re.search(r"name='([^']+)'", package).group(1) == 'com.winlator.cmod', 'Application ID changed'
           assert int(re.search(r"versionCode='(\d+)'", package).group(1)) > 29, 'Release versionCode must increase'
-          assert re.search(r"versionName='([^']+)'", package).group(1) == '5.0', 'Unexpected release version'
+          version = re.search(r"versionName='([^']+)'", package).group(1)
+          assert re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version), 'Release versionName must be semantic'
           print('Release identity and package verified')
           PYVERIFY
 
       - name: Upload signed release APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Winlator-Ludashi-5.0-${{ github.run_number }}-r${{ github.run_attempt }}
+          name: WinlaGen5-${{ github.run_number }}-r${{ github.run_attempt }}
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
@@ -249,7 +250,7 @@ jobs:
           old_run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --branch "$GITHUB_REF_NAME" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -z "$old_run" ]; then exit 0; fi
           mkdir -p "$RUNNER_TEMP/old-apk" "$RUNNER_TEMP/delta"
-          gh run download "$old_run" --repo "$GITHUB_REPOSITORY" --pattern 'Winlator-Ludashi-5.0-*' --dir "$RUNNER_TEMP/old-apk"
+          gh run download "$old_run" --repo "$GITHUB_REPOSITORY" --pattern 'WinlaGen5-*' --dir "$RUNNER_TEMP/old-apk"
           old=$(find "$RUNNER_TEMP/old-apk" -name app-release.apk -type f -print -quit)
           test -n "$old"
           new=app/build/outputs/apk/release/app-release.apk

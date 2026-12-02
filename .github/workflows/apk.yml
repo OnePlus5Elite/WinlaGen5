@@ -1,16 +1,24 @@
 name: Compilar APK
 
 # Compila la app en GitHub (Linux) y deja el APK como artefacto; con
-# «Run workflow» y una versión, además lo publica como prerelease descargable.
+# «Run workflow», una versión y un canal, además lo publica como release descargable.
 on:
   push:
     branches: [main, master]
   workflow_dispatch:
     inputs:
       version:
-        description: "Versión para publicar (ej. 0.1.0). Vacío = solo compilar"
+        description: "Versión para publicar (ej. 1.0.1). Vacío = solo compilar"
         required: false
         default: ""
+      channel:
+        description: "Canal del release"
+        required: false
+        default: stable
+        type: choice
+        options:
+          - stable
+          - development
 
 permissions:
   contents: write
@@ -48,14 +56,13 @@ jobs:
           name: apk-debug
           path: apk-debug.apk
 
-      - name: Publicar prerelease con el APK
+      - name: Publicar release con el APK
         if: github.event_name == 'workflow_dispatch' && inputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           TAG="v${{ inputs.version }}"
-          gh release create "$TAG" ./apk-debug.apk \
-            --target "${{ github.sha }}" \
-            --title "Versión ${{ inputs.version }}" \
-            --notes "APK compilado automáticamente en GitHub Actions." \
-            --prerelease || gh release upload "$TAG" ./apk-debug.apk --clobber
+          args=(--target "${{ github.sha }}" --title "Versión ${{ inputs.version }}" --notes "APK compilado automáticamente en GitHub Actions. Canal: ${{ inputs.channel }}.")
+          if [ "${{ inputs.channel }}" = "development" ]; then args+=(--prerelease); fi
+          gh release create "$TAG" ./apk-debug.apk "${args[@]}" || gh release upload "$TAG" ./apk-debug.apk --clobber

@@ -20,7 +20,7 @@ internal object ActionsArtifactTransfer {
     internal fun rangeMatches(header: String?, start: Long, end: Long, total: Long): Boolean =
         header == "bytes $start-$end/$total"
     private fun request(url: String, range: String? = null): Request =
-        Request.Builder().url(url).header("User-Agent", "Winlator-Ludashi-Updater")
+        Request.Builder().url(url).header("User-Agent", "WinlaGen5-Updater")
             .header("Accept-Encoding", "identity").apply { if (range != null) header("Range", range) }.build()
     private fun active(cancelled: AtomicBoolean) = check(!cancelled.get()) { "Cancelled" }
 

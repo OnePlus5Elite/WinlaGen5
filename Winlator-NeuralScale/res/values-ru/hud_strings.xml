@@ -1,3 +1,11 @@
 <resources>
     <string name="ui_lsfg_ready">LSFG готов</string>
+    <string name="hud_style_title">Стиль HUD</string>
+    <string name="hud_style_hint">Применяется сразу к современному HUD. Классический остаётся запасным.</string>
+    <string name="hud_style_classic">Классический</string>
+    <string name="hud_style_afterburner">Afterburner</string>
+    <string name="hud_style_mangohud">MangoHUD</string>
+    <string name="hud_style_minimal">Минимальный</string>
+    <string name="hud_style_pill">Таблетка</string>
+    <string name="hud_style_retro">Ретро</string>
 </resources>

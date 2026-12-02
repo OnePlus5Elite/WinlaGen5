@@ -436,9 +436,16 @@ private fun LibraryStoreLabel(item: LibraryItem, onArtwork: Boolean) {
 private fun LibraryFilters(filter: LibraryFilter, select: (LibraryFilter) -> Unit) {
     Row(Modifier.padding(vertical = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         listOf(LibraryFilter.All, LibraryFilter.Favorites, LibraryFilter.Recent).forEach { option ->
-            LibraryFilterChip(option.name, option == filter) { select(option) }
+            LibraryFilterChip(libraryFilterLabel(option), option == filter) { select(option) }
         }
     }
+}
+
+private fun libraryFilterLabel(filter: LibraryFilter): String = when (filter) {
+    LibraryFilter.All -> uiStr(R.string.all)
+    LibraryFilter.Favorites -> uiStr(R.string.ui_favorites)
+    LibraryFilter.Recent -> uiStr(R.string.ui_recent)
+    LibraryFilter.Steam -> "Steam"
 }
 
 @Composable

@@ -154,6 +154,9 @@ object UpstreamUpdates {
                             Text("Build #" + it.number + " · " + it.sha.take(7),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
+                        Text("Source: " + AppMetadata.GITHUB_URL, style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     }
                     HorizontalDivider()
                     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {

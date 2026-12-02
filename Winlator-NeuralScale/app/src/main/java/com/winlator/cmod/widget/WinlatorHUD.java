@@ -19,11 +19,15 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.XServerDisplayActivity;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.core.CPUStatus;
 import com.winlator.cmod.core.GPUInformation;
 import com.winlator.cmod.widget.gpu.KgslLoadFallback;
+import com.winlator.cmod.widget.hud.HudSnapshot;
+import com.winlator.cmod.widget.hud.HudStyle;
+import com.winlator.cmod.widget.hud.HudStyleFactory;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -160,6 +164,8 @@ public class WinlatorHUD extends View {
 
     private int lastBgAlpha = -1;
     private volatile int showMask = SHOW_DEFAULT;
+    private volatile String hudStyleId = HudStyleFactory.DEFAULT_STYLE;
+    private volatile HudStyle hudStyle;
     private float hudAlpha = 1f;
     private volatile boolean userEnabled = false;
     private volatile boolean rendererActive = false;
@@ -169,6 +175,17 @@ public class WinlatorHUD extends View {
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
     private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
             (sharedPreferences, key) -> {
+                if (HudStyleFactory.KEY_STYLE.equals(key)) {
+                    uiHandler.post(() -> {
+                        String newStyle = HudStyleFactory.normalize(sharedPreferences.getString(
+                                HudStyleFactory.KEY_STYLE, HudStyleFactory.DEFAULT_STYLE));
+                        if (newStyle.equals(hudStyleId)) return;
+                        hudStyleId = newStyle;
+                        hudStyle = HudStyleFactory.create(getContext(), newStyle);
+                        requestRelayout();
+                    });
+                    return;
+                }
                 if (!KEY_SHOW.equals(key)) return;
                 uiHandler.post(() -> {
                     // Read the latest value: several toggles may change before this runs.
@@ -238,11 +255,12 @@ public class WinlatorHUD extends View {
         batteryManager = (BatteryManager) context.getSystemService(Context.BATTERY_SERVICE);
 
         float density = context.getResources().getDisplayMetrics().density;
-        TS = 12f * density;
-        TSR = 11f * density;
-        PAD = 6f * density;
-        CORNER = 5f * density;
+        TS = context.getResources().getDimension(R.dimen.hud_text_size);
+        TSR = context.getResources().getDimension(R.dimen.hud_small_text_size);
+        PAD = context.getResources().getDimension(R.dimen.hud_padding);
+        CORNER = context.getResources().getDimension(R.dimen.hud_corner_radius);
 
+        hudStyle = HudStyleFactory.create(context, hudStyleId);
         initPaints(density);
         detectGpuPathsOnce();
         detectGpuNameOnce();
@@ -735,14 +753,12 @@ public class WinlatorHUD extends View {
         if (getVisibility() != VISIBLE) return;
 
         try {
-            int targetAlpha = (int) (180 * hudAlpha);
-            if (targetAlpha != lastBgAlpha) {
-                pBg.setAlpha(targetAlpha);
-                lastBgAlpha = targetAlpha;
+            HudStyle style = hudStyle;
+            if (style == null) {
+                style = HudStyleFactory.create(getContext(), hudStyleId);
+                hudStyle = style;
             }
-
-            if (vertical) drawVertical(canvas);
-            else drawHorizontal(canvas);
+            style.draw(canvas, buildStyleSnapshot(getWidth()));
         } catch (Exception ignored) {}
     }
 
@@ -1120,10 +1136,50 @@ public class WinlatorHUD extends View {
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        float lineH = TS + PAD * 2;
-        float width = vertical ? measureVerticalReserved() : measureHorizontalReserved();
-        float height = vertical ? (countVerticalRows() * lineH + PAD) : lineH;
-        setMeasuredDimension((int) Math.ceil(width), (int) Math.ceil(height));
+        int maxWidth = MeasureSpec.getSize(widthMeasureSpec);
+        if (maxWidth <= 0) maxWidth = getResources().getDisplayMetrics().widthPixels;
+
+        HudStyle style = hudStyle;
+        if (style == null) {
+            style = HudStyleFactory.create(getContext(), hudStyleId);
+            hudStyle = style;
+        }
+        HudSnapshot snapshot = buildStyleSnapshot(maxWidth);
+        int width = Math.max(1, style.measureWidth(snapshot, maxWidth));
+        int height = Math.max(1, style.measureHeight(snapshot, maxWidth));
+        setMeasuredDimension(width, height);
+    }
+
+    private HudSnapshot buildStyleSnapshot(int maxWidth) {
+        int viewWidth = getWidth() > 0 ? getWidth() : 0;
+        return new HudSnapshot(
+                showMask,
+                vertical,
+                snapCharging,
+                hudAlpha,
+                TS,
+                TSR,
+                PAD,
+                CORNER,
+                getResources().getDisplayMetrics().density,
+                viewWidth,
+                strRend,
+                gpuNameLabel,
+                strGpu,
+                strCpuUsage,
+                strCpuTemp,
+                strRam,
+                strPwr,
+                strTmp,
+                strFps,
+                generatedFpsText,
+                snapGpu,
+                snapCpu,
+                snapCpuTemp,
+                snapRam,
+                snapTmp,
+                snapMw,
+                Math.max(0, Math.round(snapFps)));
     }
 
     private float countVerticalRows() {
@@ -1282,6 +1338,9 @@ public class WinlatorHUD extends View {
 
     private void loadPrefs() {
         showMask = readShowMask(prefs);
+        hudStyleId = HudStyleFactory.normalize(prefs.getString(
+                HudStyleFactory.KEY_STYLE, HudStyleFactory.DEFAULT_STYLE));
+        hudStyle = HudStyleFactory.create(getContext(), hudStyleId);
         hudAlpha = prefs.getInt(KEY_ALPHA, 100) / 100f;
         vertical = prefs.getBoolean(KEY_VERT, false);
         float scale = prefs.getFloat(KEY_SCALE, 1f);
@@ -1546,8 +1605,11 @@ public class WinlatorHUD extends View {
             touchDownMs = 0;
             rendererActive = true;
             userEnabled = true;
+            hudStyleId = HudStyleFactory.DEFAULT_STYLE;
+            hudStyle = HudStyleFactory.create(getContext(), hudStyleId);
             prefs.edit()
                     .putInt(KEY_SHOW, SHOW_DEFAULT)
+                    .putString(HudStyleFactory.KEY_STYLE, HudStyleFactory.DEFAULT_STYLE)
                     .putInt(KEY_ALPHA, 100)
                     .putBoolean(KEY_VERT, false)
                     .putFloat(KEY_SCALE, 1.0f)

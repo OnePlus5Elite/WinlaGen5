@@ -1,3 +1,11 @@
 <resources>
     <string name="ui_lsfg_ready">LSFG ready</string>
+    <string name="hud_style_title">HUD style</string>
+    <string name="hud_style_hint">Applied live to the Modern HUD. Classic remains the fallback.</string>
+    <string name="hud_style_classic">Classic</string>
+    <string name="hud_style_afterburner">Afterburner</string>
+    <string name="hud_style_mangohud">MangoHUD</string>
+    <string name="hud_style_minimal">Minimal</string>
+    <string name="hud_style_pill">Pill</string>
+    <string name="hud_style_retro">Retro</string>
 </resources>

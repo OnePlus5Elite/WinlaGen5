@@ -24,8 +24,7 @@ internal object GitHubReleases {
     )
 
     fun available(activity: Activity, development: Boolean): UpstreamUpdates.AvailableUpdate? {
-        val release = latest(development) ?: return null
-        if (!AppMetadata.isNewerTag(release.tag, AppMetadata.installedVersion(activity))) return null
+        val release = latest(development, AppMetadata.installedVersion(activity)) ?: return null
         val manifest = JSONObject()
             .put("packageName", activity.packageName)
             .put("versionName", release.version)
@@ -36,23 +35,22 @@ internal object GitHubReleases {
         return UpstreamUpdates.AvailableUpdate(development, manifest = manifest, release = release)
     }
 
-    private fun latest(development: Boolean): Release? {
-        val payload = body(if (development) AppMetadata.RELEASES_API + "?per_page=20" else AppMetadata.LATEST_RELEASE_API)
-            ?: return null
-        return if (development) {
-            val releases = JSONArray(payload)
-            (0 until releases.length()).asSequence()
-                .mapNotNull { releases.optJSONObject(it) }
-                .filter { !it.optBoolean("draft") && it.optBoolean("prerelease") }
-                .mapNotNull(::parse)
-                .firstOrNull()
-        } else parse(JSONObject(payload))
+    private fun latest(development: Boolean, installedVersion: String): Release? {
+        val payload = body(AppMetadata.RELEASES_API + "?per_page=100") ?: return null
+        val releases = JSONArray(payload)
+        return (0 until releases.length()).asSequence()
+            .mapNotNull { releases.optJSONObject(it) }
+            .filter { !it.optBoolean("draft") }
+            .filter { development || !it.optBoolean("prerelease") }
+            .mapNotNull(::parse)
+            .filter { AppMetadata.isNewerTag(it.tag, installedVersion) }
+            .maxWithOrNull { left, right -> AppMetadata.compareVersions(left.tag, right.tag) }
     }
 
     private fun parse(value: JSONObject): Release? {
         val tag = value.optString("tag_name").trim()
         val version = AppMetadata.versionFromTag(tag)
-        if (tag.isBlank() || version.isBlank()) return null
+        if (tag.isBlank() || version.isBlank() || !AppMetadata.isValidVersion(tag)) return null
         val assets = value.optJSONArray("assets") ?: return null
         val asset = (0 until assets.length()).asSequence()
             .mapNotNull { assets.optJSONObject(it) }

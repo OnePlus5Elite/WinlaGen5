@@ -2,4 +2,10 @@
 <resources>
     <dimen name="activity_vertical_margin">16dp</dimen>
     <dimen name="activity_horizontal_margin">4dip</dimen>
+    <dimen name="hud_text_size">12sp</dimen>
+    <dimen name="hud_small_text_size">11sp</dimen>
+    <dimen name="hud_padding">6dp</dimen>
+    <dimen name="hud_corner_radius">5dp</dimen>
+    <dimen name="hud_minimal_fps_text_size">38sp</dimen>
+
 </resources>

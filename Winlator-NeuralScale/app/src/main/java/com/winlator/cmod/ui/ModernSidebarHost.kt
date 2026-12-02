@@ -12,6 +12,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -24,6 +27,7 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.zIndex
@@ -39,6 +43,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -56,6 +61,14 @@ import com.winlator.cmod.ui.settings.readConfig
 import com.winlator.cmod.ui.settings.writeConfig
 import com.winlator.cmod.ui.theme.*
 import com.winlator.cmod.widget.SeekBar as LegacySlider
+import com.winlator.cmod.widget.WinlatorHUD
+import com.winlator.cmod.widget.hud.AfterburnerStyle
+import com.winlator.cmod.widget.hud.ClassicHudStyle
+import com.winlator.cmod.widget.hud.HudStyleFactory
+import com.winlator.cmod.widget.hud.MangoHudStyle
+import com.winlator.cmod.widget.hud.MinimalStyle
+import com.winlator.cmod.widget.hud.PillStyle
+import com.winlator.cmod.widget.hud.RetroStyle
 
 // WinLite's unified rail/panel presentation, adapted to Ludashi's existing rendering,
 // HUD and input bindings. The native binding tree stays attached but hidden, so backend
@@ -184,6 +197,7 @@ private fun Sidebar(state: ModernSidebarController) {
                             RuntimeStatusCard(state.activity.sidebarRuntimeStatusRows)
                         }
                         if (panel == R.id.LLSubFPS) {
+                            HudStyleCard(state, revision)
                             Fsr4NpuCard(state, revision)
                         }
                         if (panel == R.id.LLSubScreen) FullscreenModeSelector(state)
@@ -351,6 +365,114 @@ private fun FullscreenModeSelector(state: ModernSidebarController) {
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HudStyleCard(state: ModernSidebarController, revision: Int) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences(WinlatorHUD.PREFS, android.content.Context.MODE_PRIVATE) }
+    var styleId by remember(revision) {
+        mutableStateOf(HudStyleFactory.normalize(
+            prefs.getString(HudStyleFactory.KEY_STYLE, HudStyleFactory.DEFAULT_STYLE)))
+    }
+    val entries = remember { HudStyleFactory.entries() }
+    Surface(
+        shape = WinZShapes.Large,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(uiStr(R.string.hud_style_title), style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold)
+            Text(uiStr(R.string.hud_style_hint), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HudStylePreview(styleId)
+            entries.chunked(2).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    row.forEach { entry ->
+                        FilterChip(
+                            selected = entry.id == styleId,
+                            onClick = {
+                                prefs.edit().putString(HudStyleFactory.KEY_STYLE, entry.id).apply()
+                                styleId = entry.id
+                                val master = state.activity.findViewById<android.widget.Switch>(R.id.SWHudMaster)
+                                if (master?.isChecked == true) {
+                                    val mode = state.activity.findViewById<Spinner>(R.id.SPHudStyle)
+                                    if (mode != null && mode.adapter != null && mode.selectedItemPosition != 1) {
+                                        mode.setSelection(1, false)
+                                        mode.onItemSelectedListener?.onItemSelected(
+                                            mode, null, 1, mode.adapter.getItemId(1))
+                                    }
+                                }
+                                state.refresh()
+                            },
+                            label = { Text(uiStr(entry.titleRes), maxLines = 1,
+                                style = MaterialTheme.typography.labelSmall) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HudStylePreview(styleId: String) {
+    val mono = FontFamily.Monospace
+    val sample = MaterialTheme.typography.labelSmall.copy(fontFamily = mono, fontSize = 10.sp, lineHeight = 12.sp)
+    val green = Color(0xFF7CFC00)
+    val yellow = Color(0xFFFFD54F)
+    val red = Color(0xFFFF5252)
+    Box(
+        Modifier.fillMaxWidth().height(88.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF07090C))
+            .padding(10.dp)
+    ) {
+        when (styleId) {
+            AfterburnerStyle.ID -> Column(Modifier.align(Alignment.CenterEnd), horizontalAlignment = Alignment.End) {
+                Row { Text("GPU ", color = Color(0xFFB3B3B3), style = sample); Text("71%", color = Color.White, style = sample) }
+                Row { Text("CPU ", color = Color(0xFFB3B3B3), style = sample); Text("38% 52°C", color = Color.White, style = sample) }
+                Row { Text("RAM ", color = Color(0xFFB3B3B3), style = sample); Text("54%", color = Color.White, style = sample) }
+                Row { Text("FPS ", color = Color(0xFFB3B3B3), style = sample); Text("144", color = Color.White, style = sample) }
+            }
+            MangoHudStyle.ID -> Row(Modifier.align(Alignment.CenterStart), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("GPU ", color = Color(0xFF9AA5B1), style = sample); Text("71%", color = green, style = sample)
+                Text("CPU ", color = Color(0xFF9AA5B1), style = sample); Text("38%", color = yellow, style = sample)
+                Text("BAT ", color = Color(0xFF9AA5B1), style = sample); Text("82°C", color = red, style = sample)
+                Text("FPS ", color = Color(0xFF9AA5B1), style = sample); Text("144", color = green, style = sample)
+            }
+            MinimalStyle.ID -> Row(Modifier.align(Alignment.CenterStart), verticalAlignment = Alignment.Bottom) {
+                Text("144", color = green, style = sample.copy(fontSize = 42.sp, lineHeight = 42.sp, fontWeight = FontWeight.Bold))
+                Text("FPS", color = Color(0xFFB8FFB8), style = sample, modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
+            }
+            PillStyle.ID -> Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(Color(0xD90D1117))
+                    .border(1.dp, Color(0xFF3A4554), RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 9.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically
+            ) {
+                listOf(green, yellow, red).forEachIndexed { index, color ->
+                    Box(Modifier.size(12.dp).clip(RoundedCornerShape(50)).background(color))
+                    Text(listOf("71%", "38%", "144")[index], color = Color(0xFFF5F7FA), style = sample)
+                }
+            }
+            RetroStyle.ID -> Column(Modifier.fillMaxSize().border(1.dp, Color(0xFF2ECC20))) {
+                Text("> GPU    71%", color = green, style = sample)
+                Text("> CPU    38% 52C", color = green, style = sample)
+                Text("> FPS    144", color = green, style = sample)
+            }
+            else -> Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0xB4000000))
+                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Vulkan", color = Color(0xFFFFEA00), style = sample)
+                Text("GPU ", color = Color(0xFFE040FB), style = sample); Text("71%", color = Color.White, style = sample)
+                Text("CPU ", color = Color(0xFF00E5FF), style = sample); Text("38%", color = Color.White, style = sample)
+                Text("FPS ", color = Color(0xFF76FF03), style = sample); Text("144", color = Color.White, style = sample)
             }
         }
     }

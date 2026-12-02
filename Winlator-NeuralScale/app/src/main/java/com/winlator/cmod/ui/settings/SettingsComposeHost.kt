@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -86,6 +87,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.contents.ContentsManager
 import com.winlator.cmod.ui.LandscapeMainNavigation
 import com.winlator.cmod.ui.navigationBottomPadding
 import com.winlator.cmod.ui.theme.WinZTheme
@@ -94,6 +96,17 @@ import kotlin.math.roundToInt
 
 @Immutable
 data class SettingChoice(val id: String, val name: String)
+
+@Immutable
+private data class ContentsSource(val name: String, val url: String)
+
+private val contentsSources = listOf(
+    ContentsSource("Winlator (StevenMXZ)", ContentsManager.REMOTE_PROFILES),
+    ContentsSource("Bannerlator / BannerHub", "https://raw.githubusercontent.com/The412Banner/winlator-contents/main/contents.json"),
+    ContentsSource("Winlator Xmod (deivid22srk)", "https://raw.githubusercontent.com/deivid22srk/Winlator-Xmod-Contents/main/contents.json"),
+    ContentsSource("Winlator Contents (ziad9267)", "https://raw.githubusercontent.com/ziad9267/Winlator-Contents/main/contents.json"),
+    ContentsSource("Winlator Contents (Hellangel2388)", "https://raw.githubusercontent.com/Hellangel2388/Winlator-Contents/main/contents.json")
+)
 
 @Immutable
 data class SettingsModel(
@@ -354,7 +367,14 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
                     ToggleRow(stringResource(R.string.remove_loading_bar_when_booting_games), model.removeLoadingBar) { callbacks.onBooleanChanged("remove_loading_bar_when_booting_games", it) }
                 }
             }
-            item("contents-url") { EditableValueCard(uiStr(R.string.ui_downloadable_contents_url), model.contentsUrl, callbacks::onContentsUrlChanged) }
+            item("contents-url") {
+                EditableValueCard(
+                    uiStr(R.string.ui_downloadable_contents_url),
+                    model.contentsUrl,
+                    callbacks::onContentsUrlChanged,
+                    contentsSources
+                )
+            }
 
             item("imagefs-title") { SectionTitle(stringResource(R.string.imagefs)) }
             item("imagefs") { NavigationRow(Icons.Outlined.Refresh, stringResource(R.string.reinstall_imagefs), null, callbacks::onReinstallImageFs) }
@@ -722,14 +742,67 @@ private fun SoundFontCard(choices: List<SettingChoice>, onInstall: () -> Unit, o
 }
 
 @Composable
-private fun EditableValueCard(label: String, initial: String, onSave: (String) -> Unit) {
-    GroupCard { EditableInlineValue(label, initial, onSave) }
+private fun EditableValueCard(
+    label: String,
+    initial: String,
+    onSave: (String) -> Unit,
+    sources: List<ContentsSource> = emptyList()
+) {
+    GroupCard { EditableInlineValue(label, initial, onSave, sources) }
 }
 
 @Composable
-private fun EditableInlineValue(label: String, initial: String, onSave: (String) -> Unit) {
+private fun EditableInlineValue(
+    label: String,
+    initial: String,
+    onSave: (String) -> Unit,
+    sources: List<ContentsSource> = emptyList()
+) {
     var value by remember(initial) { mutableStateOf(initial) }
+    var menuOpen by remember { mutableStateOf(false) }
+    val selectedSource = sources.firstOrNull { it.url.equals(initial, ignoreCase = true) }
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (sources.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(uiStr(R.string.preset), modifier = Modifier.weight(1f))
+                Box {
+                    TextButton(onClick = { menuOpen = true }) {
+                        Icon(Icons.Outlined.Dns, null)
+                        Spacer(Modifier.width(7.dp))
+                        Text(selectedSource?.name ?: uiStr(R.string.preset), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Icon(Icons.Outlined.KeyboardArrowDown, null)
+                    }
+                    DropdownMenu(
+                        menuOpen,
+                        { menuOpen = false },
+                        modifier = Modifier.widthIn(min = 260.dp, max = 380.dp)
+                    ) {
+                        sources.forEach { source ->
+                            DropdownMenuItem(
+                                text = {
+                                    Column {
+                                        Text(source.name)
+                                        Text(
+                                            source.url,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                },
+                                onClick = {
+                                    menuOpen = false
+                                    value = source.url
+                                    onSave(source.url)
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+            HorizontalDivider()
+        }
         OutlinedTextField(value = value, onValueChange = { value = it }, label = { Text(label) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Button(onClick = { onSave(value) }, modifier = Modifier.align(Alignment.End)) { Text(uiStr(R.string.save)) }
     }

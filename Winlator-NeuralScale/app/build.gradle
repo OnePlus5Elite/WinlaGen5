@@ -86,7 +86,7 @@ tasks.register("downloadProton") {
                         connection.setConnectTimeout(30000)
                         connection.setReadTimeout(120000)
                         connection.setRequestProperty("Accept", "application/octet-stream")
-                        connection.setRequestProperty("User-Agent", "Winlator-Ludashi-build")
+                        connection.setRequestProperty("User-Agent", "WinlaGen5-build")
                         if (candidate == protonApiURL && System.getenv("GITHUB_TOKEN")) {
                             connection.setRequestProperty("Authorization", "Bearer " + System.getenv("GITHUB_TOKEN"))
                         }
@@ -171,7 +171,7 @@ tasks.register("downloadBundledFreedreno") {
             def connection = new URL(releaseURL).openConnection()
             connection.setConnectTimeout(30000)
             connection.setReadTimeout(120000)
-            connection.setRequestProperty("User-Agent", "Winlator-Ludashi-build")
+            connection.setRequestProperty("User-Agent", "WinlaGen5-build")
             connection.getInputStream().withCloseable { input ->
                 partial.withOutputStream { output -> output << input }
             }
@@ -261,16 +261,16 @@ android {
         // We’re preserving Winlator’s request to keep targetSdkVersion at 28
         targetSdkVersion 28
 
-        versionCode 68
-        versionName "5.0"
+        versionCode 69
+        versionName "1.0.0"
 
         // Signed provenance for the Actions updater; local builds have no CI identity.
         def ciBranch = System.getenv("GITHUB_REF_NAME") ?: ""
         def ciSha = System.getenv("GITHUB_SHA") ?: ""
         def ciRun = System.getenv("GITHUB_RUN_NUMBER") ?: ""
         def ciAttempt = System.getenv("GITHUB_RUN_ATTEMPT") ?: ""
-        def officialCi = System.getenv("GITHUB_REPOSITORY") == "StevenMXZ/Winlator-Ludashi" &&
-                (ciBranch in ["5.0", "feature/actions-updater"]) &&
+        def officialCi = System.getenv("GITHUB_REPOSITORY") == "OnePlus5Elite/WinlaGen5" &&
+                (ciBranch in ["main", "feature/actions-updater"]) &&
                 (ciSha ==~ /[0-9a-f]{40}/) && (ciRun ==~ /[1-9][0-9]*/) && (ciAttempt ==~ /[1-9][0-9]*/)
         manifestPlaceholders["ludashiActionsBuild"] = officialCi ? "v1:${ciBranch}:${ciSha}:${ciRun}:${ciAttempt}" : "local"
 
