@@ -32,3 +32,8 @@ local.properties
 /resources.arsc
 /DebugProbesKt.bin
 /VERSION
+
+# Hefesto: lo que no debe subir a GitHub
+build/
+*.aab
+captures/

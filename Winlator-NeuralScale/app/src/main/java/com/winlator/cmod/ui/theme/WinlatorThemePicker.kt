@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -39,21 +41,40 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun WinlatorThemeChoices(
-    selected: WinlatorThemeType,
-    onSelected: (WinlatorThemeType) -> Unit,
+    selected: AppTheme,
+    onSelected: (AppTheme) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        WinlatorThemeType.values().forEach { theme ->
+        ThemeMode.entries.forEach { mode ->
             ThemeChoiceRow(
-                theme = theme,
-                selected = theme == selected,
-                onClick = { onSelected(theme) }
+                title = stringResource(mode.labelRes),
+                description = stringResource(mode.descriptionRes),
+                selected = selected.mode == mode,
+                preview = winlatorColorScheme(selected.copy(mode = mode)),
+                onClick = { onSelected(selected.copy(mode = mode)) }
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            uiStr(R.string.ui_theme_color),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold
+        )
+        AccentPreset.entries.forEach { accent ->
+            val candidate = selected.copy(accent = accent, customArgb = null)
+            ThemeChoiceRow(
+                title = stringResource(accent.labelRes),
+                description = stringResource(accent.descriptionRes),
+                selected = selected.accent == accent,
+                preview = winlatorColorScheme(candidate),
+                onClick = { onSelected(candidate) }
             )
         }
     }
@@ -61,11 +82,12 @@ fun WinlatorThemeChoices(
 
 @Composable
 private fun ThemeChoiceRow(
-    theme: WinlatorThemeType,
+    title: String,
+    description: String,
     selected: Boolean,
+    preview: ColorScheme,
     onClick: () -> Unit
 ) {
-    val preview = winlatorThemePreview(theme)
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
@@ -86,9 +108,9 @@ private fun ThemeChoiceRow(
             ThemePreview(preview)
             Spacer(Modifier.width(13.dp))
             Column(Modifier.weight(1f)) {
-                Text(theme.displayName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(
-                    theme.description,
+                    description,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.72f)
                     else MaterialTheme.colorScheme.onSurfaceVariant
@@ -102,7 +124,7 @@ private fun ThemeChoiceRow(
 }
 
 @Composable
-private fun ThemePreview(colors: ThemePreviewColors) {
+private fun ThemePreview(colors: ColorScheme) {
     Surface(
         modifier = Modifier.size(48.dp),
         shape = RoundedCornerShape(12.dp),
@@ -124,7 +146,7 @@ private fun ThemePreview(colors: ThemePreviewColors) {
                 Modifier
                     .align(Alignment.BottomEnd)
                     .size(15.dp)
-                    .background(colors.accent, CircleShape)
+                    .background(colors.primary, CircleShape)
             )
         }
     }
@@ -135,6 +157,9 @@ private fun ThemePreview(colors: ThemePreviewColors) {
 fun WinlatorThemePreferenceCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val current = WinlatorThemeManager.currentTheme()
+    val accent = current.accent
+    val accentLabel = if (accent != null) stringResource(accent.labelRes) else stringResource(R.string.ui_accent_custom)
+    val summary = stringResource(current.mode.labelRes) + " \u00B7 " + accentLabel
     var expanded by remember { mutableStateOf(false) }
 
     Surface(
@@ -160,7 +185,7 @@ fun WinlatorThemePreferenceCard(modifier: Modifier = Modifier) {
             Spacer(Modifier.width(11.dp))
             Column(Modifier.weight(1f)) {
                 Text(uiStr(R.string.theme), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
-                Text(current.displayName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -197,42 +222,4 @@ fun WinlatorThemePreferenceCard(modifier: Modifier = Modifier) {
             }
         }
     }
-}
-
-internal data class ThemePreviewColors(
-    val background: Color,
-    val surface: Color,
-    val accent: Color,
-    val outline: Color
-)
-
-internal fun winlatorThemePreview(theme: WinlatorThemeType): ThemePreviewColors = when (theme) {
-    WinlatorThemeType.AMOLED -> ThemePreviewColors(
-        background = Color.Black, surface = Color(0xFF080808),
-        accent = Color.White, outline = Color(0xFF2A2A2A)
-    )
-    WinlatorThemeType.WHITE -> ThemePreviewColors(
-        background = Color.White, surface = Color(0xFFF2F2F2),
-        accent = Color(0xFF1F1F1F), outline = Color(0xFFBDBDBD)
-    )
-    WinlatorThemeType.OCEAN -> ThemePreviewColors(
-        background = Color(0xFF04121F), surface = Color(0xFF071A2C),
-        accent = Color(0xFF4FC3F7), outline = Color(0xFF3D6B8A)
-    )
-    WinlatorThemeType.FOREST -> ThemePreviewColors(
-        background = Color(0xFF05140C), surface = Color(0xFF081F13),
-        accent = Color(0xFF66E39A), outline = Color(0xFF3F7457)
-    )
-    WinlatorThemeType.SUNSET -> ThemePreviewColors(
-        background = Color(0xFF1A0B05), surface = Color(0xFF241008),
-        accent = Color(0xFFFFB067), outline = Color(0xFF8C5636)
-    )
-    WinlatorThemeType.VIOLET -> ThemePreviewColors(
-        background = Color(0xFF0E061A), surface = Color(0xFF160B26),
-        accent = Color(0xFFC9A7FF), outline = Color(0xFF6D5690)
-    )
-    WinlatorThemeType.CRIMSON -> ThemePreviewColors(
-        background = Color(0xFF17060A), surface = Color(0xFF220A10),
-        accent = Color(0xFFFF8A9E), outline = Color(0xFF8A4C5C)
-    )
 }

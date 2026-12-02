@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_theme_light">Светлая</string>
+    <string name="ui_theme_light_desc">Светлые поверхности с тёмным текстом</string>
+    <string name="ui_theme_dark">Тёмная</string>
+    <string name="ui_theme_dark_desc">Тёмные поверхности с мягким контрастом</string>
+    <string name="ui_theme_amoled">AMOLED</string>
+    <string name="ui_theme_amoled_desc">Чисто чёрный фон для OLED-дисплеев</string>
+
+    <string name="ui_accent_custom">Свой цвет</string>
+    <string name="ui_accent_blue">Синий</string>
+    <string name="ui_accent_blue_desc">Холодный синий акцент</string>
+    <string name="ui_accent_red">Красный</string>
+    <string name="ui_accent_red_desc">Насыщенный красный акцент</string>
+    <string name="ui_accent_purple">Фиолетовый</string>
+    <string name="ui_accent_purple_desc">Глубокий фиолетовый акцент</string>
+    <string name="ui_accent_green">Зелёный</string>
+    <string name="ui_accent_green_desc">Свежий зелёный акцент</string>
+    <string name="ui_accent_orange">Оранжевый</string>
+    <string name="ui_accent_orange_desc">Тёплый оранжевый акцент</string>
+    <string name="ui_accent_yellow">Жёлтый</string>
+    <string name="ui_accent_yellow_desc">Яркий жёлтый акцент</string>
+    <string name="ui_accent_teal">Бирюзовый</string>
+    <string name="ui_accent_teal_desc">Спокойный бирюзовый акцент</string>
+    <string name="ui_accent_pink">Розовый</string>
+    <string name="ui_accent_pink_desc">Мягкий розовый акцент</string>
+    <string name="ui_accent_brown">Коричневый</string>
+    <string name="ui_accent_brown_desc">Тёплый коричневый акцент</string>
+    <string name="ui_accent_indigo">Индиго</string>
+    <string name="ui_accent_indigo_desc">Глубокий сине-фиолетовый акцент</string>
+    <string name="ui_accent_lime">Лайм</string>
+    <string name="ui_accent_lime_desc">Сочный салатовый акцент</string>
+    <string name="ui_accent_sky">Небесный</string>
+    <string name="ui_accent_sky_desc">Светлый небесно-голубой акцент</string>
+    <string name="ui_accent_mint">Мятный</string>
+    <string name="ui_accent_mint_desc">Нежный мятный акцент</string>
+    <string name="ui_accent_peach">Персиковый</string>
+    <string name="ui_accent_peach_desc">Мягкий персиковый акцент</string>
+    <string name="ui_accent_blue_grey">Серо-голубой</string>
+    <string name="ui_accent_blue_grey_desc">Приглушённый серо-голубой акцент</string>
+</resources>

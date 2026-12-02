@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_theme_light">Light</string>
+    <string name="ui_theme_light_desc">Bright surfaces with dark text</string>
+    <string name="ui_theme_dark">Dark</string>
+    <string name="ui_theme_dark_desc">Dark surfaces with soft contrast</string>
+    <string name="ui_theme_amoled">AMOLED</string>
+    <string name="ui_theme_amoled_desc">Pure black background for OLED displays</string>
+
+    <string name="ui_accent_custom">Custom</string>
+    <string name="ui_accent_blue">Blue</string>
+    <string name="ui_accent_blue_desc">Cool blue highlight color</string>
+    <string name="ui_accent_red">Red</string>
+    <string name="ui_accent_red_desc">Bold red highlight color</string>
+    <string name="ui_accent_purple">Purple</string>
+    <string name="ui_accent_purple_desc">Rich purple highlight color</string>
+    <string name="ui_accent_green">Green</string>
+    <string name="ui_accent_green_desc">Fresh green highlight color</string>
+    <string name="ui_accent_orange">Orange</string>
+    <string name="ui_accent_orange_desc">Warm orange highlight color</string>
+    <string name="ui_accent_yellow">Yellow</string>
+    <string name="ui_accent_yellow_desc">Bright yellow highlight color</string>
+    <string name="ui_accent_teal">Teal</string>
+    <string name="ui_accent_teal_desc">Calm teal highlight color</string>
+    <string name="ui_accent_pink">Pink</string>
+    <string name="ui_accent_pink_desc">Soft pink highlight color</string>
+    <string name="ui_accent_brown">Brown</string>
+    <string name="ui_accent_brown_desc">Earthy brown highlight color</string>
+    <string name="ui_accent_indigo">Indigo</string>
+    <string name="ui_accent_indigo_desc">Deep indigo highlight color</string>
+    <string name="ui_accent_lime">Lime</string>
+    <string name="ui_accent_lime_desc">Vivid lime highlight color</string>
+    <string name="ui_accent_sky">Sky</string>
+    <string name="ui_accent_sky_desc">Light sky-blue highlight color</string>
+    <string name="ui_accent_mint">Mint</string>
+    <string name="ui_accent_mint_desc">Gentle mint highlight color</string>
+    <string name="ui_accent_peach">Peach</string>
+    <string name="ui_accent_peach_desc">Soft peach highlight color</string>
+    <string name="ui_accent_blue_grey">Blue grey</string>
+    <string name="ui_accent_blue_grey_desc">Muted blue-grey highlight color</string>
+</resources>
