@@ -212,7 +212,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             ?: ContextCompat.getColorStateList(context, R.color.ui_bottom_navigation_item)
         navigation.itemTextColor = textColor
             ?: ContextCompat.getColorStateList(context, R.color.ui_bottom_navigation_item)
-        navigation.itemRippleColor = rippleColor ?: ColorStateList.valueOf(0x33FFFFFF)
+        navigation.itemRippleColor = rippleColor ?: ColorStateList.valueOf(0x14000000)
         navigation.itemBackground = ColorDrawable(Color.TRANSPARENT)
         navigation.setBackgroundColor(Color.TRANSPARENT)
         navigation.setItemTextAppearanceInactive(R.style.BottomNavTextInactive)
@@ -259,9 +259,9 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     }
 
     private fun updatePresentation() {
-        sideLayout = isLandscape()
-        navigation.visibility = if (sideLayout) View.GONE else View.VISIBLE
-        sideNavigation.visibility = if (sideLayout) View.VISIBLE else View.GONE
+        sideLayout = false
+        navigation.visibility = View.VISIBLE
+        sideNavigation.visibility = View.GONE
         updateBackground()
         updateLayoutParams()
         refreshSideItems()
@@ -270,36 +270,24 @@ class WinZBottomNavigationView @JvmOverloads constructor(
 
     private fun updateLayoutParams() {
         val params = layoutParams as? LayoutParams ?: return
-        if (sideLayout) {
-            params.width = sideWidth
-            params.height = LayoutParams.MATCH_PARENT
-            params.gravity = Gravity.END or Gravity.TOP
-            params.marginStart = 0
-            params.marginEnd = 0
-            params.topMargin = 0
-            params.bottomMargin = 0
-        } else {
-            params.width = LayoutParams.MATCH_PARENT
-            params.height = barHeight
-            params.gravity = Gravity.BOTTOM
-            params.marginStart = cornerMargin
-            params.marginEnd = cornerMargin
-            params.topMargin = 0
-            params.bottomMargin = cornerMargin + bottomInset
-        }
+        params.width = LayoutParams.MATCH_PARENT
+        params.height = barHeight
+        params.gravity = Gravity.BOTTOM
+        params.marginStart = cornerMargin
+        params.marginEnd = cornerMargin
+        params.topMargin = 0
+        params.bottomMargin = cornerMargin + bottomInset
         layoutParams = params
     }
 
     private fun applyInsets(insets: WindowInsetsCompat) {
-        val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-        if (sideLayout) setPadding(0, systemBars.top, 0, systemBars.bottom)
-        else setPadding(0, 0, 0, 0)
+        setPadding(0, 0, 0, 0)
         updateLayoutParams()
         updateContentInset()
     }
 
     private fun updateBackground() {
-        setBackgroundResource(if (sideLayout) R.drawable.ui_side_nav_shell else R.drawable.ui_bottom_nav_shell)
+        setBackgroundResource(R.drawable.ui_bottom_nav_shell)
         clipToOutline = true
         elevation = dp(12).toFloat()
         ViewCompat.setBackgroundTintList(this, backgroundTint)
@@ -309,9 +297,8 @@ class WinZBottomNavigationView @JvmOverloads constructor(
         val activity = context.findMainActivity() ?: return
         val content = activity.findViewById<View>(R.id.FLFragmentContainer) ?: return
         val params = content.layoutParams as? ViewGroup.MarginLayoutParams ?: return
-        val reserved = if (sideLayout && visibility == View.VISIBLE) sideWidth else 0
-        if (params.marginEnd != reserved) {
-            params.marginEnd = reserved
+        if (params.marginEnd != 0) {
+            params.marginEnd = 0
             content.layoutParams = params
         }
     }

@@ -22,9 +22,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.draw.clip
@@ -194,6 +197,7 @@ private fun Sidebar(state: ModernSidebarController) {
                             fontWeight = FontWeight.SemiBold)
                         if (panel == R.id.LLSubGraphics) {
                             Fsr4NpuCard(state, revision)
+                            OptiScalerCard(state, revision)
                             RuntimeStatusCard(state.activity.sidebarRuntimeStatusRows)
                         }
                         if (panel == R.id.LLSubFPS) {
@@ -364,6 +368,189 @@ private fun FullscreenModeSelector(state: ModernSidebarController) {
                             modifier = Modifier.weight(1f)
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun OptiScalerCard(state: ModernSidebarController, revision: Int) {
+    val enabled = remember(revision) { state.activity.isOptiScalerEnabled() }
+    val loader = remember(revision) { state.activity.getOptiScalerLoader() }
+    val upscaler = remember(revision) { state.activity.getOptiScalerUpscaler() }
+    val frameGen = remember(revision) { state.activity.isOptiScalerFrameGen() }
+    val quality = remember(revision) { state.activity.getOptiScalerQuality() }
+    val staged = remember(revision) { state.activity.isOptiScalerStaged() }
+    val fsr4Active = remember(revision) { state.activity.fsr4NpuSavedMode != com.winlator.cmod.core.Fsr4NpuManager.MODE_OFF }
+    val detected = remember(revision) { state.activity.getOptiScalerDetectedGame() }
+    var showSupportedGames by remember { mutableStateOf(false) }
+
+    if (showSupportedGames) {
+        OptiScalerSupportedGamesSheet(onDismiss = { showSupportedGames = false })
+    }
+
+    Surface(
+        shape = WinZShapes.Medium,
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        border = BorderStroke(1.dp, hairlineColor())
+    ) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("OptiScaler", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        if (enabled) (if (staged) "Установлен в папку игры" else "Будет установлен при запуске") else "Выкл.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (enabled && staged) Color(0xFF81C995) else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(checked = enabled, enabled = !fsr4Active, onCheckedChange = {
+                    state.activity.setOptiScalerEnabled(it)
+                    state.refresh()
+                })
+            }
+
+            detected?.let { game ->
+                val rec = if (game.notes.contains("dxgi.dll", true)) "dxgi.dll"
+                    else if (game.notes.contains("winmm.dll", true)) "winmm.dll"
+                    else "dxgi.dll"
+                Text(
+                    uiStr(R.string.optiscaler_game_tested, rec) + " (${game.name})",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+
+            OutlinedButton(onClick = { showSupportedGames = true }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Outlined.ListAlt, null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(uiStr(R.string.optiscaler_supported_games))
+            }
+
+            if (fsr4Active) {
+                Text(
+                    "Отключите FSR4 NPU/Upscaler для использования OptiScaler.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary
+                )
+            }
+
+            Text("Загрузчик DLL (game folder)", style = MaterialTheme.typography.labelSmall)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                listOf("dxgi.dll", "d3d11.dll", "d3d12.dll", "winmm.dll", "version.dll").forEach { id ->
+                    FilterChip(
+                        selected = loader == id,
+                        enabled = !fsr4Active,
+                        onClick = { state.activity.setOptiScalerLoader(id); state.refresh() },
+                        label = { Text(id.removeSuffix(".dll"), maxLines = 1, fontSize = 10.sp) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            Text("Апскейлер", style = MaterialTheme.typography.labelSmall)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                listOf(
+                    com.winlator.cmod.core.OptiScalerManager.UPSCALER_AUTO to "Auto",
+                    com.winlator.cmod.core.OptiScalerManager.UPSCALER_DLSS to "DLSS",
+                    com.winlator.cmod.core.OptiScalerManager.UPSCALER_FSR to "FSR",
+                    com.winlator.cmod.core.OptiScalerManager.UPSCALER_XESS to "XeSS"
+                ).forEach { (id, label) ->
+                    FilterChip(
+                        selected = upscaler == id,
+                        enabled = !fsr4Active,
+                        onClick = { state.activity.setOptiScalerUpscaler(id); state.refresh() },
+                        label = { Text(label, maxLines = 1, fontSize = 10.sp) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Frame Generation", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                    Text("Применяется в OptiScaler.ini", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = frameGen, enabled = enabled && !fsr4Active, onCheckedChange = {
+                    state.activity.setOptiScalerFrameGen(it)
+                    state.refresh()
+                })
+            }
+
+            Text("Качество", style = MaterialTheme.typography.labelSmall)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                listOf(
+                    com.winlator.cmod.core.OptiScalerManager.QUALITY_PERFORMANCE to "Perf",
+                    com.winlator.cmod.core.OptiScalerManager.QUALITY_BALANCED to "Bal",
+                    com.winlator.cmod.core.OptiScalerManager.QUALITY_QUALITY to "Qual"
+                ).forEach { (id, label) ->
+                    FilterChip(
+                        selected = quality == id,
+                        enabled = enabled && !fsr4Active,
+                        onClick = { state.activity.setOptiScalerQuality(id); state.refresh() },
+                        label = { Text(label, maxLines = 1, fontSize = 10.sp) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            Text(
+                "Изменения ini применяются сразу; для смены loader/DLL может потребоваться перезапуск игры.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun OptiScalerSupportedGamesSheet(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val allGames = remember { com.winlator.cmod.core.OptiScalerCompatibility.load(context) }
+    var query by remember { mutableStateOf("") }
+    val filtered = remember(query, allGames) {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) allGames else allGames.filter {
+            it.name.lowercase().contains(q) || it.inputs.any { i -> i.lowercase().contains(q) } || it.notes.lowercase().contains(q)
+        }
+    }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(uiStr(R.string.optiscaler_supported_games), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(uiStr(R.string.optiscaler_supported_games_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                label = { Text(uiStr(R.string.optiscaler_search_games)) },
+                leadingIcon = { Icon(Icons.Outlined.Search, null) }
+            )
+            if (filtered.isEmpty()) {
+                Text(uiStr(R.string.optiscaler_no_games_found), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(24.dp))
+            } else {
+                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(filtered, key = { it.name }) { game ->
+                        Surface(shape = WinZShapes.Medium, color = MaterialTheme.colorScheme.surfaceVariant) {
+                            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(game.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                    game.inputs.forEach { input ->
+                                        AssistChip(onClick = {}, label = { Text(input, maxLines = 1) })
+                                    }
+                                }
+                                if (game.notes.isNotBlank()) {
+                                    Text(game.notes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                    }
+                    item { Spacer(Modifier.height(24.dp)) }
                 }
             }
         }
@@ -675,6 +862,7 @@ private fun Fsr4NpuCard(state: ModernSidebarController, revision: Int) {
     val isXess3 = status.engine == com.winlator.cmod.core.Fsr4NpuManager.BACKEND_XESS3_GPU
     val isFallback = status.backendTag.contains("fallback", ignoreCase = true) ||
         status.backendTag.contains("warmup", ignoreCase = true)
+    val optiScalerActive = remember(revision) { state.activity.isOptiScalerEnabled() }
 
     val badgeText: String
     val badgeColor: Color
@@ -741,11 +929,18 @@ private fun Fsr4NpuCard(state: ModernSidebarController, revision: Int) {
                 }
                 Switch(
                     checked = sessionActive && status.enabled,
-                    enabled = sessionActive,
+                    enabled = sessionActive && !optiScalerActive,
                     onCheckedChange = { enabled ->
                         state.activity.setFsr4NpuLiveEnabled(enabled)
                         state.refresh()
                     }
+                )
+            }
+            if (optiScalerActive) {
+                Text(
+                    "Отключите OptiScaler для использования FSR4 NPU/Upscaler.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary
                 )
             }
 
@@ -758,6 +953,7 @@ private fun Fsr4NpuCard(state: ModernSidebarController, revision: Int) {
                                 status.engine == com.winlator.cmod.core.Fsr4NpuManager.BACKEND_FSR4_1_FULL_NPU)
                         FilterChip(
                             selected = selected,
+                            enabled = !optiScalerActive,
                             onClick = {
                                 state.activity.setFsr4NpuLiveEngine(id)
                                 state.refresh()
@@ -775,6 +971,7 @@ private fun Fsr4NpuCard(state: ModernSidebarController, revision: Int) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilterChip(
                         selected = isSync,
+                        enabled = !optiScalerActive,
                         onClick = {
                             state.activity.setFsr4NpuLiveSync(com.winlator.cmod.core.Fsr4NpuManager.SYNC_SYNC)
                             state.refresh()
@@ -784,6 +981,7 @@ private fun Fsr4NpuCard(state: ModernSidebarController, revision: Int) {
                     )
                     FilterChip(
                         selected = !isSync,
+                        enabled = !optiScalerActive,
                         onClick = {
                             state.activity.setFsr4NpuLiveSync(com.winlator.cmod.core.Fsr4NpuManager.SYNC_ASYNC)
                             state.refresh()
@@ -808,6 +1006,7 @@ private fun Fsr4NpuCard(state: ModernSidebarController, revision: Int) {
                     }
                     Slider(
                         value = sharpUi,
+                        enabled = !optiScalerActive,
                         onValueChange = { sharpUi = it },
                         onValueChangeFinished = {
                             state.activity.setFsr4LiveSharpnessPct(sharpUi.toInt())
@@ -846,6 +1045,7 @@ private fun Fsr4NpuCard(state: ModernSidebarController, revision: Int) {
                 }
                 Switch(
                     checked = spoofSavedOn,
+                    enabled = !optiScalerActive,
                     onCheckedChange = { enableSpoof ->
                         state.activity.setFsr4NpuSpoofEnabled(enableSpoof)
                         state.refresh()

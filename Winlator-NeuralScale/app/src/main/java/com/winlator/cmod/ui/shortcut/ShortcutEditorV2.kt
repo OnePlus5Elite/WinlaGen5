@@ -135,6 +135,7 @@ import com.winlator.cmod.ui.settings.normalizeResolution
 import com.winlator.cmod.ui.settings.readConfig
 import com.winlator.cmod.ui.settings.writeConfig
 import com.winlator.cmod.winhandler.WinHandler
+import com.winlator.cmod.xenvironment.ImageFs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -228,6 +229,11 @@ private class ShortcutEditorStateV2(val shortcut: Shortcut) {
     var fsr4Sharpness by mutableIntStateOf(
         com.winlator.cmod.core.Fsr4NpuManager.resolveSharpnessPct(container, shortcut)
     )
+    var optiScalerEnabled by mutableStateOf(shortcut.isOptiScalerEnabled())
+    var optiScalerLoader by mutableStateOf(shortcut.getOptiScalerLoader())
+    var optiScalerUpscaler by mutableStateOf(shortcut.getOptiScalerUpscaler())
+    var optiScalerFrameGen by mutableStateOf(shortcut.isOptiScalerFrameGen())
+    var optiScalerQuality by mutableStateOf(shortcut.getOptiScalerQuality())
 
     var graphicsDriver by mutableStateOf(StringUtils.parseIdentifier(shortcut.getExtra("graphicsDriver", container.getGraphicsDriver())))
     private val defaultDriverVersion = runCatching {
@@ -733,6 +739,72 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
 }
 
 @Composable
+private fun ShortcutOptiScalerCard(s: ShortcutEditorStateV2, context: Context) {
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    SettingsCard {
+        SettingToggle("OptiScaler (game folder)", s.optiScalerEnabled) {
+            s.optiScalerEnabled = it
+            s.extra("optiScalerEnabled", if (it) "1" else "0")
+        }
+        SettingsDivider()
+        SettingChoice("Loader DLL", s.optiScalerLoader, listOf("dxgi.dll", "d3d11.dll", "d3d12.dll", "winmm.dll", "winhttp.dll", "version.dll")) {
+            s.optiScalerLoader = it
+            s.extra("optiScalerLoader", it)
+        }
+        SettingsDivider()
+        SettingChoice("Upscaler", s.optiScalerUpscaler, listOf("auto", "dlss", "fsr", "xess")) {
+            s.optiScalerUpscaler = it
+            s.extra("optiScalerUpscaler", it)
+        }
+        SettingsDivider()
+        SettingToggle("Frame Generation", s.optiScalerFrameGen) {
+            s.optiScalerFrameGen = it
+            s.extra("optiScalerFrameGen", if (it) "1" else "0")
+        }
+        SettingsDivider()
+        SettingChoice("Quality", s.optiScalerQuality, listOf("quality", "balanced", "performance", "ultra_quality", "ultra_performance", "dlaa")) {
+            s.optiScalerQuality = it
+            s.extra("optiScalerQuality", it)
+        }
+        SettingsDivider()
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.OutlinedButton(
+                enabled = !busy,
+                onClick = {
+                    busy = true
+                    scope.launch(Dispatchers.IO) {
+                        val r = if (s.optiScalerEnabled) {
+                            com.winlator.cmod.core.OptiScalerManager.installToGameFolder(
+                                context, ImageFs.find(context), s.container, s.shortcut,
+                                s.optiScalerLoader, s.optiScalerFrameGen, s.optiScalerUpscaler, s.optiScalerQuality
+                            )
+                        } else {
+                            com.winlator.cmod.core.OptiScalerManager.removeFromGameFolder(s.container, s.shortcut)
+                        }
+                        withContext(Dispatchers.Main) {
+                            busy = false
+                            message = r.message
+                            Toast.makeText(context, r.message, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                },
+                modifier = Modifier.weight(1f)
+            ) { Text(if (s.optiScalerEnabled) "Применить / Установить" else "Удалить из игры") }
+        }
+        message?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(
+            "Установка только в папку игры (Shortcut.path). Существующие dxgi/d3d11/winmm и др. сохраняются как .wl_optiscaler_orig и восстанавливаются при выключении.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
 private fun ShortcutGameSavesCard(s: ShortcutEditorStateV2, context: Context) {
     val globalEnabled = GameSaveManager.isGlobalAutoBackupEnabled(context)
     val active = globalEnabled || s.gameSavesEnabled
@@ -1203,6 +1275,7 @@ private fun ShortcutCategoryV2(
                     s.extra("fsr4Sharpness", it.toString())
                 },
             )
+            ShortcutOptiScalerCard(s, context)
             SettingsCard {
                 SettingChoice(uiStr(R.string.graphics_driver), graphicsEntries.firstOrNull { StringUtils.parseIdentifier(it).equals(s.graphicsDriver, true) } ?: s.graphicsDriver, graphicsEntries) {
                     s.selectGraphicsDriver(StringUtils.parseIdentifier(it))

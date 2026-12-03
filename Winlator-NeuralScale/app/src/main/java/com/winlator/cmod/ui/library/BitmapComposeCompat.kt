@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -183,7 +184,7 @@ internal fun LibraryRoot(
                 onSearch = { searchOpen = true },
                 onGridViewChanged = cb::onGridViewChanged,
                 onAddGames = { showAddGames.value = true },
-                modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 16.dp, bottom = 104.dp)
+                modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 14.dp)
             )
         }
         menu?.let { LibraryItemMenuCompat(it, cb) { menu = null } }
@@ -217,7 +218,7 @@ internal fun LibraryRoot(
                 LazyVerticalGrid(
                     columns = GridCells.Adaptive(if (grid) 172.dp else 360.dp),
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 168.dp),
+                    contentPadding = PaddingValues(bottom = 116.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
@@ -233,7 +234,7 @@ internal fun LibraryRoot(
             onSearch = { searchOpen = true },
             onGridViewChanged = cb::onGridViewChanged,
             onAddGames = { showAddGames.value = true },
-            modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 16.dp, bottom = 104.dp)
+            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 14.dp)
         )
     }
 }
@@ -278,15 +279,15 @@ private fun LibraryActionButton(
 ) {
     Surface(
         onClick = onClick,
-        modifier = Modifier.size(56.dp),
-        shape = RoundedCornerShape(18.dp),
-        color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.size(32.dp),
+        shape = RoundedCornerShape(10.dp),
+        color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
         contentColor = if (accent) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
         border = if (accent) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        shadowElevation = 8.dp
+        shadowElevation = 6.dp
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Icon(icon, description, modifier = Modifier.size(24.dp))
+            Icon(icon, description, modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -434,7 +435,7 @@ private fun LibraryStoreLabel(item: LibraryItem, onArtwork: Boolean) {
 
 @Composable
 private fun LibraryFilters(filter: LibraryFilter, select: (LibraryFilter) -> Unit) {
-    Row(Modifier.padding(vertical = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.padding(top = 4.dp, bottom = 8.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         listOf(LibraryFilter.All, LibraryFilter.Favorites, LibraryFilter.Recent).forEach { option ->
             LibraryFilterChip(libraryFilterLabel(option), option == filter) { select(option) }
         }
