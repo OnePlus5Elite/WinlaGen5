@@ -95,6 +95,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.winlator.cmod.MainActivity
@@ -152,6 +153,7 @@ internal fun LibraryRoot(
     onSearchQueryChanged: (String) -> Unit
 ) {
     var filterName by rememberSaveable { mutableStateOf(LibraryFilter.All.name) }
+    var searchOpen by rememberSaveable { mutableStateOf(false) }
     val selectedFilter = LibraryFilter.valueOf(filterName)
     val filter = if (selectedFilter == LibraryFilter.Steam) LibraryFilter.All else selectedFilter
     val visible = remember(items, filter, query) {
@@ -194,6 +196,8 @@ internal fun LibraryRoot(
         }
     }
 
+    if (searchOpen) LibrarySearchSheet(query, onSearchQueryChanged) { searchOpen = false }
+
     if (landscape && visible.isNotEmpty() && !grid) {
         var menu by remember { mutableStateOf<LibraryItem?>(null) }
         Box(Modifier.fillMaxSize()) {
@@ -204,21 +208,26 @@ internal fun LibraryRoot(
                 header = {
                     LibraryHeader(onArtwork = true, modifier = Modifier.padding(top = 6.dp))
                     Spacer(Modifier.height(7.dp))
-                    LibraryFilters(filter, { filterName = it.name })
+                    LibraryFilters(filter, { filterName = it.name }, landscape = true)
                 },
                 footerActions = { item ->
                     IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, uiStr(R.string.ui_more_options), tint = Color.White) }
+                },
+                bottomActions = {
+                    LibraryBottomActions(
+                        grid = grid,
+                        onGridViewChanged = cb::onGridViewChanged,
+                        onAddGames = { showAddGames.value = true },
+                        landscape = true,
+                        modifier = Modifier.navigationBarsPadding()
+                    )
                 }
             )
-            LibraryActionRail(
+            LibraryTopActions(
                 activity = activity,
-                grid = grid,
-                onGridViewChanged = cb::onGridViewChanged,
+                onSearch = { searchOpen = true },
+                landscape = true,
                 modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 14.dp)
-            )
-            LibraryAddFab(
-                onClick = { showAddGames.value = true },
-                modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 30.dp, bottom = 22.dp)
             )
         }
         menu?.let { LibraryItemMenuCompat(it, cb) { menu = null } }
@@ -231,13 +240,13 @@ internal fun LibraryRoot(
                 LibraryHeader(onArtwork = false, modifier = Modifier.padding(top = 6.dp))
                 Spacer(Modifier.height(7.dp))
             } else {
-                LibraryHeader(onArtwork = false, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp))
+                Spacer(Modifier.height(52.dp))
             }
-            LibraryFilters(filter, { filterName = it.name })
+            LibraryFilters(filter, { filterName = it.name }, landscape = landscape)
             if (visible.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        uiStr(R.string.ui_no_games_in_this_section),
+                        uiStr(if (query.isNotBlank()) R.string.ui_no_games_match_your_search else R.string.ui_no_games_in_this_section),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -255,14 +264,17 @@ internal fun LibraryRoot(
                 }
             }
         }
-        LibraryActionRail(
+        LibraryTopActions(
             activity = activity,
-            grid = grid,
-            onGridViewChanged = cb::onGridViewChanged,
+            onSearch = { searchOpen = true },
+            landscape = landscape,
             modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 14.dp)
         )
-        LibraryAddFab(
-            onClick = { showAddGames.value = true },
+        LibraryBottomActions(
+            grid = grid,
+            onGridViewChanged = cb::onGridViewChanged,
+            onAddGames = { showAddGames.value = true },
+            landscape = landscape,
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(
                 end = if (landscape) 30.dp else 22.dp,
                 bottom = if (landscape) 22.dp else 110.dp
@@ -283,17 +295,146 @@ private fun LibraryHeader(onArtwork: Boolean, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun LibraryActionRail(
+private fun LibraryTopActions(
     activity: MainActivity?,
-    grid: Boolean,
-    onGridViewChanged: (Boolean) -> Unit,
+    onSearch: () -> Unit,
+    landscape: Boolean,
     modifier: Modifier = Modifier
 ) {
-    LibraryActionButton(
-        if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView,
-        uiStr(if (grid) R.string.ui_list_view else R.string.ui_grid_view),
-        onClick = { onGridViewChanged(!grid) },
-        compactLandscape = LocalConfiguration.current.screenWidthDp > LocalConfiguration.current.screenHeightDp
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LibraryActionButton(
+            Icons.Outlined.Search,
+            uiStr(R.string.ui_search_games),
+            onClick = onSearch,
+            compactLandscape = landscape
+        )
+        LibraryOrientationMenu(activity, compactLandscape = landscape)
+    }
+}
+
+@Composable
+private fun LibraryBottomActions(
+    grid: Boolean,
+    onGridViewChanged: (Boolean) -> Unit,
+    onAddGames: () -> Unit,
+    landscape: Boolean,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        LibraryActionButton(
+            if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView,
+            uiStr(if (grid) R.string.ui_list_view else R.string.ui_grid_view),
+            onClick = { onGridViewChanged(!grid) },
+            compactLandscape = landscape
+        )
+        LibraryAddFab(onClick = onAddGames)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LibrarySearchSheet(
+    query: String,
+    onQueryChanged: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surface,
+        dragHandle = null
+    ) {
+        Column(
+            Modifier.fillMaxWidth().imePadding().padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 30.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                uiStr(R.string.ui_search_games),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold
+            )
+            OutlinedTextField(
+                value = query,
+                onValueChange = onQueryChanged,
+                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
+                placeholder = { Text(uiStr(R.string.ui_search_games)) },
+                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                trailingIcon = {
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { onQueryChanged("") }) {
+                            Icon(Icons.Outlined.Close, uiStr(R.string.ui_clear_search))
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LibraryOrientationMenu(activity: MainActivity?, compactLandscape: Boolean = false) {
+    var expanded by remember { mutableStateOf(false) }
+    var orientationRevision by remember { mutableStateOf(0) }
+    val orientationState = remember(activity, orientationRevision) {
+        Triple(
+            activity?.isOrientationLocked ?: false,
+            activity?.isVerticalModeEnabled ?: false,
+            activity?.isHorizontalModeEnabled ?: false
+        )
+    }
+    val buttonSize = if (compactLandscape) 54.dp else 42.dp
+    val iconSize = if (compactLandscape) 24.dp else 22.dp
+
+    Box {
+        Surface(
+            onClick = { expanded = true },
+            modifier = Modifier.size(buttonSize),
+            shape = RoundedCornerShape(if (compactLandscape) 16.dp else 14.dp),
+            color = if (compactLandscape) MaterialTheme.colorScheme.inverseSurface
+            else MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = if (compactLandscape) MaterialTheme.colorScheme.inverseOnSurface
+            else MaterialTheme.colorScheme.onSurface,
+            border = if (compactLandscape) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Icon(
+                    painterResource(R.drawable.ic_orientation),
+                    uiStr(R.string.ui_screen_orientation),
+                    Modifier.size(iconSize)
+                )
+            }
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            OrientationToggleMenuItem(uiStr(R.string.ui_lock_screen_orientation), orientationState.first) {
+                activity?.toggleOrientationLock()
+                orientationRevision++
+            }
+            OrientationToggleMenuItem(uiStr(R.string.ui_vertical_mode), orientationState.second) {
+                activity?.toggleVerticalMode()
+                orientationRevision++
+            }
+            OrientationToggleMenuItem(uiStr(R.string.ui_horizontal_mode), orientationState.third) {
+                activity?.toggleHorizontalMode()
+                orientationRevision++
+            }
+        }
+    }
+}
+
+@Composable
+private fun OrientationToggleMenuItem(label: String, checked: Boolean, onClick: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(label) },
+        trailingIcon = { Switch(checked = checked, onCheckedChange = null) },
+        onClick = onClick
     )
 }
 
@@ -339,10 +480,10 @@ private fun LibraryAddFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun LibraryFilters(filter: LibraryFilter, select: (LibraryFilter) -> Unit) {
+private fun LibraryFilters(filter: LibraryFilter, select: (LibraryFilter) -> Unit, landscape: Boolean = false) {
     Row(Modifier.padding(top = 4.dp, bottom = 8.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         listOf(LibraryFilter.All, LibraryFilter.Favorites, LibraryFilter.Recent).forEach { option ->
-            LibraryFilterChip(libraryFilterLabel(option), option == filter) { select(option) }
+            LibraryFilterChip(libraryFilterLabel(option), option == filter, landscape) { select(option) }
         }
     }
 }
@@ -355,13 +496,28 @@ private fun libraryFilterLabel(filter: LibraryFilter): String = when (filter) {
 }
 
 @Composable
-private fun LibraryFilterChip(label: String, selected: Boolean, click: () -> Unit) {
+private fun LibraryFilterChip(label: String, selected: Boolean, landscape: Boolean, click: () -> Unit) {
+    val fill = when {
+        selected -> MaterialTheme.colorScheme.secondaryContainer
+        landscape -> MaterialTheme.colorScheme.surface.copy(alpha = .92f)
+        else -> Color.Transparent
+    }
+    val content = when {
+        selected -> MaterialTheme.colorScheme.onSecondaryContainer
+        landscape -> MaterialTheme.colorScheme.onSurface
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    val outline = when {
+        selected -> MaterialTheme.colorScheme.primary
+        landscape -> MaterialTheme.colorScheme.outline
+        else -> MaterialTheme.colorScheme.outlineVariant
+    }
     Surface(
         onClick = click,
         shape = RoundedCornerShape(50),
-        color = if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
-        contentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-        border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant)
+        color = fill,
+        contentColor = content,
+        border = BorderStroke(1.dp, outline)
     ) {
         Text(
             label,
@@ -425,8 +581,9 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
                         overflow = TextOverflow.Ellipsis
                     )
                 }
+                Spacer(Modifier.width(8.dp))
                 PlayCompat(item, cb, false)
-                MenuButtonCompat(item, cb, false)
+                MenuButtonCompat(item, cb, false, size = 48.dp)
             }
         }
     }
@@ -505,10 +662,18 @@ private fun PlayCompat(item: LibraryItem, cb: LibraryCallbacks, overlay: Boolean
 }
 
 @Composable
-private fun MenuButtonCompat(item: LibraryItem, cb: LibraryCallbacks, light: Boolean) {
+private fun MenuButtonCompat(item: LibraryItem, cb: LibraryCallbacks, light: Boolean, size: Dp = 48.dp) {
     var open by remember { mutableStateOf(false) }
-    IconButton(onClick = { open = true }) {
-        Icon(Icons.Outlined.MoreVert, uiStr(R.string.ui_more_options), tint = if (light) Color.White else MaterialTheme.colorScheme.onSurfaceVariant)
+    Surface(
+        onClick = { open = true },
+        modifier = Modifier.size(size),
+        shape = CircleShape,
+        color = Color.Transparent,
+        contentColor = if (light) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+    ) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.MoreVert, uiStr(R.string.ui_more_options), Modifier.size(24.dp))
+        }
     }
     if (open) LibraryItemMenuCompat(item, cb) { open = false }
 }

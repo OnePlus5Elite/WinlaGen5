@@ -69,7 +69,8 @@ internal fun LandscapePagerCore(
     selectedShortcutPath: MutableState<String?>,
     callbacks: LibraryCallbacks,
     header: @Composable () -> Unit,
-    footerActions: @Composable (LibraryItem) -> Unit
+    footerActions: @Composable (LibraryItem) -> Unit,
+    bottomActions: @Composable () -> Unit
 ) {
     val selected = items.firstOrNull { it.shortcutPath == selectedShortcutPath.value } ?: items.first()
     val environmentLabel = libraryEnvironmentLabel(selected)
@@ -220,6 +221,14 @@ internal fun LandscapePagerCore(
                         Box(Modifier.size(54.dp), contentAlignment = Alignment.Center) {
                             footerActions(selected)
                         }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        bottomActions()
                     }
                 }
             }

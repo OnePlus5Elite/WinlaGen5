@@ -271,7 +271,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             )
             itemView.setTextColor(labelColor.getColorForState(state, labelColor.defaultColor))
             itemView.setTypeface(null, if (selected) Typeface.BOLD else Typeface.NORMAL)
-            itemView.background = if (selected) activeIndicatorLayer(dp(2)) else null
+            itemView.background = if (selected) sideActiveIndicator() else null
             itemView.isSelected = selected
         }
     }
@@ -407,6 +407,13 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             setLayerInsetTop(0, topInset)
         }
     }
+
+    private fun sideActiveIndicator(): GradientDrawable =
+        GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = dp(18).toFloat()
+            setColor(activeIndicatorColor)
+        }
 
     private fun updateGlassBackdrop(base: Int) {
         if (!sideLayout) {
