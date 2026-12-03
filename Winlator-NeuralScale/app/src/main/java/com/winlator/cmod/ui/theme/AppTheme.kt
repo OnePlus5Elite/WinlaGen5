@@ -13,7 +13,7 @@ enum class ThemeMode(
     AMOLED("amoled", R.string.ui_theme_amoled, R.string.ui_theme_amoled_desc);
 
     companion object {
-        fun fromId(id: String?): ThemeMode = entries.firstOrNull { it.id == id } ?: AMOLED
+        fun fromId(id: String?): ThemeMode = if (id == LIGHT.id) LIGHT else AMOLED
     }
 }
 
@@ -61,12 +61,6 @@ data class AppTheme(
 
 internal fun migratedTheme(legacyId: String?): AppTheme = when (legacyId) {
     "white" -> AppTheme(ThemeMode.LIGHT, AccentPreset.BLUE_GREY, null)
-    "ocean" -> AppTheme(ThemeMode.DARK, AccentPreset.BLUE, null)
-    "forest" -> AppTheme(ThemeMode.DARK, AccentPreset.GREEN, null)
-    "sunset" -> AppTheme(ThemeMode.DARK, AccentPreset.ORANGE, null)
-    "violet" -> AppTheme(ThemeMode.DARK, AccentPreset.PURPLE, null)
-    "crimson" -> AppTheme(ThemeMode.DARK, AccentPreset.RED, null)
-    "rainbow" -> AppTheme.Default
     else -> AppTheme.Default
 }
 

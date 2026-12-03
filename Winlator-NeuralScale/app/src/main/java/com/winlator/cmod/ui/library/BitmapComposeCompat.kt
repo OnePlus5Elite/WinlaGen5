@@ -225,7 +225,7 @@ internal fun LibraryRoot(
                 LibraryHeader(onArtwork = false, modifier = Modifier.padding(top = 6.dp))
                 Spacer(Modifier.height(7.dp))
             } else {
-                Spacer(Modifier.height(52.dp))
+                Spacer(Modifier.height(5.dp))
             }
             if (visible.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

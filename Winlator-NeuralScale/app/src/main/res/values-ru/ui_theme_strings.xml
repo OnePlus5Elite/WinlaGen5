@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ui_theme_light">Светлая</string>
-    <string name="ui_theme_light_desc">Светлые поверхности с тёмным текстом</string>
+    <string name="ui_theme_light">Белый</string>
+    <string name="ui_theme_light_desc">Чистые белые поверхности с тёмным текстом</string>
     <string name="ui_theme_dark">Тёмная</string>
     <string name="ui_theme_dark_desc">Тёмные поверхности с мягким контрастом</string>
     <string name="ui_theme_amoled">AMOLED</string>

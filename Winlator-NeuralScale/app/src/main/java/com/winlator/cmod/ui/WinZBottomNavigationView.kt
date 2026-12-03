@@ -1,17 +1,20 @@
 package com.winlator.cmod.ui
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.LayerDrawable
-import android.graphics.drawable.StateListDrawable
 import android.os.Build
 import android.text.TextUtils
 import android.util.AttributeSet
@@ -20,6 +23,7 @@ import android.view.Gravity
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -38,6 +42,8 @@ import com.winlator.cmod.R
 import com.winlator.cmod.SettingsFragment
 import com.winlator.cmod.ShortcutsFragment
 import com.winlator.cmod.stores.StoresHubFragment
+import kotlin.math.abs
+import kotlin.math.min
 
 class WinZBottomNavigationView @JvmOverloads constructor(
     context: Context,
@@ -46,6 +52,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
 ) : FrameLayout(context, attrs, defStyleAttr) {
 
     private val navigation: BottomNavigationView
+    private val capsuleOverlay: View
     private val sideNavigation: LinearLayout
     private val glassBackdrop: View
     private val sideItems = LinkedHashMap<Int, TextView>()
@@ -57,7 +64,13 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     private var rippleColor: ColorStateList? = null
     private var backgroundTint: ColorStateList? = null
     private var navigationOutlineColor = 0x33000000
-    private var activeIndicatorColor = 0x1F000000
+    private val capsulePaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val capsuleBounds = RectF()
+    private val capsuleFrom = RectF()
+    private val capsuleTarget = RectF()
+    private val capsuleTemp = RectF()
+    private var capsuleAnimator: ValueAnimator? = null
+    private var capsuleSnap = true
     private var syncingSelection = false
     private var bottomInset = 0
     private var topInset = 0
@@ -123,6 +136,20 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             visibility = View.GONE
         }
         addView(glassBackdrop, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+
+        capsuleOverlay = object : View(context) {
+            init {
+                isClickable = false
+                isFocusable = false
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+
+            override fun onDraw(canvas: Canvas) {
+                updateCapsuleTarget()
+                drawCapsule(canvas)
+            }
+        }
+        addView(capsuleOverlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         navigation = BottomNavigationView(
             context,
@@ -197,6 +224,11 @@ class WinZBottomNavigationView @JvmOverloads constructor(
         updateContentInset()
     }
 
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        capsuleOverlay.invalidate()
+    }
+
     fun getMenu(): Menu = navigation.menu
 
     fun getSelectedItemId(): Int = navigation.selectedItemId
@@ -233,12 +265,11 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     fun setNavigationBackgroundTint(tintList: ColorStateList?) {
         backgroundTint = tintList
         updateBackground()
+        capsuleOverlay.invalidate()
     }
 
-    fun setNavigationPalette(outlineColor: Int, indicatorColor: Int) {
+    fun setNavigationPalette(outlineColor: Int) {
         navigationOutlineColor = outlineColor
-        activeIndicatorColor = indicatorColor
-        navigation.itemBackground = navigationItemBackground()
         updateBackground()
         refreshSideItems()
     }
@@ -272,9 +303,10 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             )
             itemView.setTextColor(labelColor.getColorForState(state, labelColor.defaultColor))
             itemView.setTypeface(null, if (selected) Typeface.BOLD else Typeface.NORMAL)
-            itemView.background = if (selected) sideActiveIndicator() else null
+            itemView.background = null
             itemView.isSelected = selected
         }
+        capsuleOverlay.invalidate()
     }
 
     private fun configureBottomNavigation() {
@@ -285,7 +317,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
         navigation.itemTextColor = textColor
             ?: ContextCompat.getColorStateList(context, R.color.ui_bottom_navigation_item)
         navigation.itemRippleColor = rippleColor ?: ColorStateList.valueOf(0x14000000)
-        navigation.itemBackground = navigationItemBackground()
+        navigation.itemBackground = ColorDrawable(Color.TRANSPARENT)
         navigation.setBackgroundColor(Color.TRANSPARENT)
         navigation.setItemTextAppearanceInactive(R.style.BottomNavTextInactive)
         navigation.setItemTextAppearanceActive(R.style.BottomNavTextActive)
@@ -335,6 +367,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
 
     private fun updatePresentation() {
         sideLayout = isLandscape()
+        capsuleSnap = true
         navigation.visibility = if (sideLayout) View.GONE else View.VISIBLE
         sideNavigation.visibility = if (sideLayout) View.VISIBLE else View.GONE
         updateBackground()
@@ -388,33 +421,162 @@ class WinZBottomNavigationView @JvmOverloads constructor(
         updateGlassBackdrop(base)
     }
 
-    private fun navigationItemBackground(): StateListDrawable =
-        StateListDrawable().apply {
-            addState(intArrayOf(android.R.attr.state_checked), activeIndicatorLayer(dp(5)))
-            addState(intArrayOf(android.R.attr.state_selected), activeIndicatorLayer(dp(5)))
-            addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
+    private fun updateCapsuleTarget() {
+        val target = calculateCapsuleTarget() ?: return
+        if (capsuleSnap || capsuleTarget.isEmpty) {
+            capsuleAnimator?.cancel()
+            capsuleAnimator = null
+            capsuleBounds.set(target)
+            capsuleTarget.set(target)
+            capsuleSnap = false
+            return
         }
+        if (sameRect(capsuleTarget, target)) return
+        capsuleFrom.set(capsuleBounds)
+        capsuleTarget.set(target)
+        startCapsuleAnimation()
+    }
 
-    private fun activeIndicatorLayer(topInset: Int): LayerDrawable {
-        val pill = GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            cornerRadius = dp(18).toFloat()
-            setColor(activeIndicatorColor)
-        }
-        return LayerDrawable(arrayOf(pill)).apply {
-            setLayerWidth(0, dp(64))
-            setLayerHeight(0, dp(36))
-            setLayerGravity(0, Gravity.TOP or Gravity.CENTER_HORIZONTAL)
-            setLayerInsetTop(0, topInset)
+    private fun startCapsuleAnimation() {
+        capsuleAnimator?.cancel()
+        capsuleAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 270L
+            interpolator = PathInterpolator(0.2f, 0f, 0.2f, 1f)
+            addUpdateListener { animator ->
+                val fraction = animator.animatedFraction
+                capsuleBounds.set(
+                    lerp(capsuleFrom.left, capsuleTarget.left, fraction),
+                    lerp(capsuleFrom.top, capsuleTarget.top, fraction),
+                    lerp(capsuleFrom.right, capsuleTarget.right, fraction),
+                    lerp(capsuleFrom.bottom, capsuleTarget.bottom, fraction)
+                )
+                capsuleOverlay.invalidate()
+            }
+            start()
         }
     }
 
-    private fun sideActiveIndicator(): GradientDrawable =
-        GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            cornerRadius = dp(18).toFloat()
-            setColor(activeIndicatorColor)
+    private fun calculateCapsuleTarget(): RectF? {
+        if (width == 0) return null
+        val itemView = if (sideLayout) {
+            sideItems[selectedItemId]
+        } else {
+            findDescendant(navigation, selectedItemId)
         }
+        if (itemView == null || itemView.width == 0 || itemView.height == 0) return null
+        val bounds = boundsInHost(itemView)
+        return if (sideLayout) {
+            RectF(
+                bounds.left + dp(4),
+                bounds.top + dp(3),
+                bounds.right - dp(4),
+                bounds.bottom - dp(3)
+            )
+        } else {
+            val capsuleWidth = min(dp(64).toFloat(), (bounds.width() - dp(8)).coerceAtLeast(dp(40).toFloat()))
+            val capsuleHeight = min(dp(36).toFloat(), (bounds.height() - dp(10)).coerceAtLeast(dp(28).toFloat()))
+            val left = bounds.centerX() - capsuleWidth / 2f
+            val top = bounds.top + dp(5)
+            RectF(left, top, left + capsuleWidth, top + capsuleHeight)
+        }
+    }
+
+    private fun boundsInHost(view: View): RectF {
+        var x = 0f
+        var y = 0f
+        var current: View = view
+        while (current !== this) {
+            x += current.left + current.translationX
+            y += current.top + current.translationY
+            current = current.parent as? View ?: break
+        }
+        return RectF(x, y, x + view.width, y + view.height)
+    }
+
+    private fun findDescendant(root: ViewGroup, id: Int): View? {
+        for (index in 0 until root.childCount) {
+            val child = root.getChildAt(index)
+            if (child.id == id) return child
+            if (child is ViewGroup) findDescendant(child, id)?.let { return it }
+        }
+        return null
+    }
+
+    private fun drawCapsule(canvas: Canvas) {
+        if (capsuleBounds.isEmpty) return
+        val base = backgroundTint?.defaultColor ?: Color.BLACK
+        val light = isLightSurface(base)
+        val fill = convexFill(base, light)
+        val top = ColorUtils.blendARGB(fill, Color.WHITE, if (light) 0.14f else 0.04f)
+        val bottom = ColorUtils.blendARGB(fill, Color.BLACK, if (light) 0.06f else 0.22f)
+        val radius = min(capsuleBounds.height() / 2f, dp(18).toFloat())
+        val offset = dp(2).toFloat()
+
+        capsulePaint.style = Paint.Style.FILL
+        capsulePaint.shader = null
+        capsulePaint.color = Color.argb(if (light) 36 else 170, 0, 0, 0)
+        capsuleTemp.set(capsuleBounds)
+        capsuleTemp.offset(offset, offset)
+        canvas.drawRoundRect(capsuleTemp, radius, radius, capsulePaint)
+
+        capsulePaint.color = Color.argb(if (light) 190 else 26, 255, 255, 255)
+        capsuleTemp.set(capsuleBounds)
+        capsuleTemp.offset(-offset * 0.5f, -offset * 0.5f)
+        canvas.drawRoundRect(capsuleTemp, radius, radius, capsulePaint)
+
+        capsulePaint.shader = LinearGradient(
+            capsuleBounds.left,
+            capsuleBounds.top,
+            capsuleBounds.right,
+            capsuleBounds.bottom,
+            intArrayOf(top, fill, bottom),
+            floatArrayOf(0f, 0.55f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawRoundRect(capsuleBounds, radius, radius, capsulePaint)
+
+        capsulePaint.style = Paint.Style.STROKE
+        capsulePaint.strokeWidth = dp(1).toFloat()
+        capsulePaint.shader = LinearGradient(
+            capsuleBounds.left,
+            capsuleBounds.top,
+            capsuleBounds.right,
+            capsuleBounds.bottom,
+            intArrayOf(
+                Color.argb(if (light) 150 else 30, 255, 255, 255),
+                Color.TRANSPARENT,
+                Color.argb(if (light) 28 else 90, 0, 0, 0)
+            ),
+            floatArrayOf(0f, 0.55f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawRoundRect(capsuleBounds, radius, radius, capsulePaint)
+
+        capsulePaint.shader = null
+        capsulePaint.style = Paint.Style.FILL
+    }
+
+    private fun convexFill(base: Int, light: Boolean): Int {
+        val fill = ColorUtils.blendARGB(
+            base,
+            if (light) Color.WHITE else Color.BLACK,
+            if (light) 0.08f else 0.10f
+        )
+        return if (!light && ColorUtils.calculateLuminance(fill) < 0.006f) {
+            ColorUtils.blendARGB(base, Color.WHITE, 0.035f)
+        } else {
+            fill
+        }
+    }
+
+    private fun sameRect(first: RectF, second: RectF): Boolean =
+        abs(first.left - second.left) < 0.5f &&
+            abs(first.top - second.top) < 0.5f &&
+            abs(first.right - second.right) < 0.5f &&
+            abs(first.bottom - second.bottom) < 0.5f
+
+    private fun lerp(start: Float, end: Float, fraction: Float): Float =
+        start + (end - start) * fraction
 
     private fun updateGlassBackdrop(base: Int) {
         if (!sideLayout) {
