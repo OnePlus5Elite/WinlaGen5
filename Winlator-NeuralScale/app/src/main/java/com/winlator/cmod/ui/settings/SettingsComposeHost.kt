@@ -36,6 +36,7 @@ import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.MoreVert
@@ -92,6 +93,7 @@ import com.winlator.cmod.ui.LandscapeMainNavigation
 import com.winlator.cmod.ui.navigationBottomPadding
 import com.winlator.cmod.ui.theme.WinZTheme
 import com.winlator.cmod.ui.theme.WinlatorThemePreferenceCard
+import com.winlator.cmod.ui.WinZBottomNavigationView
 import kotlin.math.roundToInt
 
 @Immutable
@@ -253,7 +255,7 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
         ) {
             item("appearance-title") { SectionTitle(uiStr(R.string.ui_appearance)) }
             item("theme") { WinlatorThemePreferenceCard() }
-            item("language") { GroupCard { AppLanguagePreference() } }
+            item("nav-panel") { NavigationPanelPreference() }
 
             item("environment-title") { SectionTitle(uiStr(R.string.ui_environments)) }
             item("components") {
@@ -405,6 +407,79 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
     }
 }
 
+
+
+@Composable
+private fun NavigationPanelPreference() {
+    val context = LocalContext.current
+    val prefs = remember { android.preference.PreferenceManager.getDefaultSharedPreferences(context) }
+    var show by remember { mutableStateOf(false) }
+    val landscape = LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    val screenWdp = LocalConfiguration.current.screenWidthDp
+    val screenHdp = LocalConfiguration.current.screenHeightDp
+    var scale by remember { mutableFloatStateOf(prefs.getInt("side_nav_scale_pct", 100).toFloat()) }
+    var width by remember { mutableFloatStateOf(prefs.getInt("side_nav_width_dp", 92).toFloat()) }
+    var height by remember {
+        mutableFloatStateOf(
+            prefs.getInt("side_nav_height_dp", 0).toFloat().let { if (it <= 0f) (screenHdp - 38).toFloat() else it }
+        )
+    }
+
+    fun save() {
+        prefs.edit()
+            .putInt("side_nav_scale_pct", scale.roundToInt().coerceIn(85, 130))
+            .putInt("side_nav_width_dp", width.roundToInt())
+            .putInt("side_nav_height_dp", height.roundToInt())
+            .apply()
+        (context as? MainActivity)?.findViewById<WinZBottomNavigationView>(R.id.BottomNavigation)?.refreshForOrientation()
+    }
+
+    fun reset() {
+        scale = 100f
+        width = 92f
+        height = (screenHdp - 38).toFloat()
+        save()
+    }
+
+    NavigationRow(Icons.Outlined.Menu, uiStr(R.string.ui_nav_panel), uiStr(R.string.ui_nav_panel_landscape_only)) { show = true }
+
+    if (show) {
+        val minWidth = 72f
+        val maxWidth = minOf(140f, screenWdp * 0.25f).coerceAtLeast(minWidth)
+        val minHeight = 224f
+        val maxHeight = (screenHdp - 24).toFloat().coerceAtLeast(minHeight)
+        width = width.coerceIn(minWidth, maxWidth)
+        height = height.coerceIn(minHeight, maxHeight)
+        AlertDialog(
+            onDismissRequest = { show = false },
+            confirmButton = { TextButton(onClick = { show = false }) { Text(uiStr(R.string.app_info_close)) } },
+            dismissButton = { TextButton(onClick = { reset() }) { Text(uiStr(R.string.ui_reset)) } },
+            title = { Text(uiStr(R.string.ui_nav_panel)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val warnBg = if (landscape) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.secondaryContainer
+                    val warnFg = if (landscape) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSecondaryContainer
+                    Surface(color = warnBg, contentColor = warnFg, shape = RoundedCornerShape(12.dp)) {
+                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Outlined.Info, null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                uiStr(if (landscape) R.string.ui_nav_panel_landscape_warning else R.string.ui_nav_panel_portrait_warning),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                    Text("${uiStr(R.string.ui_nav_panel_scale)}: ${scale.roundToInt()}%")
+                    Slider(value = scale, onValueChange = { scale = it; save() }, valueRange = 85f..130f)
+                    Text("${uiStr(R.string.ui_nav_panel_width)}: ${width.roundToInt()}dp")
+                    Slider(value = width, onValueChange = { width = it.coerceIn(minWidth, maxWidth); save() }, valueRange = minWidth..maxWidth)
+                    Text("${uiStr(R.string.ui_nav_panel_height)}: ${height.roundToInt()}dp")
+                    Slider(value = height, onValueChange = { height = it.coerceIn(minHeight, maxHeight); save() }, valueRange = minHeight..maxHeight)
+                }
+            }
+        )
+    }
+}
 @Composable
 private fun SectionTitle(text: String) {
     Text(

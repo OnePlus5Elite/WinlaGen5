@@ -5,7 +5,14 @@ import android.content.ContextWrapper
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Color
+import android.graphics.RenderEffect
+import android.graphics.Shader
+import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
+import android.graphics.drawable.StateListDrawable
+import android.os.Build
 import android.text.TextUtils
 import android.util.AttributeSet
 import android.util.TypedValue
@@ -17,6 +24,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.TextViewCompat
@@ -39,6 +47,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
 
     private val navigation: BottomNavigationView
     private val sideNavigation: LinearLayout
+    private val glassBackdrop: View
     private val sideItems = LinkedHashMap<Int, TextView>()
     private var sideLayout = isLandscape()
     private var selectedItemId = R.id.bottom_nav_library
@@ -47,20 +56,72 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     private var textColor: ColorStateList? = null
     private var rippleColor: ColorStateList? = null
     private var backgroundTint: ColorStateList? = null
+    private var navigationOutlineColor = 0x33000000
+    private var activeIndicatorColor = 0x1F000000
     private var syncingSelection = false
     private var bottomInset = 0
+    private var topInset = 0
+    private var rightInset = 0
 
-    private val sideWidth: Int get() = dp(88)
-    private val cornerMargin: Int get() = dp(16)
-    private val barHeight: Int get() = dp(72)
+    private val sideWidthPref: Int get() = prefs().getInt("side_nav_width_dp", 92)
+    private val sideHeightPref: Int get() = prefs().getInt("side_nav_height_dp", 0)
+    private val sideScalePref: Int get() = prefs().getInt("side_nav_scale_pct", 100)
+    private val cornerMargin: Int get() = dp(15)
+    private val sideEndMargin: Int get() = dp(8)
+    private val barHeight: Int get() = dp(78)
+
+    private fun prefs() = android.preference.PreferenceManager.getDefaultSharedPreferences(context)
+
+    private fun sideScale(): Float = (sideScalePref.coerceIn(85, 130) / 100f)
+
+    private fun effectiveSideScale(): Float {
+        val requested = sideScale()
+        val w = effectiveSideWidth().toFloat()
+        val maxLabel = sideItems.values.maxOfOrNull { it.paint.measureText(it.text?.toString().orEmpty()) + dp(12) } ?: dp(52).toFloat()
+        val fitByWidth = if (maxLabel <= 0f) requested else (w / maxLabel).coerceAtMost(requested)
+        return fitByWidth.coerceAtLeast(0.5f)
+    }
+
+    private fun effectiveSideWidth(): Int {
+        val screenW = resources.displayMetrics.widthPixels
+        val requestedScale = sideScale()
+        val minByLabel = ((sideItems.values.maxOfOrNull { it.paint.measureText(it.text?.toString().orEmpty()) } ?: dp(40).toFloat()) * requestedScale + dp(20)).toInt()
+        val minW = maxOf(dp(72), minByLabel)
+        val maxW = minOf(dp(140), (screenW * 0.25f).toInt())
+        val safeMax = maxOf(minW, maxW)
+        return sideWidthPref.coerceIn(minW, safeMax)
+    }
+
+    private fun effectiveSideHeightMargins(): Pair<Int, Int> {
+        val itemMin = (dp(48) * effectiveSideScale()).toInt()
+        val contentMin = itemMin * 4 + dp(32)
+        val available = height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+        val maxMargin = maxOf(dp(12), (available - contentMin - topInset - bottomInset) / 2)
+        val defaultMargin = dp(19)
+        val requested = if (sideHeightPref <= 0) defaultMargin else ((available - dp(sideHeightPref) - topInset - bottomInset) / 2).coerceAtLeast(dp(12))
+        val margin = requested.coerceIn(dp(12), maxMargin)
+        return margin to margin
+    }
 
     init {
         setPadding(0, 0, 0, 0)
         ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
-            bottomInset = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            bottomInset = maxOf(bars.bottom, cutout.bottom)
+            topInset = maxOf(bars.top, cutout.top)
+            rightInset = maxOf(bars.right, cutout.right)
             applyInsets(insets)
             insets
         }
+
+        glassBackdrop = View(context).apply {
+            isClickable = false
+            isFocusable = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            visibility = View.GONE
+        }
+        addView(glassBackdrop, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         navigation = BottomNavigationView(
             context,
@@ -73,7 +134,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
         sideNavigation = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(0, dp(8), 0, dp(8))
+            setPadding(dp(6), dp(12), dp(6), dp(12))
         }
         addView(sideNavigation, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
         buildSideItems()
@@ -170,7 +231,15 @@ class WinZBottomNavigationView @JvmOverloads constructor(
 
     fun setNavigationBackgroundTint(tintList: ColorStateList?) {
         backgroundTint = tintList
-        ViewCompat.setBackgroundTintList(this, tintList)
+        updateBackground()
+    }
+
+    fun setNavigationPalette(outlineColor: Int, indicatorColor: Int) {
+        navigationOutlineColor = outlineColor
+        activeIndicatorColor = indicatorColor
+        navigation.itemBackground = navigationItemBackground()
+        updateBackground()
+        refreshSideItems()
     }
 
     fun refreshForOrientation() {
@@ -192,15 +261,17 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             val selected = itemId == selectedItemId
             val state = if (selected) intArrayOf(android.R.attr.state_checked) else intArrayOf()
             itemView.text = item.title
-            itemView.setCompoundDrawablesWithIntrinsicBounds(null, item.icon, null, null)
+            val icon = item.icon?.mutate()
+            val iconSize = (dp(24) * effectiveSideScale()).toInt()
+            icon?.setBounds(0, 0, iconSize, iconSize)
+            itemView.setCompoundDrawables(null, icon, null, null)
             TextViewCompat.setCompoundDrawableTintList(
                 itemView,
                 ColorStateList.valueOf(iconTint.getColorForState(state, iconTint.defaultColor))
             )
             itemView.setTextColor(labelColor.getColorForState(state, labelColor.defaultColor))
-            itemView.setBackgroundResource(
-                if (selected) R.drawable.ui_bottom_nav_selected else android.R.color.transparent
-            )
+            itemView.setTypeface(null, if (selected) Typeface.BOLD else Typeface.NORMAL)
+            itemView.background = if (selected) activeIndicatorLayer(dp(2)) else null
             itemView.isSelected = selected
         }
     }
@@ -213,7 +284,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
         navigation.itemTextColor = textColor
             ?: ContextCompat.getColorStateList(context, R.color.ui_bottom_navigation_item)
         navigation.itemRippleColor = rippleColor ?: ColorStateList.valueOf(0x14000000)
-        navigation.itemBackground = ColorDrawable(Color.TRANSPARENT)
+        navigation.itemBackground = navigationItemBackground()
         navigation.setBackgroundColor(Color.TRANSPARENT)
         navigation.setItemTextAppearanceInactive(R.style.BottomNavTextInactive)
         navigation.setItemTextAppearanceActive(R.style.BottomNavTextActive)
@@ -252,31 +323,46 @@ class WinZBottomNavigationView @JvmOverloads constructor(
                 setOnClickListener { navigation.setSelectedItemId(item.itemId) }
             }
             itemView.setCompoundDrawablePadding(dp(4))
-            sideNavigation.addView(itemView, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(64)))
+            sideNavigation.addView(
+                itemView,
+                LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f)
+            )
             sideItems[item.itemId] = itemView
         }
         refreshSideItems()
     }
 
     private fun updatePresentation() {
-        sideLayout = false
-        navigation.visibility = View.VISIBLE
-        sideNavigation.visibility = View.GONE
+        sideLayout = isLandscape()
+        navigation.visibility = if (sideLayout) View.GONE else View.VISIBLE
+        sideNavigation.visibility = if (sideLayout) View.VISIBLE else View.GONE
         updateBackground()
         updateLayoutParams()
         refreshSideItems()
+        updateContentInset()
         ViewCompat.requestApplyInsets(this)
     }
 
     private fun updateLayoutParams() {
         val params = layoutParams as? LayoutParams ?: return
-        params.width = LayoutParams.MATCH_PARENT
-        params.height = barHeight
-        params.gravity = Gravity.BOTTOM
-        params.marginStart = cornerMargin
-        params.marginEnd = cornerMargin
-        params.topMargin = 0
-        params.bottomMargin = cornerMargin + bottomInset
+        if (sideLayout) {
+            val (topM, bottomM) = effectiveSideHeightMargins()
+            params.width = effectiveSideWidth()
+            params.height = LayoutParams.MATCH_PARENT
+            params.gravity = Gravity.END
+            params.marginStart = 0
+            params.marginEnd = sideEndMargin + rightInset
+            params.topMargin = topM + topInset
+            params.bottomMargin = bottomM + bottomInset
+        } else {
+            params.width = LayoutParams.MATCH_PARENT
+            params.height = barHeight
+            params.gravity = Gravity.BOTTOM
+            params.marginStart = cornerMargin
+            params.marginEnd = cornerMargin
+            params.topMargin = 0
+            params.bottomMargin = cornerMargin + bottomInset
+        }
         layoutParams = params
     }
 
@@ -287,18 +373,85 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     }
 
     private fun updateBackground() {
-        setBackgroundResource(R.drawable.ui_bottom_nav_shell)
+        val base = backgroundTint?.defaultColor ?: Color.BLACK
+        val fill = if (sideLayout) glassFill(base) else base
+        val stroke = ColorUtils.setAlphaComponent(navigationOutlineColor, if (sideLayout) 96 else 150)
+        background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = dp(if (sideLayout) 28 else 32).toFloat()
+            setColor(fill)
+            setStroke(dp(if (sideLayout) 1 else 2), stroke)
+        }
         clipToOutline = true
-        elevation = dp(12).toFloat()
-        ViewCompat.setBackgroundTintList(this, backgroundTint)
+        elevation = dp(if (sideLayout) 10 else 12).toFloat()
+        updateGlassBackdrop(base)
     }
+
+    private fun navigationItemBackground(): StateListDrawable =
+        StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_checked), activeIndicatorLayer(dp(5)))
+            addState(intArrayOf(android.R.attr.state_selected), activeIndicatorLayer(dp(5)))
+            addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
+        }
+
+    private fun activeIndicatorLayer(topInset: Int): LayerDrawable {
+        val pill = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = dp(18).toFloat()
+            setColor(activeIndicatorColor)
+        }
+        return LayerDrawable(arrayOf(pill)).apply {
+            setLayerWidth(0, dp(64))
+            setLayerHeight(0, dp(36))
+            setLayerGravity(0, Gravity.TOP or Gravity.CENTER_HORIZONTAL)
+            setLayerInsetTop(0, topInset)
+        }
+    }
+
+    private fun updateGlassBackdrop(base: Int) {
+        if (!sideLayout) {
+            glassBackdrop.visibility = View.GONE
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                glassBackdrop.setRenderEffect(null)
+            }
+            return
+        }
+        glassBackdrop.visibility = View.VISIBLE
+        val gradient = if (isLightSurface(base)) {
+            intArrayOf(Color.argb(72, 255, 255, 255), Color.argb(8, 255, 255, 255))
+        } else {
+            intArrayOf(Color.argb(92, 0, 0, 0), Color.argb(18, 0, 0, 0))
+        }
+        glassBackdrop.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, gradient)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            glassBackdrop.setRenderEffect(
+                RenderEffect.createBlurEffect(
+                    dp(18).toFloat(),
+                    dp(18).toFloat(),
+                    Shader.TileMode.CLAMP
+                )
+            )
+        }
+    }
+
+    private fun glassFill(base: Int): Int =
+        if (isLightSurface(base)) Color.argb(56, 255, 255, 255)
+        else Color.argb(140, 0, 0, 0)
+
+    private fun isLightSurface(color: Int): Boolean =
+        ColorUtils.calculateLuminance(color) > 0.5
 
     private fun updateContentInset() {
         val activity = context.findMainActivity() ?: return
         val content = activity.findViewById<View>(R.id.FLFragmentContainer) ?: return
         val params = content.layoutParams as? ViewGroup.MarginLayoutParams ?: return
-        if (params.marginEnd != 0) {
-            params.marginEnd = 0
+        val targetEnd = if (sideLayout && visibility == View.VISIBLE) {
+            effectiveSideWidth() + sideEndMargin + rightInset
+        } else {
+            0
+        }
+        if (params.marginEnd != targetEnd) {
+            params.marginEnd = targetEnd
             content.layoutParams = params
         }
     }

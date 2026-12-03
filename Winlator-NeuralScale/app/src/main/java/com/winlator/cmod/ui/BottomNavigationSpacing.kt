@@ -10,5 +10,5 @@ import androidx.compose.ui.unit.dp
 @Composable
 internal fun navigationBottomPadding(navigationVisible: Boolean): Dp {
     val systemInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    return systemInset + if (navigationVisible) 104.dp else 16.dp
+    return systemInset + if (navigationVisible) 109.dp else 16.dp
 }

@@ -80,6 +80,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -95,6 +96,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.steam.SteamActivity
 import com.winlator.cmod.R
@@ -106,6 +108,39 @@ internal val LocalShowUninstalled = androidx.compose.runtime.compositionLocalOf<
 
 internal fun Bitmap.asImageBitmap(): ImageBitmap = this.composeAsImageBitmap()
 
+
+@Composable
+private fun LibraryAddGamesChoice(label: String, icon: ImageVector, onClick: () -> Unit) {
+    Surface(onClick = onClick, shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(14.dp))
+            Text(label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun LibraryStoreLabel(item: LibraryItem, compact: Boolean = false) {
+    val text = when {
+        item.isSteamShortcut -> "Steam"
+        !item.storeLabel.isNullOrBlank() -> item.storeLabel
+        else -> return
+    }
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.9f)
+    ) {
+        Text(
+            text = text,
+            style = if (compact) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+            maxLines = 1
+        )
+    }
+}
 @Composable
 internal fun LibraryRoot(
     items: List<LibraryItem>,
@@ -117,7 +152,6 @@ internal fun LibraryRoot(
     onSearchQueryChanged: (String) -> Unit
 ) {
     var filterName by rememberSaveable { mutableStateOf(LibraryFilter.All.name) }
-    var searchOpen by rememberSaveable { mutableStateOf(false) }
     val selectedFilter = LibraryFilter.valueOf(filterName)
     val filter = if (selectedFilter == LibraryFilter.Steam) LibraryFilter.All else selectedFilter
     val visible = remember(items, filter, query) {
@@ -160,8 +194,6 @@ internal fun LibraryRoot(
         }
     }
 
-    if (searchOpen) LibrarySearchSheet(query, onSearchQueryChanged) { searchOpen = false }
-
     if (landscape && visible.isNotEmpty() && !grid) {
         var menu by remember { mutableStateOf<LibraryItem?>(null) }
         Box(Modifier.fillMaxSize()) {
@@ -170,7 +202,7 @@ internal fun LibraryRoot(
                 selectedShortcutPath = selectedShortcutPath,
                 callbacks = cb,
                 header = {
-                    LibraryLandscapeHeader(onArtwork = true)
+                    LibraryHeader(onArtwork = true, modifier = Modifier.padding(top = 6.dp))
                     Spacer(Modifier.height(7.dp))
                     LibraryFilters(filter, { filterName = it.name })
                 },
@@ -181,10 +213,12 @@ internal fun LibraryRoot(
             LibraryActionRail(
                 activity = activity,
                 grid = grid,
-                onSearch = { searchOpen = true },
                 onGridViewChanged = cb::onGridViewChanged,
-                onAddGames = { showAddGames.value = true },
                 modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 14.dp)
+            )
+            LibraryAddFab(
+                onClick = { showAddGames.value = true },
+                modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 30.dp, bottom = 22.dp)
             )
         }
         menu?.let { LibraryItemMenuCompat(it, cb) { menu = null } }
@@ -192,31 +226,24 @@ internal fun LibraryRoot(
     }
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 14.dp)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
             if (landscape) {
-                LibraryLandscapeHeader(onArtwork = false)
+                LibraryHeader(onArtwork = false, modifier = Modifier.padding(top = 6.dp))
                 Spacer(Modifier.height(7.dp))
+            } else {
+                LibraryHeader(onArtwork = false, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp))
             }
             LibraryFilters(filter, { filterName = it.name })
             if (visible.isEmpty()) {
-                if (query.isNotBlank() || (filter != LibraryFilter.All && items.isNotEmpty())) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(
-                            if (query.isNotBlank()) uiStr(R.string.ui_no_games_match_your_search) else uiStr(R.string.ui_no_games_in_this_section),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                } else {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(
-                            uiStr(R.string.ui_no_games_in_this_section),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        uiStr(R.string.ui_no_games_in_this_section),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Adaptive(if (grid) 172.dp else 360.dp),
+                    columns = if (grid) GridCells.Adaptive(172.dp) else GridCells.Fixed(1),
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 116.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -231,21 +258,27 @@ internal fun LibraryRoot(
         LibraryActionRail(
             activity = activity,
             grid = grid,
-            onSearch = { searchOpen = true },
             onGridViewChanged = cb::onGridViewChanged,
-            onAddGames = { showAddGames.value = true },
             modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 14.dp)
+        )
+        LibraryAddFab(
+            onClick = { showAddGames.value = true },
+            modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(
+                end = if (landscape) 30.dp else 22.dp,
+                bottom = if (landscape) 22.dp else 110.dp
+            )
         )
     }
 }
 
 @Composable
-private fun LibraryLandscapeHeader(onArtwork: Boolean) {
+private fun LibraryHeader(onArtwork: Boolean, modifier: Modifier = Modifier) {
     Text(
         uiStr(R.string.library),
+        modifier = modifier,
         color = if (onArtwork) Color.White else MaterialTheme.colorScheme.onBackground,
-        style = MaterialTheme.typography.headlineSmall,
-        fontWeight = FontWeight.Medium
+        style = MaterialTheme.typography.headlineMedium,
+        fontWeight = FontWeight.Bold
     )
 }
 
@@ -253,21 +286,15 @@ private fun LibraryLandscapeHeader(onArtwork: Boolean) {
 private fun LibraryActionRail(
     activity: MainActivity?,
     grid: Boolean,
-    onSearch: () -> Unit,
     onGridViewChanged: (Boolean) -> Unit,
-    onAddGames: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        LibraryActionButton(Icons.Outlined.Search, uiStr(R.string.ui_search_games), onSearch)
-        LibraryActionButton(
-            if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView,
-            uiStr(if (grid) R.string.ui_list_view else R.string.ui_grid_view),
-            onClick = { onGridViewChanged(!grid) }
-        )
-        LibraryOrientationMenu(activity)
-        LibraryActionButton(Icons.Outlined.Add, uiStr(R.string.ui_add_games), onAddGames, accent = true)
-    }
+    LibraryActionButton(
+        if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView,
+        uiStr(if (grid) R.string.ui_list_view else R.string.ui_grid_view),
+        onClick = { onGridViewChanged(!grid) },
+        compactLandscape = LocalConfiguration.current.screenWidthDp > LocalConfiguration.current.screenHeightDp
+    )
 }
 
 @Composable
@@ -275,161 +302,39 @@ private fun LibraryActionButton(
     icon: ImageVector,
     description: String,
     onClick: () -> Unit,
-    accent: Boolean = false
+    accent: Boolean = false,
+    compactLandscape: Boolean = false
 ) {
     Surface(
         onClick = onClick,
-        modifier = Modifier.size(32.dp),
-        shape = RoundedCornerShape(10.dp),
-        color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-        contentColor = if (accent) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-        border = if (accent) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.size(if (compactLandscape) 54.dp else 42.dp),
+        shape = RoundedCornerShape(if (compactLandscape) 16.dp else 14.dp),
+        color = if (compactLandscape) MaterialTheme.colorScheme.inverseSurface
+        else if (accent) MaterialTheme.colorScheme.primaryContainer
+        else MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = if (compactLandscape) MaterialTheme.colorScheme.inverseOnSurface
+        else if (accent) MaterialTheme.colorScheme.onPrimaryContainer
+        else MaterialTheme.colorScheme.onSurface
+    ) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Icon(icon, description, modifier = Modifier.size(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun LibraryAddFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.size(56.dp),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
         shadowElevation = 6.dp
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Icon(icon, description, modifier = Modifier.size(16.dp))
+            Icon(Icons.Outlined.Add, uiStr(R.string.ui_add_games), modifier = Modifier.size(24.dp))
         }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun LibrarySearchSheet(
-    query: String,
-    onQueryChanged: (String) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = MaterialTheme.colorScheme.surface,
-        dragHandle = null
-    ) {
-        Column(
-            Modifier.fillMaxWidth().imePadding().padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 30.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(
-                uiStr(R.string.ui_search_games),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold
-            )
-            OutlinedTextField(
-                value = query,
-                onValueChange = onQueryChanged,
-                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
-                placeholder = { Text(uiStr(R.string.ui_search_games)) },
-                leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                trailingIcon = {
-                    if (query.isNotEmpty()) {
-                        IconButton(onClick = { onQueryChanged("") }) {
-                            Icon(Icons.Outlined.Close, uiStr(R.string.ui_clear_search))
-                        }
-                    }
-                },
-                singleLine = true,
-                shape = RoundedCornerShape(14.dp)
-            )
-        }
-    }
-}
-
-@Composable
-private fun LibraryOrientationMenu(activity: MainActivity?) {
-    var expanded by remember { mutableStateOf(false) }
-    var orientationRevision by remember { mutableStateOf(0) }
-    val orientationState = remember(activity, orientationRevision) {
-        Triple(
-            activity?.isOrientationLocked ?: false,
-            activity?.isVerticalModeEnabled ?: false,
-            activity?.isHorizontalModeEnabled ?: false
-        )
-    }
-
-    Box {
-        Surface(
-            onClick = { expanded = true },
-            modifier = Modifier.size(56.dp),
-            shape = RoundedCornerShape(18.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            shadowElevation = 8.dp
-        ) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Icon(
-                    painterResource(R.drawable.ic_orientation),
-                    uiStr(R.string.ui_screen_orientation),
-                    Modifier.size(24.dp),
-                    tint = MaterialTheme.colorScheme.onSurface
-                )
-            }
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            OrientationToggleMenuItem(uiStr(R.string.ui_lock_screen_orientation), orientationState.first) {
-                activity?.toggleOrientationLock()
-                orientationRevision++
-            }
-            OrientationToggleMenuItem(uiStr(R.string.ui_vertical_mode), orientationState.second) {
-                activity?.toggleVerticalMode()
-                orientationRevision++
-            }
-            OrientationToggleMenuItem(uiStr(R.string.ui_horizontal_mode), orientationState.third) {
-                activity?.toggleHorizontalMode()
-                orientationRevision++
-            }
-        }
-    }
-}
-
-@Composable
-private fun OrientationToggleMenuItem(label: String, checked: Boolean, onClick: () -> Unit) {
-    DropdownMenuItem(
-        text = { Text(label) },
-        trailingIcon = { Switch(checked = checked, onCheckedChange = null) },
-        onClick = onClick
-    )
-}
-
-@Composable
-private fun LibraryAddGamesChoice(label: String, icon: ImageVector, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .35f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    ) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(icon, label, Modifier.size(25.dp))
-            Spacer(Modifier.width(16.dp))
-            Text(label, style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.weight(1f))
-            Icon(Icons.Outlined.ChevronRight, null, Modifier.size(22.dp))
-        }
-    }
-}
-
-@Composable
-private fun LibraryStoreLabel(item: LibraryItem, onArtwork: Boolean) {
-    val gog = item.shortcutPath.startsWith("gog://")
-    val steam = item.shortcutPath.startsWith("steam://")
-    val extra = com.winlator.cmod.stores.LudashiStore.fromPath(item.shortcutPath)
-    val color = if (onArtwork) Color.White.copy(.75f) else MaterialTheme.colorScheme.onSurfaceVariant
-    if (!gog && !steam && extra == null) { Text(item.containerName, color = color, maxLines = 1); return }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Surface(shape = RoundedCornerShape(16.dp), color = if (gog) Color(0xFF654080).copy(.75f) else MaterialTheme.colorScheme.surfaceVariant) {
-            Row(Modifier.padding(horizontal = 8.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Icon(painterResource(if (gog) R.drawable.ic_gog else extra?.icon ?: R.drawable.ic_steam), null, Modifier.size(16.dp), tint = if (gog || extra != null) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(if (gog) "GOG" else extra?.title ?: "Steam", style = MaterialTheme.typography.labelSmall)
-            }
-        }
-        Text("· " + uiStr(if (item.containerName.endsWith("· Installed")) R.string.gog_installed else R.string.gog_not_installed), color = color, style = MaterialTheme.typography.bodySmall, maxLines = 1)
     }
 }
 
@@ -453,10 +358,18 @@ private fun libraryFilterLabel(filter: LibraryFilter): String = when (filter) {
 private fun LibraryFilterChip(label: String, selected: Boolean, click: () -> Unit) {
     Surface(
         onClick = click,
-        shape = RoundedCornerShape(10.dp),
-        color = if (selected) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    ) { Text(label, Modifier.padding(horizontal = 15.dp, vertical = 8.dp), style = MaterialTheme.typography.labelLarge) }
+        shape = RoundedCornerShape(50),
+        color = if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+        contentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+        border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Text(
+            label,
+            Modifier.padding(horizontal = 15.dp, vertical = 8.dp),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+        )
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -464,11 +377,11 @@ private fun LibraryFilterChip(label: String, selected: Boolean, click: () -> Uni
 internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
     RequestArtworkCompat(item, cb)
     Surface(
-        modifier = Modifier.fillMaxWidth().height(92.dp).combinedClickable(
+        modifier = Modifier.fillMaxWidth().height(112.dp).combinedClickable(
             onClick = { cb.onOpen(item.shortcutPath) },
             onLongClick = { cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SETTINGS) }
         ),
-        shape = RoundedCornerShape(15.dp),
+        shape = RoundedCornerShape(28.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
@@ -476,29 +389,41 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
             ArtworkCompat(
                 userArtworkPath(item) ?: item.bannerPath ?: item.coverPath ?: item.iconPath,
                 item.fallbackIcon,
-                Modifier.fillMaxSize().alpha(.52f)
+                Modifier.fillMaxSize().blur(28.dp).alpha(.84f)
             )
             Box(
                 Modifier.fillMaxSize().background(
                     Brush.horizontalGradient(
                         listOf(
-                            MaterialTheme.colorScheme.surface.copy(.38f),
-                            MaterialTheme.colorScheme.surface.copy(.82f),
+                            MaterialTheme.colorScheme.surface.copy(.68f),
+                            MaterialTheme.colorScheme.surface.copy(.86f),
                             MaterialTheme.colorScheme.surface.copy(.96f)
                         )
                     )
                 )
             )
-            Row(Modifier.fillMaxSize().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxSize().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 ArtworkCompat(
                     userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath,
                     item.fallbackIcon,
-                    Modifier.size(68.dp).clip(RoundedCornerShape(11.dp))
+                    Modifier.size(84.dp).clip(RoundedCornerShape(16.dp))
                 )
-                Spacer(Modifier.width(13.dp))
+                Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(item.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    LibraryStoreLabel(item, false)
+                    Text(
+                        item.name,
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp),
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        libraryEnvironmentLabel(item).ifBlank { item.containerName },
+                        style = MaterialTheme.typography.bodyLarge.copy(fontSize = 19.sp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
                 PlayCompat(item, cb, false)
                 MenuButtonCompat(item, cb, false)
@@ -564,11 +489,19 @@ private fun ArtworkCompat(path: String?, fallback: Bitmap?, modifier: Modifier) 
 private fun PlayCompat(item: LibraryItem, cb: LibraryCallbacks, overlay: Boolean) {
     Surface(
         onClick = { cb.onRun(item.shortcutPath) },
-        modifier = Modifier.size(42.dp),
+        modifier = Modifier.size(if (overlay) 42.dp else 52.dp),
         shape = CircleShape,
-        color = if (overlay) Color.Black.copy(.72f) else MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = if (overlay) Color.White else MaterialTheme.colorScheme.onSurface
-    ) { Box(contentAlignment = Alignment.Center) { Icon(Icons.Outlined.PlayArrow, uiStr(R.string.play)) } }
+        color = if (overlay) Color.Black.copy(.72f) else MaterialTheme.colorScheme.primary,
+        contentColor = if (overlay) Color.White else MaterialTheme.colorScheme.onPrimary
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                Icons.Outlined.PlayArrow,
+                uiStr(R.string.play),
+                modifier = Modifier.size(if (overlay) 24.dp else 28.dp)
+            )
+        }
+    }
 }
 
 @Composable
@@ -617,7 +550,7 @@ internal fun LibraryItemMenuCompat(item: LibraryItem, cb: LibraryCallbacks, clos
             androidx.compose.material3.HorizontalDivider(
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .65f)
             )
-            val favoriteLabel = if (item.favorite) "Unfavorite" else "Favorite"
+            val favoriteLabel = uiStr(if (item.favorite) R.string.ui_unfavorite else R.string.ui_favorite)
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -631,11 +564,11 @@ internal fun LibraryItemMenuCompat(item: LibraryItem, cb: LibraryCallbacks, clos
                     close()
                     cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_FAVORITE)
                 }
-                LibraryActionTileCompat(Icons.Outlined.Settings, "Configure", Modifier.weight(1f), horizontal = landscape) {
+                LibraryActionTileCompat(Icons.Outlined.Settings, uiStr(R.string.configure), Modifier.weight(1f), horizontal = landscape) {
                     close()
                     cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SETTINGS)
                 }
-                LibraryActionTileCompat(Icons.Outlined.Photo, "Artwork", Modifier.weight(1f), horizontal = landscape) {
+                LibraryActionTileCompat(Icons.Outlined.Photo, uiStr(R.string.ui_artwork), Modifier.weight(1f), horizontal = landscape) {
                     close()
                     cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_ICON)
                 }
@@ -644,22 +577,22 @@ internal fun LibraryItemMenuCompat(item: LibraryItem, cb: LibraryCallbacks, clos
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                LibraryActionTileCompat(Icons.Outlined.Home, "Home screen", Modifier.weight(1f), horizontal = landscape) {
+                LibraryActionTileCompat(Icons.Outlined.Home, uiStr(R.string.ui_home_screen), Modifier.weight(1f), horizontal = landscape) {
                     close()
                     cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_HOME)
                 }
-                LibraryActionTileCompat(Icons.Outlined.ContentCopy, "Clone", Modifier.weight(1f), horizontal = landscape) {
+                LibraryActionTileCompat(Icons.Outlined.ContentCopy, uiStr(R.string.ui_clone), Modifier.weight(1f), horizontal = landscape) {
                     close()
                     cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_CLONE)
                 }
-                LibraryActionTileCompat(Icons.Outlined.FileUpload, "Export", Modifier.weight(1f), horizontal = landscape) {
+                LibraryActionTileCompat(Icons.Outlined.FileUpload, uiStr(R.string.export), Modifier.weight(1f), horizontal = landscape) {
                     close()
                     cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_EXPORT)
                 }
             }
             LibraryActionTileCompat(
                 Icons.Outlined.DeleteOutline,
-                "Remove from library",
+                uiStr(R.string.ui_remove_from_library),
                 Modifier.fillMaxWidth().padding(top = 8.dp),
                 destructive = true,
                 horizontal = landscape

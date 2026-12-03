@@ -273,19 +273,6 @@ public class ShortcutsFragment extends Fragment {
             if (libraryController != null) libraryController.showAddGamesChooser();
             return true;
         }
-        MainActivity activity = (MainActivity) requireActivity();
-        if (item.getItemId() == MENU_LOCK_ORIENTATION) {
-            activity.toggleOrientationLock();
-            return true;
-        }
-        if (item.getItemId() == MENU_VERTICAL_MODE) {
-            activity.toggleVerticalMode();
-            return true;
-        }
-        if (item.getItemId() == MENU_HORIZONTAL_MODE) {
-            activity.toggleHorizontalMode();
-            return true;
-        }
         return super.onOptionsItemSelected(item);
     }
 

@@ -193,7 +193,7 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
             val tint = ColorStateList(selectedStates, navColors)
             val bottomNavTint = ColorStateList(
                 selectedStates,
-                intArrayOf(colors.onSurface.toArgb(), colors.onSurfaceVariant.toArgb())
+                intArrayOf(colors.onSecondaryContainer.toArgb(), colors.onSurfaceVariant.toArgb())
             )
 
             host.findViewById<WinZBottomNavigationView>(R.id.BottomNavigation)?.let { bottom ->
@@ -201,6 +201,10 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
                 bottom.setItemIconTintList(bottomNavTint)
                 bottom.setItemTextColor(bottomNavTint)
                 bottom.setItemRippleColor(ColorStateList.valueOf(colors.onSurface.copy(alpha = 0.14f).toArgb()))
+                bottom.setNavigationPalette(
+                    colors.outline.toArgb(),
+                    colors.secondaryContainer.toArgb()
+                )
             }
 
             host.findViewById<NavigationView>(R.id.NavigationView)?.let { drawer ->
