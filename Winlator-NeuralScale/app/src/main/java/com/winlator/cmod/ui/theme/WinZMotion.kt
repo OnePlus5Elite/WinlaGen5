@@ -4,10 +4,6 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 
 // The app's motion tokens — the counterpart of WinZShapes for time. Animations take their
 // duration from here instead of an ad-hoc tween(N) (there used to be eleven different durations
@@ -40,12 +36,8 @@ object WinZMotion {
     fun <T> standard(durationMillis: Int = DurationM, delayMillis: Int = 0): FiniteAnimationSpec<T> =
         spec(durationMillis, delayMillis)
 
-    // The shared dialog pop (ThemedAlertHost, About, presets, services, saves, controls editor):
-    // scrim fades, the card fades and grows from 90%. Same values every dialog already used.
-    fun dialogScrimEnter(): EnterTransition = fadeIn(standard(DurationScrim))
-    fun dialogScrimExit(): ExitTransition = fadeOut(exit(DurationS))
-    fun dialogCardEnter(initialScale: Float = 0.9f): EnterTransition =
-        fadeIn(enter(DurationM)) + scaleIn(enter(DurationM), initialScale = initialScale)
-    fun dialogCardExit(targetScale: Float = 0.9f): ExitTransition =
-        fadeOut(exit(DurationS)) + scaleOut(exit(DurationS), targetScale = targetScale)
+    fun dialogScrimEnter(): EnterTransition = EnterTransition.None
+    fun dialogScrimExit(): ExitTransition = ExitTransition.None
+    fun dialogCardEnter(): EnterTransition = EnterTransition.None
+    fun dialogCardExit(): ExitTransition = ExitTransition.None
 }

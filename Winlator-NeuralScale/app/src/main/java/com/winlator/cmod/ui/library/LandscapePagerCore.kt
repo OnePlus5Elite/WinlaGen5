@@ -51,6 +51,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.drawerlayout.widget.DrawerLayout
@@ -70,7 +71,8 @@ internal fun LandscapePagerCore(
     callbacks: LibraryCallbacks,
     header: @Composable () -> Unit,
     footerActions: @Composable (LibraryItem) -> Unit,
-    bottomActions: @Composable () -> Unit
+    bottomActions: @Composable () -> Unit,
+    sideNavigationInset: Dp = 0.dp
 ) {
     val selected = items.firstOrNull { it.shortcutPath == selectedShortcutPath.value } ?: items.first()
     val environmentLabel = libraryEnvironmentLabel(selected)
@@ -118,7 +120,14 @@ internal fun LandscapePagerCore(
                 )
             )
         )
-        Column(Modifier.fillMaxSize().padding(start = 26.dp, top = 12.dp, end = 22.dp, bottom = 14.dp)) {
+        Column(
+            Modifier.fillMaxSize().padding(
+                start = 26.dp,
+                top = 12.dp,
+                end = 22.dp + sideNavigationInset,
+                bottom = 14.dp
+            )
+        ) {
             header()
             Spacer(Modifier.height(9.dp))
             Row(
@@ -169,7 +178,7 @@ internal fun LandscapePagerCore(
                         fontSize = 42.sp,
                         lineHeight = 46.sp,
                         fontWeight = FontWeight.Bold,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Spacer(Modifier.height(4.dp))

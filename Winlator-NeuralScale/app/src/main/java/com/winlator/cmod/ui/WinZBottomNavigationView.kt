@@ -62,6 +62,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     private var bottomInset = 0
     private var topInset = 0
     private var rightInset = 0
+    private var contentUnderSideBar = false
 
     private val sideWidthPref: Int get() = prefs().getInt("side_nav_width_dp", 92)
     private val sideHeightPref: Int get() = prefs().getInt("side_nav_height_dp", 0)
@@ -383,7 +384,7 @@ class WinZBottomNavigationView @JvmOverloads constructor(
             setStroke(dp(if (sideLayout) 1 else 2), stroke)
         }
         clipToOutline = true
-        elevation = dp(if (sideLayout) 10 else 12).toFloat()
+        elevation = dp(if (sideLayout) 0 else 12).toFloat()
         updateGlassBackdrop(base)
     }
 
@@ -448,11 +449,20 @@ class WinZBottomNavigationView @JvmOverloads constructor(
     private fun isLightSurface(color: Int): Boolean =
         ColorUtils.calculateLuminance(color) > 0.5
 
+    fun setContentUnderSideBar(enabled: Boolean) {
+        if (contentUnderSideBar == enabled) return
+        contentUnderSideBar = enabled
+        updateContentInset()
+    }
+
+    fun sideNavigationInsetPx(): Int =
+        if (sideLayout) effectiveSideWidth() + sideEndMargin + rightInset else 0
+
     private fun updateContentInset() {
         val activity = context.findMainActivity() ?: return
         val content = activity.findViewById<View>(R.id.FLFragmentContainer) ?: return
         val params = content.layoutParams as? ViewGroup.MarginLayoutParams ?: return
-        val targetEnd = if (sideLayout && visibility == View.VISIBLE) {
+        val targetEnd = if (!contentUnderSideBar && sideLayout && visibility == View.VISIBLE) {
             effectiveSideWidth() + sideEndMargin + rightInset
         } else {
             0

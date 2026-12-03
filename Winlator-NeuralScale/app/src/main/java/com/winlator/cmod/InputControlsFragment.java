@@ -349,7 +349,6 @@ public class InputControlsFragment extends Fragment {
         Intent intent = new Intent(requireContext(), ControlsEditorActivity.class);
         intent.putExtra("profile_id", currentProfile.id);
         startActivity(intent);
-        requireActivity().overridePendingTransition(R.anim.winz_screen_enter, R.anim.winz_screen_exit);
     }
 
     private void openController(int index) {
@@ -364,7 +363,6 @@ public class InputControlsFragment extends Fragment {
         intent.putExtra("profile_id", currentProfile.id);
         intent.putExtra("controller_id", controller.getId());
         startActivity(intent);
-        requireActivity().overridePendingTransition(R.anim.winz_screen_enter, R.anim.winz_screen_exit);
     }
 
     private void removeController(int index) {
