@@ -1959,6 +1959,105 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (modernSidebar != null) modernSidebar.onRuntimeStatusChanged();
     }
 
+    public boolean isOptiScalerEnabled() {
+        return shortcut != null ? shortcut.isOptiScalerEnabled() : container != null && container.isOptiScalerEnabled();
+    }
+
+    public String getOptiScalerLoader() {
+        return shortcut != null ? shortcut.getOptiScalerLoader() : container != null ? container.getOptiScalerLoader() : com.winlator.cmod.core.OptiScalerManager.DLL_DXGI;
+    }
+
+    public String getOptiScalerUpscaler() {
+        return shortcut != null ? shortcut.getOptiScalerUpscaler() : container != null ? container.getOptiScalerUpscaler() : com.winlator.cmod.core.OptiScalerManager.UPSCALER_AUTO;
+    }
+
+    public boolean isOptiScalerFrameGen() {
+        return shortcut != null ? shortcut.isOptiScalerFrameGen() : container != null && container.isOptiScalerFrameGen();
+    }
+
+    public String getOptiScalerQuality() {
+        return shortcut != null ? shortcut.getOptiScalerQuality() : container != null ? container.getOptiScalerQuality() : com.winlator.cmod.core.OptiScalerManager.QUALITY_QUALITY;
+    }
+
+    public boolean isOptiScalerStaged() {
+        java.io.File gameDir = com.winlator.cmod.core.OptiScalerManager.resolveGameDir(container, shortcut);
+        return com.winlator.cmod.core.OptiScalerManager.isStaged(gameDir);
+    }
+
+    public com.winlator.cmod.core.OptiScalerCompatibility.Entry getOptiScalerDetectedGame() {
+        String path = shortcut != null ? shortcut.path : null;
+        if (path == null || path.trim().isEmpty()) {
+            com.winlator.cmod.xenvironment.components.GuestProgramLauncherComponent lc = environment != null
+                    ? environment.getComponent(com.winlator.cmod.xenvironment.components.GuestProgramLauncherComponent.class) : null;
+            path = lc != null ? lc.getGuestExecutable() : null;
+        }
+        if (path == null || path.trim().isEmpty()) return null;
+        return com.winlator.cmod.core.OptiScalerCompatibility.findForPath(this, path);
+    }
+
+    private void saveOptiScalerSetting(String key, String value) {
+        if (shortcut != null) {
+            shortcut.putExtra(key, value);
+            shortcut.saveData();
+        } else if (container != null) {
+            container.putExtra(key, value);
+            container.saveData();
+        }
+    }
+
+    private void applyOptiScalerLivePatch() {
+        java.io.File gameDir = com.winlator.cmod.core.OptiScalerManager.resolveGameDir(container, shortcut);
+        if (gameDir == null) return;
+        java.io.File ini = new java.io.File(gameDir, "OptiScaler.ini");
+        if (!ini.isFile()) return;
+        try {
+            com.winlator.cmod.core.OptiScalerManager.patchIni(ini, isOptiScalerFrameGen(), getOptiScalerUpscaler(), getOptiScalerQuality());
+        } catch (Exception ignored) {}
+    }
+
+    public void setOptiScalerEnabled(boolean enabled) {
+        saveOptiScalerSetting("optiScalerEnabled", enabled ? "1" : "0");
+        if (enabled) {
+            com.winlator.cmod.core.OptiScalerManager.InstallResult r = com.winlator.cmod.core.OptiScalerManager.installToGameFolder(
+                    this, imageFs != null ? imageFs : ImageFs.find(this), container, shortcut,
+                    getOptiScalerLoader(), isOptiScalerFrameGen(), getOptiScalerUpscaler(), getOptiScalerQuality());
+            if (!r.success) android.widget.Toast.makeText(this, r.message, android.widget.Toast.LENGTH_SHORT).show();
+        } else {
+            com.winlator.cmod.core.OptiScalerManager.removeFromGameFolder(container, shortcut);
+        }
+        if (modernSidebar != null) modernSidebar.onRuntimeStatusChanged();
+    }
+
+    public void setOptiScalerLoader(String loader) {
+        String norm = com.winlator.cmod.core.OptiScalerManager.normalizeLoaderDll(loader);
+        saveOptiScalerSetting("optiScalerLoader", norm);
+        if (isOptiScalerEnabled()) {
+            com.winlator.cmod.core.OptiScalerManager.InstallResult r = com.winlator.cmod.core.OptiScalerManager.installToGameFolder(
+                    this, imageFs != null ? imageFs : ImageFs.find(this), container, shortcut,
+                    norm, isOptiScalerFrameGen(), getOptiScalerUpscaler(), getOptiScalerQuality());
+            if (!r.success) android.widget.Toast.makeText(this, r.message, android.widget.Toast.LENGTH_SHORT).show();
+        }
+        if (modernSidebar != null) modernSidebar.onRuntimeStatusChanged();
+    }
+
+    public void setOptiScalerUpscaler(String upscaler) {
+        saveOptiScalerSetting("optiScalerUpscaler", com.winlator.cmod.core.OptiScalerManager.normalizeUpscaler(upscaler));
+        applyOptiScalerLivePatch();
+        if (modernSidebar != null) modernSidebar.onRuntimeStatusChanged();
+    }
+
+    public void setOptiScalerFrameGen(boolean enabled) {
+        saveOptiScalerSetting("optiScalerFrameGen", enabled ? "1" : "0");
+        applyOptiScalerLivePatch();
+        if (modernSidebar != null) modernSidebar.onRuntimeStatusChanged();
+    }
+
+    public void setOptiScalerQuality(String quality) {
+        saveOptiScalerSetting("optiScalerQuality", com.winlator.cmod.core.OptiScalerManager.normalizeQuality(quality));
+        applyOptiScalerLivePatch();
+        if (modernSidebar != null) modernSidebar.onRuntimeStatusChanged();
+    }
+
     public String[][] getSidebarRuntimeStatusRows() {
         boolean displayX = xServer != null && xServer.isDisplayX();
         String renderer = getActiveRendererName();

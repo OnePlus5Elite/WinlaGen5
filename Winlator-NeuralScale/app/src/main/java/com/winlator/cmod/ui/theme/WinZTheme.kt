@@ -64,7 +64,7 @@ fun WinlatorTheme(content: @Composable () -> Unit) {
     val colors = animatedScheme(targetColors)
     ConfigureComposeHostFocus()
     HideSystemBars(theme, colors)
-    ApplyLegacyChrome(targetColors)
+    ApplyLegacyChrome(targetColors, theme)
     MaterialTheme(colorScheme = colors, typography = WinlatorTypography, shapes = WinlatorShapes) {
         Surface(
             color = MaterialTheme.colorScheme.background,
@@ -158,9 +158,9 @@ private fun HideSystemBars(theme: AppTheme, colors: ColorScheme) {
 }
 
 @Composable
-private fun ApplyLegacyChrome(colors: ColorScheme) {
+private fun ApplyLegacyChrome(colors: ColorScheme, theme: AppTheme) {
     val activity = LocalContext.current.findActivity()
-    DisposableEffect(activity, colors) {
+    DisposableEffect(activity, theme, colors) {
         activity?.let { host ->
             val background = colors.background.toArgb()
             val surface = colors.surface.toArgb()
@@ -191,9 +191,13 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
             )
             val navColors = intArrayOf(colors.primary.toArgb(), colors.onSurfaceVariant.toArgb())
             val tint = ColorStateList(selectedStates, navColors)
+            val selectedNavColor = if (theme.mode == ThemeMode.LIGHT) Color.Black else Color.White
             val bottomNavTint = ColorStateList(
                 selectedStates,
-                intArrayOf(colors.onSurface.toArgb(), colors.onSurfaceVariant.toArgb())
+                intArrayOf(
+                    selectedNavColor.toArgb(),
+                    selectedNavColor.copy(alpha = 0.56f).toArgb()
+                )
             )
 
             host.findViewById<WinZBottomNavigationView>(R.id.BottomNavigation)?.let { bottom ->
@@ -201,6 +205,7 @@ private fun ApplyLegacyChrome(colors: ColorScheme) {
                 bottom.setItemIconTintList(bottomNavTint)
                 bottom.setItemTextColor(bottomNavTint)
                 bottom.setItemRippleColor(ColorStateList.valueOf(colors.onSurface.copy(alpha = 0.14f).toArgb()))
+                bottom.setNavigationPalette(colors.outline.toArgb())
             }
 
             host.findViewById<NavigationView>(R.id.NavigationView)?.let { drawer ->

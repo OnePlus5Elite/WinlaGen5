@@ -312,4 +312,12 @@
   <string name="ui_preset_shortcut_imported">"Shortcut imported"</string>
   <string name="ui_displayx_backend">"Backend DisplayX"</string>
   <string name="ui_dynamic_range">"Dynamic range"</string>
+  <string name="ui_nav_panel">"Navigation panel"</string>
+  <string name="ui_nav_panel_landscape_only">"Landscape mode only"</string>
+  <string name="ui_nav_panel_scale">"Scale"</string>
+  <string name="ui_nav_panel_width">"Width"</string>
+  <string name="ui_nav_panel_height">"Height"</string>
+  <string name="ui_nav_panel_landscape_warning">"Applies only in landscape mode."</string>
+  <string name="ui_nav_panel_portrait_warning">"Portrait mode is active: these settings do not affect the bottom panel. Changes will be visible after rotating to landscape."</string>
+  <string name="ui_reset">"Reset"</string>
 </resources>

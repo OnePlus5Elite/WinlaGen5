@@ -1,4 +1,11 @@
-<resources><style name="WinZDialogAnimation">
-<item name="android:windowEnterAnimation">@anim/winz_screen_enter</item>
-<item name="android:windowExitAnimation">@anim/winz_screen_exit</item>
-</style></resources>
+<resources>
+    <style name="WinZWindowAnimation">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@null</item>
+    </style>
+    <style name="WinZDialogAnimation" parent="@style/WinZWindowAnimation" />
+</resources>

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -52,29 +51,13 @@ fun WinlatorThemeChoices(
     modifier: Modifier = Modifier
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        ThemeMode.entries.forEach { mode ->
+        listOf(ThemeMode.AMOLED, ThemeMode.LIGHT).forEach { mode ->
             ThemeChoiceRow(
                 title = stringResource(mode.labelRes),
                 description = stringResource(mode.descriptionRes),
                 selected = selected.mode == mode,
                 preview = winlatorColorScheme(selected.copy(mode = mode)),
                 onClick = { onSelected(selected.copy(mode = mode)) }
-            )
-        }
-        Spacer(Modifier.height(6.dp))
-        Text(
-            uiStr(R.string.ui_theme_color),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold
-        )
-        AccentPreset.entries.forEach { accent ->
-            val candidate = selected.copy(accent = accent, customArgb = null)
-            ThemeChoiceRow(
-                title = stringResource(accent.labelRes),
-                description = stringResource(accent.descriptionRes),
-                selected = selected.accent == accent,
-                preview = winlatorColorScheme(candidate),
-                onClick = { onSelected(candidate) }
             )
         }
     }
@@ -157,9 +140,7 @@ private fun ThemePreview(colors: ColorScheme) {
 fun WinlatorThemePreferenceCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val current = WinlatorThemeManager.currentTheme()
-    val accent = current.accent
-    val accentLabel = if (accent != null) stringResource(accent.labelRes) else stringResource(R.string.ui_accent_custom)
-    val summary = stringResource(current.mode.labelRes) + " \u00B7 " + accentLabel
+    val summary = stringResource(current.mode.labelRes)
     var expanded by remember { mutableStateOf(false) }
 
     Surface(

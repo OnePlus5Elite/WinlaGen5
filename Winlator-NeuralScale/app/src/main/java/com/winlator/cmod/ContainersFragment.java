@@ -119,7 +119,6 @@ public class ContainersFragment extends Fragment {
 
     private void openEditor(Fragment editor) {
         getParentFragmentManager().beginTransaction()
-                        .setCustomAnimations(R.anim.winz_screen_enter, R.anim.winz_screen_exit, R.anim.winz_screen_enter, R.anim.winz_screen_exit)
                 .replace(R.id.FLFragmentContainer, editor)
                 .addToBackStack(null)
                 .commit();

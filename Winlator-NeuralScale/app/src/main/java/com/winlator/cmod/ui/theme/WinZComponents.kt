@@ -1,13 +1,10 @@
 package com.winlator.cmod.ui.theme
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
@@ -42,11 +39,7 @@ val DialogScrimColor = Color.Black.copy(alpha = 0.5f)
     Dialog(onDismissRequest) { ThemedDialogSurface(modifier, content) }
 }
 @Composable fun ThemedDialogSurface(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    var entered by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { entered = true }
-    val alpha by animateFloatAsState(if (entered) 1f else 0f, WinZMotion.enter(160), label = "dialogAlpha")
-    val scale by animateFloatAsState(if (entered) 1f else .96f, WinZMotion.enter(160), label = "dialogScale")
-    Surface(modifier.widthIn(max = if (isCompactDialogHeight()) 560.dp else 420.dp).graphicsLayer { this.alpha = alpha; scaleX = scale; scaleY = scale },
+    Surface(modifier.widthIn(max = if (isCompactDialogHeight()) 560.dp else 420.dp),
         shape = WinZShapes.Large, color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, hairlineColor())) {
         Column(Modifier.padding(20.dp), content = content)

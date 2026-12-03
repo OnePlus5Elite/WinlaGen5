@@ -511,6 +511,7 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
 
         configureDisplayXEnvironment(execEnvVars, container, shortcut);
         com.winlator.cmod.core.Fsr4NpuManager.prepareAndApply(context, imageFs, container, shortcut, execEnvVars);
+        applyOptiScaler(context, imageFs, container, shortcut, execEnvVars);
 
         String emulator = container.getEmulator();
         if (shortcut != null)
@@ -548,6 +549,50 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
             if (terminationCallback != null)
                 terminationCallback.call(status);
         });
+    }
+
+    private void applyOptiScaler(Context context, ImageFs imageFs, Container container, Shortcut shortcut, EnvVars envVars) {
+        if (container == null) return;
+        boolean fsr4Active = !com.winlator.cmod.core.Fsr4NpuManager.MODE_OFF.equals(
+                com.winlator.cmod.core.Fsr4NpuManager.resolveMode(container, shortcut));
+        boolean enabled = shortcut != null ? shortcut.isOptiScalerEnabled() : container.isOptiScalerEnabled();
+        String loader = shortcut != null ? shortcut.getOptiScalerLoader() : container.getOptiScalerLoader();
+        String upscaler = shortcut != null ? shortcut.getOptiScalerUpscaler() : container.getOptiScalerUpscaler();
+        boolean frameGen = shortcut != null ? shortcut.isOptiScalerFrameGen() : container.isOptiScalerFrameGen();
+        String quality = shortcut != null ? shortcut.getOptiScalerQuality() : container.getOptiScalerQuality();
+
+        java.io.File gameDir = com.winlator.cmod.core.OptiScalerManager.resolveGameDir(container, shortcut);
+        if (fsr4Active) {
+            if (gameDir != null && com.winlator.cmod.core.OptiScalerManager.isStaged(gameDir)) {
+                com.winlator.cmod.core.OptiScalerManager.removeFromGameFolder(container, shortcut);
+            }
+            return;
+        }
+        if (!enabled) {
+            if (gameDir != null && com.winlator.cmod.core.OptiScalerManager.isStaged(gameDir)) {
+                com.winlator.cmod.core.OptiScalerManager.removeFromGameFolder(container, shortcut);
+            }
+            return;
+        }
+
+        com.winlator.cmod.core.OptiScalerManager.InstallResult result =
+                com.winlator.cmod.core.OptiScalerManager.installToGameFolder(context, imageFs, container, shortcut, loader, frameGen, upscaler, quality);
+        if (!result.success) {
+            Log.w("GuestProgramLauncherComponent", "OptiScaler install skipped: " + result.message);
+            if (context instanceof android.app.Activity) {
+                android.app.Activity a = (android.app.Activity) context;
+                a.runOnUiThread(() -> android.widget.Toast.makeText(a, result.message, android.widget.Toast.LENGTH_LONG).show());
+            }
+            return;
+        }
+        if (result.gameDir != null) {
+            try {
+                com.winlator.cmod.core.OptiScalerManager.patchIni(new java.io.File(result.gameDir, "OptiScaler.ini"), frameGen, upscaler, quality);
+            } catch (Exception e) {
+                Log.w("GuestProgramLauncherComponent", "OptiScaler ini patch failed: " + e.getMessage());
+            }
+        }
+        com.winlator.cmod.core.OptiScalerManager.buildEnv(envVars, loader, true);
     }
 
     static void configureDisplayXEnvironment(EnvVars execEnvVars, Container container, Shortcut shortcut) {

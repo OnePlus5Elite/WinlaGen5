@@ -178,10 +178,5 @@ public class ControlsEditorActivity extends AppCompatActivity {
         }
     }
 
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        overridePendingTransition(R.anim.winz_screen_enter, R.anim.winz_screen_exit);
-    }
 }
 

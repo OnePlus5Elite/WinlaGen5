@@ -7,11 +7,9 @@ import androidx.compose.runtime.MutableState
 internal fun LibraryRootWithoutEmptyDescription(
     items: List<LibraryItem>,
     grid: Boolean,
-    query: String,
     selectedShortcutPath: MutableState<String?>,
     callbacks: LibraryCallbacks,
-    showAddGames: MutableState<Boolean>,
-    onSearchQueryChanged: (String) -> Unit
+    showAddGames: MutableState<Boolean>
 ) {
-    LibraryRoot(items, grid, query, selectedShortcutPath, callbacks, showAddGames, onSearchQueryChanged)
+    LibraryRoot(items, grid, selectedShortcutPath, callbacks, showAddGames)
 }

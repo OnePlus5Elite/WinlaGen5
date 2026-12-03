@@ -819,4 +819,10 @@
     <string name="app_info_developed_by">Разработано</string>
     <string name="app_info_maintainer">Сопровождающий</string>
     <string name="app_info_forked_from">Основано на</string>
+
+    <string name="optiscaler_supported_games">Поддерживаемые игры</string>
+    <string name="optiscaler_supported_games_hint">Игры, протестированные с OptiScaler</string>
+    <string name="optiscaler_search_games">Поиск игр</string>
+    <string name="optiscaler_no_games_found">Игры не найдены</string>
+    <string name="optiscaler_game_tested">Эта игра протестирована с OptiScaler. Рекомендуемый загрузчик: %1$s</string>
 </resources>

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Cyberpunk 2077",
+    "inputs": ["DLSS", "FSR2", "XeSS"],
+    "notes": "Recommended loader: dxgi.dll"
+  },
+  {
+    "name": "The Witcher 3: Wild Hunt",
+    "inputs": ["DLSS", "FSR2", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Alan Wake Remastered",
+    "inputs": ["DLSS"],
+    "notes": "Recommended loader: dxgi.dll"
+  },
+  {
+    "name": "A Plague Tale: Requiem",
+    "inputs": ["DLSS", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Atomic Heart",
+    "inputs": ["DLSS", "FSR2"],
+    "notes": ""
+  },
+  {
+    "name": "Black Myth: Wukong",
+    "inputs": ["DLSS", "FSR3", "XeSS"],
+    "notes": "Recommended loader: dxgi.dll"
+  },
+  {
+    "name": "Assassin’s Creed Mirage",
+    "inputs": ["DLSS", "FSR2", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Hogwarts Legacy",
+    "inputs": ["DLSS", "FSR2", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "God of War Ragnarok",
+    "inputs": ["DLSS", "FSR3", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "The Last of Us Part II Remastered",
+    "inputs": ["DLSS", "FSR3"],
+    "notes": ""
+  },
+  {
+    "name": "Silent Hill 2 (Remake)",
+    "inputs": ["DLSS", "FSR3"],
+    "notes": ""
+  },
+  {
+    "name": "Lies of P",
+    "inputs": ["DLSS", "FSR2", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Star Wars Jedi: Survivor",
+    "inputs": ["DLSS", "FSR2", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Kingdom Come: Deliverance II",
+    "inputs": ["DLSS", "FSR3", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Clair Obscur: Expedition 33",
+    "inputs": ["DLSS", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "InZOI",
+    "inputs": ["DLSS", "FSR3", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Frostpunk 2",
+    "inputs": ["DLSS", "FSR2", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Forza Horizon 6",
+    "inputs": ["DLSS", "FSR3", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Grand Theft Auto V Enhanced",
+    "inputs": ["DLSS", "FSR3", "XeSS"],
+    "notes": "Recommended loader: dxgi.dll"
+  },
+  {
+    "name": "Red Dead Redemption 2",
+    "inputs": ["DLSS", "FSR2", "XeSS"],
+    "notes": "Recommended loader: dxgi.dll"
+  },
+  {
+    "name": "Monster Hunter Wilds",
+    "inputs": ["DLSS", "FSR3", "XeSS"],
+    "notes": ""
+  },
+  {
+    "name": "Final Fantasy VII Rebirth",
+    "inputs": ["DLSS"],
+    "notes": ""
+  }
+]

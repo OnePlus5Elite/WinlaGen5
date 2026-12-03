@@ -2,6 +2,7 @@
 <resources>
     <!-- Light Theme -->
     <style name="AppTheme" parent="@style/Theme.AppCompat.NoActionBar">
+        <item name="android:windowAnimationStyle">@style/WinZWindowAnimation</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -22,6 +23,7 @@
 
     <!-- Dark Theme -->
     <style name="AppTheme.Dark" parent="@style/Theme.AppCompat.NoActionBar">
+        <item name="android:windowAnimationStyle">@style/WinZWindowAnimation</item>
         <item name="colorAccent">@color/colorAccentDark</item>
         <item name="colorPrimary">@color/colorPrimaryDarkMode</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDarkModeDark</item>
@@ -41,7 +43,9 @@
     </style>
 
     <!-- Big Picture keeps the AppCompat action bar and hides it at runtime -->
-    <style name="AppTheme.BigPicture" parent="@style/Theme.AppCompat" />
+    <style name="AppTheme.BigPicture" parent="@style/Theme.AppCompat">
+        <item name="android:windowAnimationStyle">@style/WinZWindowAnimation</item>
+    </style>
 
     <!-- Light Theme Fullscreen -->
     <style name="AppThemeFullscreen" parent="@style/AppTheme">
@@ -131,6 +135,7 @@
     </style>
 
     <style name="ContentDialog" parent="@android:style/Theme.Dialog">
+        <item name="android:windowAnimationStyle">@style/WinZWindowAnimation</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -420,6 +425,7 @@
     </style>
 
     <style name="SpinnerDialogDark" parent="Theme.AppCompat.Light.Dialog">
+        <item name="android:windowAnimationStyle">@style/WinZWindowAnimation</item>
         <item name="android:background">@color/content_dialog_background_dark</item>
         <item name="android:textColor">@color/white</item>
     </style>

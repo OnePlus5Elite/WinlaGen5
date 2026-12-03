@@ -478,6 +478,42 @@ public class Shortcut {
         putExtra("fsr4NpuEngine", com.winlator.cmod.core.Fsr4NpuManager.normalizeEngine(engine));
     }
 
+    public boolean isOptiScalerEnabled() {
+        String v = getExtra("optiScalerEnabled", null);
+        return v != null ? "1".equals(v) : container.isOptiScalerEnabled();
+    }
+    public void setOptiScalerEnabled(boolean enabled) {
+        putExtra("optiScalerEnabled", enabled ? "1" : "0");
+    }
+    public String getOptiScalerLoader() {
+        String v = getExtra("optiScalerLoader", null);
+        return v != null && !v.isEmpty() ? com.winlator.cmod.core.OptiScalerManager.normalizeLoaderDll(v) : container.getOptiScalerLoader();
+    }
+    public void setOptiScalerLoader(String loader) {
+        putExtra("optiScalerLoader", com.winlator.cmod.core.OptiScalerManager.normalizeLoaderDll(loader));
+    }
+    public String getOptiScalerUpscaler() {
+        String v = getExtra("optiScalerUpscaler", null);
+        return v != null && !v.isEmpty() ? com.winlator.cmod.core.OptiScalerManager.normalizeUpscaler(v) : container.getOptiScalerUpscaler();
+    }
+    public void setOptiScalerUpscaler(String upscaler) {
+        putExtra("optiScalerUpscaler", com.winlator.cmod.core.OptiScalerManager.normalizeUpscaler(upscaler));
+    }
+    public boolean isOptiScalerFrameGen() {
+        String v = getExtra("optiScalerFrameGen", null);
+        return v != null ? "1".equals(v) : container.isOptiScalerFrameGen();
+    }
+    public void setOptiScalerFrameGen(boolean enabled) {
+        putExtra("optiScalerFrameGen", enabled ? "1" : "0");
+    }
+    public String getOptiScalerQuality() {
+        String v = getExtra("optiScalerQuality", null);
+        return v != null && !v.isEmpty() ? com.winlator.cmod.core.OptiScalerManager.normalizeQuality(v) : container.getOptiScalerQuality();
+    }
+    public void setOptiScalerQuality(String quality) {
+        putExtra("optiScalerQuality", com.winlator.cmod.core.OptiScalerManager.normalizeQuality(quality));
+    }
+
     public boolean getRendererSwapRB() {
         String v = getExtra("rendererSwapRB", null);
         return v != null ? v.equals("1") : container.getRendererSwapRB();

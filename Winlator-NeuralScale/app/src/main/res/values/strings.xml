@@ -819,4 +819,10 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="app_info_developed_by">Developed by</string>
     <string name="app_info_maintainer">Maintainer</string>
     <string name="app_info_forked_from">Forked from</string>
+
+    <string name="optiscaler_supported_games">Supported games</string>
+    <string name="optiscaler_supported_games_hint">Games tested with OptiScaler</string>
+    <string name="optiscaler_search_games">Search games</string>
+    <string name="optiscaler_no_games_found">No games found</string>
+    <string name="optiscaler_game_tested">This game was tested with OptiScaler. Recommended loader: %1$s</string>
 </resources>

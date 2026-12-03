@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ui_theme_light">Light</string>
-    <string name="ui_theme_light_desc">Bright surfaces with dark text</string>
+    <string name="ui_theme_light">White</string>
+    <string name="ui_theme_light_desc">Pure white surfaces with dark text</string>
     <string name="ui_theme_dark">Dark</string>
     <string name="ui_theme_dark_desc">Dark surfaces with soft contrast</string>
     <string name="ui_theme_amoled">AMOLED</string>

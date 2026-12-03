@@ -133,6 +133,10 @@
   <string name="ui_experimental_tools_and_diagnostics">"Экспериментальные инструменты и диагностика"</string>
   <string name="ui_extensions">Расширения</string>
   <string name="ui_favorites">Избранное</string>
+  <string name="ui_unfavorite">Убрать из избранного</string>
+  <string name="ui_artwork">Обложка</string>
+  <string name="ui_home_screen">Главный экран</string>
+  <string name="ui_remove_from_library">Удалить из библиотеки</string>
   <string name="ui_features">Функции</string>
   <string name="ui_force_ssbs_cpu_speed_fix">"Включить SSBS"</string>
   <string name="ui_formats">Форматы</string>
@@ -312,4 +316,12 @@
   <string name="ui_preset_shortcut_imported">Ярлык импортирован</string>
   <string name="ui_displayx_backend">Бэкенд DisplayX</string>
   <string name="ui_dynamic_range">Динамический диапазон</string>
+  <string name="ui_nav_panel">Панель навигации</string>
+  <string name="ui_nav_panel_landscape_only">Только для горизонтального режима</string>
+  <string name="ui_nav_panel_scale">Масштаб</string>
+  <string name="ui_nav_panel_width">Ширина</string>
+  <string name="ui_nav_panel_height">Высота</string>
+  <string name="ui_nav_panel_landscape_warning">Применяется только в горизонтальном положении.</string>
+  <string name="ui_nav_panel_portrait_warning">Сейчас вертикальный режим: эти настройки не влияют на нижнюю панель. Изменения будут видны после поворота экрана в горизонтальное положение.</string>
+  <string name="ui_reset">Сбросить</string>
 </resources>

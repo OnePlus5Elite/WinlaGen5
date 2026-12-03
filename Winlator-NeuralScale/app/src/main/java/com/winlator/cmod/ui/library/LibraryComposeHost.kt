@@ -62,7 +62,9 @@ data class LibraryItem @JvmOverloads constructor(
     val lastRunAt: Long,
     val wineVersion: String? = null,
     val renderer: String? = null,
-    val steamAppId: Int? = null
+    val steamAppId: Int? = null,
+    val isSteamShortcut: Boolean = false,
+    val storeLabel: String? = null
 )
 
 @Stable
@@ -79,7 +81,6 @@ class LibraryComposeController internal constructor(
     private val context: Context,
     private val items: MutableState<List<LibraryItem>>,
     private val grid: MutableState<Boolean>,
-    private val query: MutableState<String>,
     private val selectedShortcutPath: MutableState<String?>,
     private val showAddGames: MutableState<Boolean>
 ) {
@@ -105,7 +106,6 @@ class LibraryComposeController internal constructor(
 
     fun showAddGamesChooser() { showAddGames.value = true }
     fun setGridView(value: Boolean) { grid.value = value }
-    fun setSearchQuery(value: String?) { query.value = value?.trim().orEmpty() }
 
     fun setSelectedShortcutPath(value: String?) {
         selectedShortcutPath.value = value
@@ -141,7 +141,6 @@ object LibraryComposeHost {
 
         val items = mutableStateOf<List<LibraryItem>>(emptyList())
         val grid = mutableStateOf(initialGridView)
-        val query = mutableStateOf("")
         val showAddGames = mutableStateOf(false)
         val selectedShortcutPath = mutableStateOf(
             context.getSharedPreferences("library_compose_state", Context.MODE_PRIVATE)
@@ -151,7 +150,6 @@ object LibraryComposeHost {
             context.applicationContext,
             items,
             grid,
-            query,
             selectedShortcutPath,
             showAddGames
         )
@@ -265,7 +263,7 @@ object LibraryComposeHost {
                                 LandscapeDownloadStrip(steam, gog.takeIf { gogEnabled }, itch.takeIf { itchEnabled })
                             }
                             Box(Modifier.weight(1f)) {
-                                LibraryRootWithoutEmptyDescription(merged, grid.value, query.value, selectedShortcutPath, combined, showAddGames, controller::setSearchQuery)
+                                LibraryRootWithoutEmptyDescription(merged, grid.value, selectedShortcutPath, combined, showAddGames)
                             }
                         }
                     }

@@ -95,6 +95,32 @@ public final class Fsr4NpuManager {
         "wl_xess_official.dll",
     };
 
+    private static final String[] OPTISCALER_COMPANION_DLLS = {
+        "OptiScaler.dll",
+        "fakenvapi.dll",
+        "dlssg_to_fsr3_amd_is_better.dll",
+        "amd_fidelityfx_framegeneration_dx12.dll",
+        "amd_fidelityfx_upscaler_dx12.dll",
+        "amd_fidelityfx_dx12.dll",
+        "amd_fidelityfx_vk.dll",
+        "libxess.dll",
+        "libxess_dx11.dll",
+        "libxess_fg.dll",
+        "libxell.dll",
+    };
+
+    private static final String[] OPTISCALER_DATA_FILES = {
+        "OptiScaler.ini",
+        "fakenvapi.ini",
+        "!! README_EXTRACT ALL FILES TO GAME FOLDER !!.txt",
+        "setup_windows.bat",
+        "setup_linux.sh",
+    };
+
+    private static final String[] OPTISCALER_DATA_DIRS = {
+        "D3D12_Optiscaler",
+    };
+
     private static final String[] ALL_BRIDGE_DLLS = {
         "libxess.dll",
         "wl_xess_official.dll",
@@ -109,6 +135,19 @@ public final class Fsr4NpuManager {
         "_nvngx.dll",
         "nvngx_dlss.dll",
         "nvapi64.dll",
+        "dxgi.dll",
+        "OptiScaler.dll",
+        "fakenvapi.dll",
+        "dlssg_to_fsr3_amd_is_better.dll",
+        "amd_fidelityfx_framegeneration_dx12.dll",
+        "libxess_dx11.dll",
+        "libxess_fg.dll",
+        "libxell.dll",
+        "OptiScaler.ini",
+        "fakenvapi.ini",
+        "!! README_EXTRACT ALL FILES TO GAME FOLDER !!.txt",
+        "setup_windows.bat",
+        "setup_linux.sh",
     };
 
     /**
@@ -830,7 +869,8 @@ public final class Fsr4NpuManager {
         String overrides = "libxess=b,n;wl_xess_official=n;ffx_fsr3upscaler_x64=b,n;ffx_fsr2_api_x64=b,n;"
                 + "amd_fidelityfx_vk=b,n;amd_fidelityfx_dx12=b,n;"
                 + "amd_fidelityfx_upscaler_vk=b,n;amd_fidelityfx_upscaler_dx12=b,n;"
-                + "amd_fidelityfx_loader_dx12=b,n;nvngx=b,n;_nvngx=b,n;nvngx_dlss=b,n";
+                + "amd_fidelityfx_loader_dx12=b,n;nvngx=b,n;_nvngx=b,n;nvngx_dlss=b,n"
+                + ";dxgi=n,b;fakenvapi=n,b;dlssg_to_fsr3_amd_is_better=n,b";
         if (wantDlss) {
             overrides += ";nvapi64=n,b";
         }
@@ -974,6 +1014,17 @@ public final class Fsr4NpuManager {
         if (!marker.isFile()) return;
 
         restoreDllList(sys32, ALL_BRIDGE_DLLS);
+        for (String dir : OPTISCALER_DATA_DIRS) {
+            File backup = new File(sys32, dir + ".wl_fsr4_origdir");
+            File dstDir = new File(sys32, dir);
+            if (backup.exists()) {
+                deleteRecursive(dstDir);
+                try { FileUtils.copy(backup, dstDir); } catch (Exception ignored) {}
+                deleteRecursive(backup);
+            } else if (dstDir.exists()) {
+                deleteRecursive(dstDir);
+            }
+        }
         marker.delete();
         Log.i(TAG, "Restored Normal Device Mode in " + sys32.getAbsolutePath());
     }
@@ -1060,6 +1111,51 @@ public final class Fsr4NpuManager {
             if (!dst.isFile() || dst.length() != XESS_OFFICIAL_DLL_SIZE) {
                 copyAssetIfPresent(am, "fsr4_bridge/" + dll, dst, buf);
             }
+        }
+
+        // Stage OptiScaler companion package (real OptiScaler + fakenvapi + FG helpers).
+        // Files are copied only when present in assets to keep builds flexible.
+        for (String dll : OPTISCALER_COMPANION_DLLS) {
+            File dst = new File(sys32, dll);
+            if (firstStage && dst.isFile()) {
+                File backup = new File(sys32, dll + ".wl_fsr4_orig");
+                if (!backup.exists()) {
+                    try { FileUtils.copy(dst, backup); } catch (Exception ignored) {}
+                }
+            }
+            copyAssetIfPresent(am, "fsr4_bridge/" + dll, dst, buf);
+        }
+        for (String name : OPTISCALER_DATA_FILES) {
+            File dst = new File(sys32, name);
+            if (firstStage && dst.isFile()) {
+                File backup = new File(sys32, name + ".wl_fsr4_orig");
+                if (!backup.exists()) {
+                    try { FileUtils.copy(dst, backup); } catch (Exception ignored) {}
+                }
+            }
+            copyAssetIfPresent(am, "fsr4_bridge/" + name, dst, buf);
+        }
+        for (String dir : OPTISCALER_DATA_DIRS) {
+            File dstDir = new File(sys32, dir);
+            if (firstStage && dstDir.exists()) {
+                File backup = new File(sys32, dir + ".wl_fsr4_origdir");
+                if (!backup.exists()) {
+                    try { FileUtils.copy(dstDir, backup); } catch (Exception ignored) {}
+                }
+            }
+            copyAssetIfPresent(am, "fsr4_bridge/" + dir, dstDir, buf);
+        }
+        // OptiScaler injection via dxgi.dll (safe default for Winlator/Wine DXGI games).
+        File opti = new File(sys32, "OptiScaler.dll");
+        File dxgi = new File(sys32, "dxgi.dll");
+        if (opti.isFile()) {
+            if (firstStage && dxgi.isFile()) {
+                File backup = new File(sys32, "dxgi.dll.wl_fsr4_orig");
+                if (!backup.exists()) {
+                    try { FileUtils.copy(dxgi, backup); } catch (Exception ignored) {}
+                }
+            }
+            try { FileUtils.copy(opti, dxgi); } catch (Exception e) { Log.w(TAG, "Failed staging dxgi.dll OptiScaler alias: " + e.getMessage()); }
         }
 
         if (includeNvidiaSpoofDlls) {
@@ -1200,21 +1296,46 @@ public final class Fsr4NpuManager {
 
     private static boolean copyAssetIfPresent(AssetManager am, String assetPath, File dst, byte[] buf) {
         try (InputStream in = am.open(assetPath)) {
-            File parent = dst.getParentFile();
-            if (parent != null && !parent.exists()) parent.mkdirs();
-            File tmp = new File(parent, dst.getName() + ".tmp");
-            try (FileOutputStream out = new FileOutputStream(tmp)) {
-                int n;
-                while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+            return copyStreamToFile(in, dst, buf);
+        } catch (IOException ignored) {
+            // AssetManager.open() fails for directories; copy their contents recursively.
+            return copyAssetDirIfPresent(am, assetPath, dst, buf);
+        }
+    }
+
+    private static boolean copyAssetDirIfPresent(AssetManager am, String assetPath, File dstDir, byte[] buf) {
+        try {
+            String[] children = am.list(assetPath);
+            if (children == null || children.length == 0) return false;
+            if (!dstDir.exists()) dstDir.mkdirs();
+            boolean copied = false;
+            for (String child : children) {
+                String childAsset = assetPath + "/" + child;
+                File childDst = new File(dstDir, child);
+                if (copyAssetIfPresent(am, childAsset, childDst, buf)) copied = true;
             }
-            if (!tmp.renameTo(dst)) {
-                tmp.delete();
-                return false;
-            }
-            return true;
+            return copied;
         } catch (IOException ignored) {
             return false;
         }
+    }
+
+    private static boolean copyStreamToFile(InputStream in, File dst, byte[] buf) {
+        File parent = dst.getParentFile();
+        if (parent != null && !parent.exists()) parent.mkdirs();
+        File tmp = new File(parent, dst.getName() + ".tmp");
+        try (FileOutputStream out = new FileOutputStream(tmp)) {
+            int n;
+            while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+        } catch (IOException e) {
+            tmp.delete();
+            return false;
+        }
+        if (!tmp.renameTo(dst)) {
+            tmp.delete();
+            return false;
+        }
+        return true;
     }
 
     private static boolean copyFileAtomic(File src, File dst, byte[] buf) {

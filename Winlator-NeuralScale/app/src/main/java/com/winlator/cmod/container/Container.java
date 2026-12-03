@@ -236,6 +236,37 @@ public class Container {
         putExtra("fsr4Sharpness", String.valueOf(com.winlator.cmod.core.Fsr4NpuManager.normalizeSharpnessPct(pct)));
     }
 
+    public boolean isOptiScalerEnabled() {
+        return "1".equals(getExtra("optiScalerEnabled", "0"));
+    }
+    public void setOptiScalerEnabled(boolean enabled) {
+        putExtra("optiScalerEnabled", enabled ? "1" : "0");
+    }
+    public String getOptiScalerLoader() {
+        return com.winlator.cmod.core.OptiScalerManager.normalizeLoaderDll(getExtra("optiScalerLoader", com.winlator.cmod.core.OptiScalerManager.DLL_DXGI));
+    }
+    public void setOptiScalerLoader(String loader) {
+        putExtra("optiScalerLoader", com.winlator.cmod.core.OptiScalerManager.normalizeLoaderDll(loader));
+    }
+    public String getOptiScalerUpscaler() {
+        return com.winlator.cmod.core.OptiScalerManager.normalizeUpscaler(getExtra("optiScalerUpscaler", com.winlator.cmod.core.OptiScalerManager.UPSCALER_AUTO));
+    }
+    public void setOptiScalerUpscaler(String upscaler) {
+        putExtra("optiScalerUpscaler", com.winlator.cmod.core.OptiScalerManager.normalizeUpscaler(upscaler));
+    }
+    public boolean isOptiScalerFrameGen() {
+        return "1".equals(getExtra("optiScalerFrameGen", "0"));
+    }
+    public void setOptiScalerFrameGen(boolean enabled) {
+        putExtra("optiScalerFrameGen", enabled ? "1" : "0");
+    }
+    public String getOptiScalerQuality() {
+        return com.winlator.cmod.core.OptiScalerManager.normalizeQuality(getExtra("optiScalerQuality", com.winlator.cmod.core.OptiScalerManager.QUALITY_QUALITY));
+    }
+    public void setOptiScalerQuality(String quality) {
+        putExtra("optiScalerQuality", com.winlator.cmod.core.OptiScalerManager.normalizeQuality(quality));
+    }
+
     public String getDisplayXPresentMode() {
         String value = getExtra("displayXPresentMode", null);
         if (value == null || value.isEmpty())
