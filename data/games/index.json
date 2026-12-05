@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "data_version": "2026-12-05",
+    "source": "optiscaler/OptiScaler.wiki",
+    "source_commit": "68c0813",
+    "source_commit_message": "Added Rayman Legends Retold, now Working 721",
+    "total": 717,
+    "total_raw_wiki_rows": 721,
+    "working_rows_in_wiki": 716,
+    "non_working_rows_in_wiki": 3,
+    "partial_rows_in_wiki": 2,
+    "normalization_notes": "718 parsed -> 717 after merge of duplicate Horizon entry and removal of 1 template artifact; inputs may include fsr4 when present in source",
+    "generated_at": "2026-12-05",
+    "generator": "Hefesto AI agent"
+  },
+  "chunks": [
+    {
+      "file": "data/games/games_part_01.json",
+      "chunk": 1,
+      "count": 200,
+      "first": "007 First Light",
+      "last": "Epic Mickey: Rebrushed"
+    },
+    {
+      "file": "data/games/games_part_02.json",
+      "chunk": 2,
+      "count": 200,
+      "first": "Ereban: Shadow Legacy",
+      "last": "Myst (2021)"
+    },
+    {
+      "file": "data/games/games_part_03.json",
+      "chunk": 3,
+      "count": 200,
+      "first": "Necromunda: Hired Gun",
+      "last": "The Black Ice"
+    },
+    {
+      "file": "data/games/games_part_04.json",
+      "chunk": 4,
+      "count": 117,
+      "first": "The Blood of Dawnwalker",
+      "last": "Zouhri: The Cursed Blood Demo"
+    }
+  ]
+}

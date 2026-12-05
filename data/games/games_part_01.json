@@ -1,0 +1,2780 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "data_version": "2026-12-05",
+    "source": "optiscaler/OptiScaler.wiki",
+    "source_commit": "68c0813",
+    "source_commit_message": "Added Rayman Legends Retold, now Working 721",
+    "total": 717,
+    "total_raw_wiki_rows": 721,
+    "working_rows_in_wiki": 716,
+    "non_working_rows_in_wiki": 3,
+    "partial_rows_in_wiki": 2,
+    "normalization_notes": "718 parsed -> 717 after merge of duplicate Horizon entry and removal of 1 template artifact; inputs may include fsr4 when present in source",
+    "generated_at": "2026-12-05",
+    "generator": "Hefesto AI agent",
+    "chunk": 1,
+    "chunks": 4,
+    "chunk_total": 200
+  },
+  "games": [
+    {
+      "id": "007-first-light",
+      "title": "007 First Light",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4"
+      ],
+      "requires": null,
+      "notes": "FSR3.1 inputs are now supported with PT update, check compat entry for more info",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/007-First-Light"
+    },
+    {
+      "id": "1666-amsterdam",
+      "title": "1666: Amsterdam",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Using FSR4 through XeSS or DLSS inputs requires enabling `Non-Linear Color Space` to avoid black screens and flickering.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "171",
+      "title": "171",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/171"
+    },
+    {
+      "id": "63-days",
+      "title": "63 Days",
+      "status": "works",
+      "inputs": [
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "687-days-on-mars-demo",
+      "title": "687 Days on Mars Demo",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "7-days-to-die",
+      "title": "7 Days To Die",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Make sure **EAC** is disabled.",
+      "anti_cheat": "eac",
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/7-Days-to-Die"
+    },
+    {
+      "id": "771",
+      "title": "771",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Forced balanced Upscaler preset, use Upscale Ratio Override to set a custom internal resolution. DX12 cannot be forced.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "redacted",
+      "title": "[REDACTED]",
+      "status": "works",
+      "inputs": [
+        "xess"
+      ],
+      "requires": null,
+      "notes": "Only FSR4 and XeSS are usable outputs due to the UE XeSS plugin not providing depth.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "a-plague-tale-requiem",
+      "title": "A Plague Tale: Requiem",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/A-Plague-Tale-Requiem"
+    },
+    {
+      "id": "a-quiet-place-the-road-ahead",
+      "title": "A Quiet Place: The Road Ahead",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "dll:winmm"
+      ],
+      "notes": "Use OptiScaler as `winmm.dll`.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "achilles-legends-untold",
+      "title": "Achilles: Legends Untold",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "ad-infinitum",
+      "title": "Ad Infinitum",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Use -dx12 launch option. FSR4 on DX11 requires [UE DX11 note](FSR4-Compatibility-List#fsr4-shimmering-on-ue-dx11).",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "ai-limit",
+      "title": "AI Limit",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/AI-Limit"
+    },
+    {
+      "id": "airborne-empire",
+      "title": "Airborne Empire",
+      "status": "works",
+      "inputs": [
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "airportsim",
+      "title": "AirportSim",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "akimbot",
+      "title": "Akimbot",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Both TAA and DLSS must be enabled in game settings.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "alan-wake-2",
+      "title": "Alan Wake 2",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Alan-Wake-II"
+    },
+    {
+      "id": "alan-wake-remastered",
+      "title": "Alan Wake Remastered",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "alien-agent-x",
+      "title": "Alien Agent X",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Requires [these UE tweaks](Unreal-Engine-Tweaks#enable-dlss--streamline--dlss-g) for DLSSG inputs.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "alien-rogue-incursion-evolved-edition",
+      "title": "Alien: Rogue Incursion Evolved Edition",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Alien-Rogue-Incursion-Evolved-Edition"
+    },
+    {
+      "id": "aliens-fireteam-elite",
+      "title": "Aliens: Fireteam Elite",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/f40f5b22-2bfc-4812-b8d1-eb10768a4ef1)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Luma-Unreal-Engine-Luma-UE"
+    },
+    {
+      "id": "aliens-fireteam-elite-2",
+      "title": "Aliens: Fireteam Elite 2",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "alone-in-the-dark-2024",
+      "title": "Alone in the Dark (2024)",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Launch executable with -dx12 [launch option](https://github.com/user-attachments/assets/ac0dd6de-4f34-4f4b-bdf8-7e2a12eb347b), OptiScaler needs DLSS mode to be changed and applied in game settings.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "ambulance-life-a-paramedic-simulator",
+      "title": "Ambulance Life: A Paramedic Simulator",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "amid-evil",
+      "title": "Amid Evil",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Linux: use `dxgi.dll`, hudfix=true.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "anchor-quest-for-atlantis",
+      "title": "Anchor Quest for Atlantis",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "aphelion",
+      "title": "Aphelion",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "dll:winmm",
+        "other"
+      ],
+      "notes": "Install as `winmm.dll` for Xbox version.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "apocalypse-2-0",
+      "title": "Apocalypse 2.0",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Disable Display Res.MV to fix shimmer issues",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "arcadegeddon",
+      "title": "Arcadegeddon",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "Free online co-op game, no anticheat",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "ark-survival-ascended",
+      "title": "Ark: Survival Ascended",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "FG doesn’t work.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "arknights-endfield",
+      "title": "Arknights: Endfield",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "**Online game, use at your own risk!**",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Arknights-Endfield"
+    },
+    {
+      "id": "armatus-demo",
+      "title": "Armatus Demo",
+      "status": "works",
+      "inputs": [
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "arons-adventure",
+      "title": "Arons Adventure",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr2"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "ascend-to-zero",
+      "title": "Ascend to ZERO",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": "FSR FG output causes game to crash on launch. DLSS inputs are forced with `dxgi=true`, FSR3.1 inputs are forced with `dxgi=false`.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "ashgard-infinity-mask",
+      "title": "Ashgard: Infinity Mask",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "aska",
+      "title": "ASKA",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "assassins-creed-black-flag-resynced",
+      "title": "Assassin's Creed Black Flag Resynced",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "Recommended to disable spoofing",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Assassins-Creed-Black-Flag-Resynced"
+    },
+    {
+      "id": "assassins-creed-origins",
+      "title": "Assassin's Creed Origins",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/86e27236-082f-41fc-aa9d-40070034a4b4) [2](https://github.com/user-attachments/assets/74ae2be2-da7e-4d43-ba3f-a6e5963ec1ca)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Assassins-Creed-Origins"
+    },
+    {
+      "id": "assassins-creed-mirage",
+      "title": "Assassin’s Creed Mirage",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "Recommended to disable spoofing, use FSR/XeSS inputs + native XeFG (requires updating XeSS files to latest 2.1 SDK, latest Opti already ships with them).",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Assassins-Creed-Mirage"
+    },
+    {
+      "id": "assassins-creed-shadows",
+      "title": "Assassin’s Creed Shadows",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Need to disable Ubisoft overlay. Click on your profile in the Ubisoft app, than settings, interface and uncheck Enable overlay in the compatible games. Don’t use HDR, it causes extreme ghosting.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Assassins-Creed-Shadows"
+    },
+    {
+      "id": "assetto-corsa-competizione",
+      "title": "Assetto Corsa Competizione",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "optipatcher"
+      ],
+      "notes": "Use -dx12 to force DX12 mode, default DX11 mode also works",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "assetto-corsa-evo",
+      "title": "Assetto Corsa EVO",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3"
+      ],
+      "requires": null,
+      "notes": "FSR4 requires **AutoExposure ON** on DLSS inputs",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "assetto-corsa-rally",
+      "title": "Assetto Corsa Rally",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "FSR3.1 inputs require Engine.ini command to stop crashing, check [Compatibility entry](Assetto-Corsa-Rally)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Assetto-Corsa-Rally"
+    },
+    {
+      "id": "asterigos-curse-of-the-stars",
+      "title": "Asterigos: Curse of the Stars",
+      "status": "works",
+      "inputs": [
+        "fsr2"
+      ],
+      "requires": null,
+      "notes": "FSR quality setting needs to be changed in-game for Optiscaler to detect FSR2 input",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Asterigos-Curse-of-the-Stars"
+    },
+    {
+      "id": "astrobotanica",
+      "title": "Astrobotanica",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "atelier-yumia-the-alchemist-of-memories-and-the-envisioned-land",
+      "title": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land",
+      "status": "works",
+      "inputs": [
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "atlas-fallen-reign-of-sand",
+      "title": "Atlas Fallen: Reign Of Sand",
+      "status": "broken",
+      "inputs": [],
+      "requires": null,
+      "notes": "OptiScaler cannot hook this game's FSR2 inputs in DX12 or Vulkan.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "atomic-heart",
+      "title": "Atomic Heart",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr2"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Use Fsr2Pattern=true in the .ini for FSR2 inputs, if you cant turn FSR2 inputs on make sure ray tracing is off.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "automate-it-factory-puzzle",
+      "title": "Automate It: Factory Puzzle",
+      "status": "works",
+      "inputs": [
+        "fsr3"
+      ],
+      "requires": null,
+      "notes": "FSR needs setting to be changed for it to be detected, DLSS is not detected by Optiscaler",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "automation-the-car-company-tycoon-game",
+      "title": "Automation - The Car Company Tycoon Game",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "avatar-frontiers-of-pandora",
+      "title": "Avatar: Frontiers of Pandora",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Spoofing disabled by default since it seems to break interior ray tracing (too dark).",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Avatar-Frontiers-of-Pandora"
+    },
+    {
+      "id": "avowed",
+      "title": "Avowed",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "FSR4 requires **AutoExposure ON**, check the Compat entry",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Avowed"
+    },
+    {
+      "id": "backrooms-lost-runners-demo",
+      "title": "Backrooms Lost Runners Demo",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Requires [these UE tweaks](Unreal-Engine-Tweaks#enable-dlss--streamline--dlss-g) for DLSSG inputs.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "baldurs-gate-3",
+      "title": "Baldur’s Gate 3",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "ballads-of-hongye",
+      "title": "Ballads of Hongye",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "ballex-2-the-hanging-gardens",
+      "title": "Ballex 2: The Hanging Gardens",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Unity DX12 game",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "banishers-ghosts-of-new-eden",
+      "title": "Banishers: Ghosts of New Eden",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr2"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "For FSR2 inputs please check [UE Tweaks](Unreal-Engine-Tweaks) page",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Banishers-Ghosts-of-New-Eden"
+    },
+    {
+      "id": "batora-lost-haven",
+      "title": "Batora: Lost Haven",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Run in DX12 mode",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bears-in-space",
+      "title": "Bears in Space",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "beast-of-reincarnation",
+      "title": "Beast of Reincarnation",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr4"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Click the compatibility entry link to see more info. FSR3 inputs are not supported.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Beast-of-Reincarnation"
+    },
+    {
+      "id": "beast-false-prophet",
+      "title": "BEAST: False Prophet",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bellwright",
+      "title": "Bellwright",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "beyond-hanwell",
+      "title": "Beyond Hanwell",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "black-myth-wukong",
+      "title": "Black Myth: Wukong",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3",
+        "fsr4",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Black-Myth-Wukong"
+    },
+    {
+      "id": "black-one-blood-brothers",
+      "title": "Black One: Blood Brothers",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create a shortcut with -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "blacktail",
+      "title": "Blacktail",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Run DX12 version, requires a copy of nvngx_dlss.dll in `BLACKTAIL\\` `BLACKTAIL\\` `Binaries\\` `Win64\\`.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "blades-of-fire",
+      "title": "Blades of Fire",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Use keyboard to navigate through Opti overlay, mouse doesn’t work.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bleak-faith-forsaken",
+      "title": "Bleak Faith: Forsaken",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12"
+      ],
+      "notes": "Launch game with -dx12 parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bleak-haven",
+      "title": "Bleak Haven",
+      "status": "works",
+      "inputs": [
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "blind-fate-edo-no-yami",
+      "title": "Blind Fate: Edo no Yami",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bloodhound",
+      "title": "Bloodhound",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create a shortcut with -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bloodstained-ritual-of-the-night",
+      "title": "Bloodstained: Ritual of the Night",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/978f8501-cbea-4a71-985a-816bb88702b5)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Luma-Unreal-Engine-Luma-UE"
+    },
+    {
+      "id": "blue-protocol-star-resonance",
+      "title": "Blue Protocol: Star Resonance",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Shader compilation crashes if FSR4 is selected. Compile shaders first, then change upscaler.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "boba-cafe-simulator",
+      "title": "Boba Cafe Simulator",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "borderlands-3",
+      "title": "Borderlands 3",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/c5cd4523-e72b-4944-832d-fb8a8fc897ef)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Luma-Unreal-Engine-Luma-UE"
+    },
+    {
+      "id": "borderlands-4",
+      "title": "Borderlands 4",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Spoofing causes a big performance overhead, so recommended to use FSR or XeSS inputs. Reflex works without spoof.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Borderlands-4"
+    },
+    {
+      "id": "bottle-pilgrim-redux",
+      "title": "Bottle Pilgrim Redux",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create a shortcut with -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "brawlers-of-the-west",
+      "title": "Brawlers of the West",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Unity **DX11** game",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "break-arts-iii",
+      "title": "Break Arts III",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "breathedge",
+      "title": "Breathedge",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/b7047753-61ac-4a82-a2d6-2b420d860bd0)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Luma-Unreal-Engine-Luma-UE"
+    },
+    {
+      "id": "breathedge-2",
+      "title": "Breathedge 2",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Only DLSS inputs work",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bright-memory",
+      "title": "Bright Memory",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12"
+      ],
+      "notes": "Launch game with -dx12. DLSS inputs are only enabled if RT is also enabled. Requires Nvidia spoof to expose DLSS and „RTX“ options.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bright-memory-infinite",
+      "title": "Bright Memory: Infinite",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr2",
+        "xess"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "optipatcher"
+      ],
+      "notes": "Launch game with -dx12",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "broken-pieces",
+      "title": "Broken Pieces",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create a shortcut and add a -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "brothers-a-tale-of-two-sons-remake",
+      "title": "Brothers: A Tale of Two Sons Remake",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Use [Non-Linear sRGB Input](fsr4-compatibility-list#Image-Quality) to fix screen flicker with FSR4.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "burning-sword-death",
+      "title": "Burning Sword: Death",
+      "status": "works",
+      "inputs": [
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "bus-simulator-21",
+      "title": "Bus Simulator 21",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Run DX12 version, copy OptiScaler files and nvngx_dlss.dll into `Bus Simulator 21\\` `BusSimulator21\\` `Binaries\\` `Win64\\`",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "capes",
+      "title": "Capes",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create a shortcut and add a -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "car-dealer-simulator",
+      "title": "Car Dealer Simulator",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create a shortcut and add a -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "car-mechanic-simulator-2026-single-player-demo",
+      "title": "Car Mechanic Simulator 2026 - Single Player Demo",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-force-d3d12"
+      ],
+      "notes": "FSR3 inputs don't work. DX12 can be forced using -force-d3d12.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "caravan-sandwitch",
+      "title": "Caravan SandWitch",
+      "status": "works",
+      "inputs": [
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": "Crashes without FSR3.1 [Unreal Engine Tweaks](Unreal-Engine-Tweaks)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Caravan-Sandwitch"
+    },
+    {
+      "id": "carmageddon-rogue-shift",
+      "title": "Carmageddon: Rogue Shift",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "celestial-empire",
+      "title": "Celestial Empire",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "FSR crashes without [Unreal Engine Tweaks](Unreal-Engine-Tweaks). Engine.ini must be created in `%LOCALAPPDATA%\\` `CelestialEmpire\\` `Saved\\` `Config\\` `Windows\\` and made read-only",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "chernobylite",
+      "title": "Chernobylite",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Run with -dx12 launch option",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "chernobylite-2-exclusion-zone",
+      "title": "Chernobylite 2: Exclusion Zone",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Cinematic Reflections can cause sparkling artifacts on some surfaces, reduce to Ultra or lower setting",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "chionophile",
+      "title": "Chionophile",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create shortcut with -dx12 launch parameter, DX11 mode has shimmer",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "chip-n-clawz-vs-the-brainioids",
+      "title": "Chip 'n Clawz vs The Brainioids",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "FSR4 requires non-linear sRGB input to fix flicker in cutscenes.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "choo-choo-charles",
+      "title": "Choo Choo Charles",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "chorus",
+      "title": "Chorus",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "chronicles-of-sagrea",
+      "title": "Chronicles of Sagrea",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr2"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "cions-of-vega",
+      "title": "Cions of Vega",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create shortcut with -dx12 launch parameter, DX11 mode has shimmer",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "cities-skylines-ii",
+      "title": "Cities: Skylines II",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-force-d3d12"
+      ],
+      "notes": "Crashes with default DX11. Launch with -force-d3d12 parameter. Due to the Unity engine, it is necessary to check whether everything is rendered correctly.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "city-of-springs",
+      "title": "City of Springs",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "clair-obscur-expedition-33",
+      "title": "Clair Obscur: Expedition 33",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Avoid using Ultra Quality preset, broken rendering. Running in full-screen instead of borderless windowed mode may also help prevent crashes. If cutscenes flicker with FSR4, try using Non-Linear or sRGB option.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Clair-Obscur-Expedition-33"
+    },
+    {
+      "id": "clash-artifacts-of-chaos",
+      "title": "Clash: Artifacts of Chaos",
+      "status": "works",
+      "inputs": [
+        "fsr2"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create shortcut with -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "clive-barkers-hellraiser-revival",
+      "title": "Clive Barker's Hellraiser: Revival",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Opti 0.9 needs `AlwaysCaptureFSRFGSwapchain=true` in OptiScaler.ini if stuck on boot",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "code-exit-demo",
+      "title": "CODE EXIT Demo",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "code-vein-ii",
+      "title": "CODE VEIN II",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "commandos-origins",
+      "title": "Commandos: Origins",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "company-of-heroes-3",
+      "title": "Company of Heroes 3",
+      "status": "works",
+      "inputs": [
+        "fsr2"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "conan-exiles-enhanced",
+      "title": "Conan Exiles Enhanced",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Requires **disabling BattlEye** under Game - More in Funcom Launcher, or launching the game directly through `ConanSandbox-Win64-Shipping.exe`",
+      "anti_cheat": "battleye",
+      "wiki_link": null
+    },
+    {
+      "id": "control-resonant",
+      "title": "CONTROL Resonant",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4"
+      ],
+      "requires": null,
+      "notes": "Requires reading compatibility entry for more info",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/CONTROL-Resonant"
+    },
+    {
+      "id": "control-ultimate-edition",
+      "title": "CONTROL Ultimate Edition",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Control-Ultimate-Edition"
+    },
+    {
+      "id": "cooprooms-demo",
+      "title": "CoopRooms Demo",
+      "status": "works",
+      "inputs": [
+        "fsr31",
+        "fsr4"
+      ],
+      "requires": null,
+      "notes": "DLSS inputs don't work. DLSS-FG inputs require selecting DLSS in-game.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "corsair-cove",
+      "title": "Corsair Cove",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4"
+      ],
+      "requires": [
+        "dll:winmm"
+      ],
+      "notes": "Use `winmm.dll` for Xbox Gamepass version.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "crash-bandicoot-4-its-about-time",
+      "title": "Crash Bandicoot 4: It’s About Time",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/560c3b99-b168-473c-ab10-f4ddd53ad7b7)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Luma-Unreal-Engine-Luma-UE"
+    },
+    {
+      "id": "creatures-of-ava",
+      "title": "Creatures of Ava",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "crime-boss-rockay-city",
+      "title": "Crime Boss: Rockay City",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "Online co-op game, does not use anticheat",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "crimson-desert",
+      "title": "Crimson Desert",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Crimson-Desert"
+    },
+    {
+      "id": "crimson-moon",
+      "title": "Crimson Moon",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Crimson-Moon"
+    },
+    {
+      "id": "crimson-oath",
+      "title": "Crimson Oath",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4",
+        "xess"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "XeSS inputs require Non-Linear Colour Space for FSR4. FSR FG output doesn't work on DLSSG inputs.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "crisol-theater-of-idols",
+      "title": "Crisol: Theater of Idols",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "cronos-the-new-dawn",
+      "title": "Cronos: The New Dawn",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Cronos-The-New-Dawn"
+    },
+    {
+      "id": "crysis-2-remastered",
+      "title": "Crysis 2 Remastered",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "crysis-3-remastered",
+      "title": "Crysis 3 Remastered",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Crysis-3-Remastered"
+    },
+    {
+      "id": "crysis-remastered",
+      "title": "Crysis Remastered",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "cthulhu-the-cosmic-abyss",
+      "title": "Cthulhu: The Cosmic Abyss",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "curse-of-the-abandoned-floor-demo",
+      "title": "Curse Of The Abandoned Floor Demo",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "Upscale presets may be bugged on restart. Use Upscale Ratio Override inside OptiScaler to force a specific upscale preset. HUDFix for FG is recommended if HUD ghosts.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "cursed-deal",
+      "title": "Cursed Deal",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "cyberpunk-2077",
+      "title": "Cyberpunk 2077",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3",
+        "fsr31",
+        "fsr4",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "FSR4 is a preset that's exposed in-game when using OptiScaler, regardless of the GPU hardware, and can be used as an upscaler input.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Cyberpunk-2077"
+    },
+    {
+      "id": "daemon-x-machina-titanic-scion",
+      "title": "Daemon x Machina Titanic Scion",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Use [Non-Linear sRGB Input](#Image-Quality) to fix screen flicker with FSR4 if present.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dakar-desert-rally",
+      "title": "Dakar Desert Rally",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "darksiders-iii",
+      "title": "Darksiders III",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/f74dfd85-8d27-44e6-a260-8c267c334abb) [2](https://github.com/user-attachments/assets/1b15141c-ac65-43f7-b6a8-fdee55504dca)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Luma-Unreal-Engine-Luma-UE"
+    },
+    {
+      "id": "darkwatch",
+      "title": "Darkwatch",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "darwins-paradox",
+      "title": "Darwin's Paradox",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": null,
+      "notes": "Game has Streamline DLLs but no DLSS FG.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dawn-break-demo",
+      "title": "Dawn Break Demo",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Force DX12 with launch option -dx12. Disable motion blur and enable non-linear PQ input to fix flickering with FSR4.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "daydream-forgotten-sorrow",
+      "title": "Daydream: Forgotten Sorrow",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "daymare-1994-sandcastle",
+      "title": "Daymare - 1994 Sandcastle",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dcs-world",
+      "title": "DCS World",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "mod:fakenvapi"
+      ],
+      "notes": "Install into bin folder, not bin-mt folder; if FSR4 is crashing, delete fakenvapi.dll",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/DCS-World"
+    },
+    {
+      "id": "ddod",
+      "title": "DDoD",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4"
+      ],
+      "requires": null,
+      "notes": "Use the game's \"3D Resolution\" slider to change the upscale preset. FSR FG output crashes the game, stick to XeFG and close RTSS.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dead-as-disco",
+      "title": "Dead as Disco",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dead-island-2",
+      "title": "Dead Island 2",
+      "status": "works",
+      "inputs": [
+        "fsr2"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Dead-Island-2"
+    },
+    {
+      "id": "dead-or-alive-6-last-round",
+      "title": "DEAD OR ALIVE 6 Last Round",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "dll:d3d12",
+        "dll:version"
+      ],
+      "notes": "Opti needs to be used as `d3d12.dll` or `version.dll`",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/DEAD-OR-ALIVE-6-Last-Round"
+    },
+    {
+      "id": "dead-rising-deluxe-remaster",
+      "title": "Dead Rising Deluxe Remaster",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "Enable Restore Compute Root Signature to fix DLSS input graphical issues",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dead-signal",
+      "title": "Dead Signal",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dead-space-2023",
+      "title": "Dead Space (2023)",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr2"
+      ],
+      "requires": null,
+      "notes": "Disable Motion Blur to fix ghosting around Isaac’s head.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Dead-Space-(2023"
+    },
+    {
+      "id": "dead-take",
+      "title": "Dead Take",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "enable Non-Linear sRGB input to fix flashing graphics with FSR4.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deadlink",
+      "title": "Deadlink",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "DLSS or XeSS settings must be changed everytime game is loaded for Opti to work",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deadzone-rogue",
+      "title": "Deadzone Rogue",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Due to a game bug, might require re-enabling DLSS-FG in game options",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "death-stranding-2-on-the-beach",
+      "title": "DEATH STRANDING 2: ON THE BEACH",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Use XeSS inputs as DLSS inputs cause shimmer.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/DEATH-STRANDING-2-ON-THE-BEACH"
+    },
+    {
+      "id": "death-stranding-directors-cut",
+      "title": "Death Stranding: Director’s Cut",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Try [Non-Linear PQ Input](fsr4-compatibility-list#Image-Quality) for better image quality with FSR4. Use XeSS inputs as DLSS inputs cause shimmer or crashes.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Death-Stranding-Director's-Cut"
+    },
+    {
+      "id": "deathbound",
+      "title": "Deathbound",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create shortcut with -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deathloop",
+      "title": "Deathloop",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Game now works with OptiScaler (tested on 0.9), FSR2.0 inputs are not supported, but DLSS inputs work fine and don't require spoofing",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deconstruction-simulator",
+      "title": "Deconstruction Simulator",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "enable Non-Linear sRGB input to fix flashing graphics with FSR4.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deep-rock-galactic",
+      "title": "Deep Rock Galactic",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr2"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deep-rock-galactic-rogue-core",
+      "title": "Deep Rock Galactic: Rogue Core",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deep-space-7",
+      "title": "Deep Space 7",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "Requires [these UE tweaks](Unreal-Engine-Tweaks#enable-dlss--streamline--dlss-g) for DLSSG inputs.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deliver-us-mars",
+      "title": "Deliver Us Mars",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Use DX12 mode, check [FSR3 UE Tweaks](Unreal-Engine-Tweaks#when-using-fsr3-inputs-and-the-game-is-crashing) if FSR3 inputs crashing",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "deliver-us-the-moon",
+      "title": "Deliver Us the Moon",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Use DX12",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "demon-tides-demo",
+      "title": "Demon Tides Demo",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Unity **DX11**",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "demonologist",
+      "title": "Demonologist",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "descenders-next",
+      "title": "Descenders Next",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "FSR3 inputs don't work. DX12 can't be forced.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "desordre",
+      "title": "Desordre",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "FSR is not detected",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "destroy-all-humans-2-reprobed",
+      "title": "Destroy All Humans! 2 – Reprobed",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr2"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Use DX12",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "devil-may-cry-5",
+      "title": "Devil May Cry 5",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/c34be097-db8b-4dc8-bf3f-bc4e9fd57359)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Devil-May-Cry-5"
+    },
+    {
+      "id": "diablo-ii-resurrected",
+      "title": "Diablo II: Resurrected",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "dll:winmm"
+      ],
+      "notes": "Signed Opti builds seem to work fine as `winmm.dll`",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Diablo-II-Resurrected"
+    },
+    {
+      "id": "diablo-iv",
+      "title": "Diablo IV",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Use DX12",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Diablo-4"
+    },
+    {
+      "id": "dinoblade",
+      "title": "Dinoblade",
+      "status": "works",
+      "inputs": [
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "DLSS inputs don't work. Requires [these UE tweaks](Unreal-Engine-Tweaks#enable-dlss--streamline--dlss-g) for DLSSG inputs.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "directive-8020",
+      "title": "Directive 8020",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "directorate-novitiate-demo",
+      "title": "Directorate Novitiate Demo",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Directorate-Novitiate"
+    },
+    {
+      "id": "dishonored-2",
+      "title": "Dishonored 2",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/5e362326-8b54-4bfb-b430-f10843a49778)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Dishonored-2"
+    },
+    {
+      "id": "dolmen",
+      "title": "Dolmen",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "doom-eternal",
+      "title": "Doom Eternal",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/DOOM-Eternal"
+    },
+    {
+      "id": "doom-the-dark-ages",
+      "title": "Doom: The Dark Ages",
+      "status": "works",
+      "inputs": [
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Doom-The-Dark-Ages"
+    },
+    {
+      "id": "dragon-age-the-veilguard",
+      "title": "Dragon Age: The Veilguard",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": [
+        "dll:winmm"
+      ],
+      "notes": "FSR2 has broken graphics, For Linux use OptiScaler as `winmm.dll`",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dragonkin-the-banished",
+      "title": "Dragonkin: The Banished",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "FSR crashes without [Unreal Engine Tweaks](Unreal-Engine-Tweaks). Engine.ini must be created and made read-only",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dragonsword-awakening",
+      "title": "DragonSword : Awakening",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "Check Wiki entry for more info",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/DragonSword-Awakening"
+    },
+    {
+      "id": "dragons-dogma-ii",
+      "title": "Dragon’s Dogma II",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3"
+      ],
+      "requires": null,
+      "notes": "Check Wiki entry for more info",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Dragons-Dogma-2"
+    },
+    {
+      "id": "dream-cycle",
+      "title": "Dream Cycle",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create a shortcut with -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dream-eaters-exe",
+      "title": "Dream Eaters.exe",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "DLSS inputs with FSR4 require enabling Non-Linear Color Space. OptiFG may crash.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dreams-far-away",
+      "title": "Dreams Far Away",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "duskfade-demo",
+      "title": "Duskfade Demo",
+      "status": "works",
+      "inputs": [
+        "fsr31",
+        "fsr4"
+      ],
+      "requires": null,
+      "notes": "Game doesn't have FSR FG despite having the DLL.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "dying-light-2",
+      "title": "Dying Light 2",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Dying-Light-2"
+    },
+    {
+      "id": "dying-light-the-beast",
+      "title": "Dying Light The Beast",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "fsr4",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Dying-Light-The-Beast"
+    },
+    {
+      "id": "dynasty-warriors-origins",
+      "title": "DYNASTY WARRIORS: ORIGINS",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/DYNASTY-WARRIORS-ORIGINS"
+    },
+    {
+      "id": "ea-sports-wrc",
+      "title": "EA Sports WRC",
+      "status": "broken",
+      "inputs": [],
+      "requires": null,
+      "notes": "EA Anti-cheat blocks unknown .dlls",
+      "anti_cheat": "ea_ac",
+      "wiki_link": null
+    },
+    {
+      "id": "eastern-era",
+      "title": "Eastern Era",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "other"
+      ],
+      "notes": "FSR crashes without [Unreal Engine Tweaks](Unreal-Engine-Tweaks). Engine.ini must be created in `%LOCALAPPDATA%\\` `EasternEra\\` `Saved\\` `Config\\` `Windows\\` and made read-only",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "echo-91",
+      "title": "Echo 91",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "echo-point-nova",
+      "title": "Echo Point Nova",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Echo-Point-Nova"
+    },
+    {
+      "id": "echoes-of-the-end",
+      "title": "Echoes of the End",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr31"
+      ],
+      "requires": [
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Use [Non-Linear sRGB Input](FSR4-Compatibility-List#Image-Quality) to fix screen flickering on FSR4. Selecting FSR3.1 input causes a crash. To fix this, create an Engine.ini file in<br> `%LOCALAPPDATA%\\` `TheDarken\\` `Saved\\` `Config\\` `Windows\\` and add the FSR3.1 commands from the [UE Tweaks](Unreal-Engine-Tweaks) page. NOTE: Set Engine.ini to read-only to prevent the game from deleting it on startup.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Echoes-of-the-End"
+    },
+    {
+      "id": "echoes-of-yi-samsara",
+      "title": "Echoes of Yi: Samsara",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "other"
+      ],
+      "notes": "Create a shortcut with -dx12 launch parameter",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "edge-of-eternity",
+      "title": "Edge of Eternity",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "elden-ring",
+      "title": "Elden Ring",
+      "status": "works",
+      "inputs": [
+        "fsr31",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "[1](https://github.com/user-attachments/assets/a8147540-e90a-4a32-97fb-40e31c8e6b55) [2](https://github.com/user-attachments/assets/d717906a-36a4-4155-8aa5-411267c7586a)",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Elden-Ring-(ERSS‐FG"
+    },
+    {
+      "id": "emissary-zero",
+      "title": "Emissary Zero",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "empire-of-the-ants",
+      "title": "Empire of the Ants",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": null,
+      "notes": "Copy files into `Empire of the Ants\\` `Empire\\` `Binaries\\` `Win64\\`",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "empyreal",
+      "title": "Empyreal",
+      "status": "works",
+      "inputs": [
+        "fsr3",
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "enotria-the-last-song",
+      "title": "Enotria: The Last Song",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "fsr3",
+        "xess"
+      ],
+      "requires": [
+        "launch:-dx12",
+        "optipatcher",
+        "other"
+      ],
+      "notes": "Run game with -dx12 launch parameter.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "enshrouded",
+      "title": "Enshrouded",
+      "status": "works",
+      "inputs": [
+        "dlss"
+      ],
+      "requires": [
+        "optipatcher"
+      ],
+      "notes": "FSR3 inputs don't work.",
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Enshrouded"
+    },
+    {
+      "id": "entity-the-black-day",
+      "title": "Entity: The Black Day",
+      "status": "works",
+      "inputs": [
+        "dlss",
+        "xess"
+      ],
+      "requires": null,
+      "notes": "FSR3 inputs don't work.",
+      "anti_cheat": null,
+      "wiki_link": null
+    },
+    {
+      "id": "epic-mickey-rebrushed",
+      "title": "Epic Mickey: Rebrushed",
+      "status": "works",
+      "inputs": [
+        "xess"
+      ],
+      "requires": null,
+      "notes": null,
+      "anti_cheat": null,
+      "wiki_link": "https://github.com/optiscaler/OptiScaler/wiki/Epic-Mickey-Rebrushed"
+    }
+  ]
+}
