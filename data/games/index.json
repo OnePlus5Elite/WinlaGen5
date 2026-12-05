@@ -10,9 +10,11 @@
     "working_rows_in_wiki": 716,
     "non_working_rows_in_wiki": 3,
     "partial_rows_in_wiki": 2,
-    "normalization_notes": "718 parsed -> 717 after merge of duplicate Horizon entry and removal of 1 template artifact; inputs may include fsr4 when present in source",
+    "normalization_notes": "718 parsed -> 717 after merge of duplicate Horizon entry and removal of 1 template artifact; fsr4 reclassified from inputs (OptiScaler output, wiki notation 'FSR3.1/4') to output_upscalers for 40 records; fsr4 kept as native input only for Beast of Reincarnation, Black Myth: Wukong, Gears of War: E-Day (detail pages list FSR4 standalone)",
     "generated_at": "2026-12-05",
-    "generator": "Hefesto AI agent"
+    "generator": "Hefesto AI agent",
+    "fsr4_reclassified_count": 40,
+    "fsr4_native_input_count": 3
   },
   "chunks": [
     {

@@ -10,9 +10,11 @@
     "working_rows_in_wiki": 716,
     "non_working_rows_in_wiki": 3,
     "partial_rows_in_wiki": 2,
-    "normalization_notes": "718 parsed -> 717 after merge of duplicate Horizon entry and removal of 1 template artifact; inputs may include fsr4 when present in source",
+    "normalization_notes": "718 parsed -> 717 after merge of duplicate Horizon entry and removal of 1 template artifact; fsr4 reclassified from inputs (OptiScaler output, wiki notation 'FSR3.1/4') to output_upscalers for 40 records; fsr4 kept as native input only for Beast of Reincarnation, Black Myth: Wukong, Gears of War: E-Day (detail pages list FSR4 standalone)",
     "generated_at": "2026-12-05",
-    "generator": "Hefesto AI agent"
+    "generator": "Hefesto AI agent",
+    "fsr4_reclassified_count": 40,
+    "fsr4_native_input_count": 3
   },
   "games": [
     {
@@ -21,7 +23,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -36,8 +40,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "optipatcher",
@@ -55,6 +61,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -69,6 +76,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -81,6 +89,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -93,6 +102,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -107,6 +117,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Forced balanced Upscaler preset, use Upscale Ratio Override to set a custom internal resolution. DX12 cannot be forced.",
       "anti_cheat": null,
@@ -119,6 +130,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Only FSR4 and XeSS are usable outputs due to the UE XeSS plugin not providing depth.",
       "anti_cheat": null,
@@ -131,6 +143,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -143,6 +156,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm"
       ],
@@ -157,6 +171,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -171,6 +186,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -187,6 +203,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -199,6 +216,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -211,6 +229,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -223,6 +242,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Both TAA and DLSS must be enabled in game settings.",
       "anti_cheat": null,
@@ -235,6 +255,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -247,6 +268,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -259,6 +281,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -274,6 +297,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -288,6 +312,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/f40f5b22-2bfc-4812-b8d1-eb10768a4ef1)",
       "anti_cheat": null,
@@ -300,6 +325,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -314,6 +340,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -331,6 +358,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -345,6 +373,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -359,6 +388,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -372,6 +402,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm",
         "other"
@@ -387,6 +418,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Disable Display Res.MV to fix shimmer issues",
       "anti_cheat": null,
@@ -400,6 +432,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Free online co-op game, no anticheat",
       "anti_cheat": null,
@@ -412,6 +445,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -426,6 +460,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "**Online game, use at your own risk!**",
       "anti_cheat": null,
@@ -438,6 +473,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -451,6 +487,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -464,6 +501,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR FG output causes game to crash on launch. DLSS inputs are forced with `dxgi=true`, FSR3.1 inputs are forced with `dxgi=false`.",
       "anti_cheat": null,
@@ -478,6 +516,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -490,6 +529,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -504,6 +544,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Recommended to disable spoofing",
       "anti_cheat": null,
@@ -516,6 +557,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/86e27236-082f-41fc-aa9d-40070034a4b4) [2](https://github.com/user-attachments/assets/74ae2be2-da7e-4d43-ba3f-a6e5963ec1ca)",
       "anti_cheat": null,
@@ -530,6 +572,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Recommended to disable spoofing, use FSR/XeSS inputs + native XeFG (requires updating XeSS files to latest 2.1 SDK, latest Opti already ships with them).",
       "anti_cheat": null,
@@ -544,6 +587,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -558,6 +602,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher"
@@ -574,6 +619,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR4 requires **AutoExposure ON** on DLSS inputs",
       "anti_cheat": null,
@@ -588,6 +634,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -603,6 +650,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR quality setting needs to be changed in-game for Optiscaler to detect FSR2 input",
       "anti_cheat": null,
@@ -615,6 +663,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -627,6 +676,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -637,6 +687,7 @@
       "title": "Atlas Fallen: Reign Of Sand",
       "status": "broken",
       "inputs": [],
+      "output_upscalers": null,
       "requires": null,
       "notes": "OptiScaler cannot hook this game's FSR2 inputs in DX12 or Vulkan.",
       "anti_cheat": null,
@@ -650,6 +701,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -664,6 +716,7 @@
       "inputs": [
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR needs setting to be changed for it to be detected, DLSS is not detected by Optiscaler",
       "anti_cheat": null,
@@ -676,6 +729,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -692,6 +746,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -707,6 +762,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -721,6 +777,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -735,6 +792,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -747,6 +805,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -759,6 +818,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity DX12 game",
       "anti_cheat": null,
@@ -772,6 +832,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -787,6 +848,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Run in DX12 mode",
       "anti_cheat": null,
@@ -799,6 +861,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -812,6 +875,7 @@
         "dlss",
         "fsr4"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -826,6 +890,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -838,8 +903,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "optipatcher"
@@ -857,6 +924,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -872,6 +940,7 @@
         "fsr4",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -886,6 +955,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -901,6 +971,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -916,6 +987,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use keyboard to navigate through Opti overlay, mouse doesn’t work.",
       "anti_cheat": null,
@@ -928,6 +1000,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12"
       ],
@@ -942,6 +1015,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -954,6 +1028,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -967,6 +1042,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -982,6 +1058,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/978f8501-cbea-4a71-985a-816bb88702b5)",
       "anti_cheat": null,
@@ -994,6 +1071,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Shader compilation crashes if FSR4 is selected. Compile shaders first, then change upscaler.",
       "anti_cheat": null,
@@ -1006,6 +1084,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1018,6 +1097,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/c5cd4523-e72b-4944-832d-fb8a8fc897ef)",
       "anti_cheat": null,
@@ -1032,6 +1112,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1046,6 +1127,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -1061,6 +1143,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity **DX11** game",
       "anti_cheat": null,
@@ -1073,6 +1156,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1085,6 +1169,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/b7047753-61ac-4a82-a2d6-2b420d860bd0)",
       "anti_cheat": null,
@@ -1097,6 +1182,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1111,6 +1197,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12"
       ],
@@ -1127,6 +1214,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher"
@@ -1142,6 +1230,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -1157,6 +1246,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -1172,6 +1262,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1184,6 +1275,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -1198,6 +1290,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -1214,6 +1307,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -1229,6 +1323,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-force-d3d12"
       ],
@@ -1243,6 +1338,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Crashes without FSR3.1 [Unreal Engine Tweaks](Unreal-Engine-Tweaks)",
       "anti_cheat": null,
@@ -1257,6 +1353,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1272,6 +1369,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -1287,6 +1385,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -1305,6 +1404,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1319,6 +1419,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -1336,6 +1437,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -1350,6 +1452,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1362,6 +1465,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1377,6 +1481,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1389,6 +1494,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -1404,6 +1510,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-force-d3d12"
       ],
@@ -1419,6 +1526,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1432,6 +1540,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -1447,6 +1556,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -1462,8 +1572,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "optipatcher"
@@ -1479,6 +1591,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1492,6 +1605,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1507,6 +1621,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1521,6 +1636,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1535,6 +1651,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -1549,7 +1666,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -1564,6 +1683,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1574,7 +1694,9 @@
       "title": "CoopRooms Demo",
       "status": "works",
       "inputs": [
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -1588,7 +1710,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -1605,6 +1729,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/560c3b99-b168-473c-ab10-f4ddd53ad7b7)",
       "anti_cheat": null,
@@ -1618,6 +1743,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1631,6 +1757,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Online co-op game, does not use anticheat",
       "anti_cheat": null,
@@ -1642,7 +1769,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -1659,6 +1788,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1673,8 +1803,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "other"
@@ -1691,6 +1823,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1707,6 +1840,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1721,6 +1855,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1733,6 +1868,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1745,6 +1881,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1758,6 +1895,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1770,8 +1908,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": null,
       "notes": "Upscale presets may be bugged on restart. Use Upscale Ratio Override inside OptiScaler to force a specific upscale preset. HUDFix for FG is recommended if HUD ghosts.",
@@ -1786,6 +1926,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1799,8 +1940,10 @@
         "dlss",
         "fsr3",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": null,
       "notes": "FSR4 is a preset that's exposed in-game when using OptiScaler, regardless of the GPU hardware, and can be used as an upscaler input.",
@@ -1814,6 +1957,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -1829,6 +1973,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1841,6 +1986,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/f74dfd85-8d27-44e6-a260-8c267c334abb) [2](https://github.com/user-attachments/assets/1b15141c-ac65-43f7-b6a8-fdee55504dca)",
       "anti_cheat": null,
@@ -1855,6 +2001,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1868,6 +2015,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Game has Streamline DLLs but no DLSS FG.",
       "anti_cheat": null,
@@ -1880,6 +2028,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -1895,6 +2044,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1908,6 +2058,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1920,6 +2071,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "mod:fakenvapi"
       ],
@@ -1933,7 +2085,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -1950,6 +2104,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -1964,6 +2119,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -1976,6 +2132,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12",
         "dll:version"
@@ -1993,6 +2150,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Enable Restore Compute Root Signature to fix DLSS input graphical issues",
       "anti_cheat": null,
@@ -2005,6 +2163,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2018,6 +2177,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Disable Motion Blur to fix ghosting around Isaac’s head.",
       "anti_cheat": null,
@@ -2031,6 +2191,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2046,6 +2207,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2061,6 +2223,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2075,8 +2238,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "optipatcher"
@@ -2093,6 +2258,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2108,6 +2274,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -2123,6 +2290,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Game now works with OptiScaler (tested on 0.9), FSR2.0 inputs are not supported, but DLSS inputs work fine and don't require spoofing",
       "anti_cheat": null,
@@ -2136,6 +2304,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2151,6 +2320,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2166,6 +2336,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2181,6 +2352,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2196,6 +2368,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -2211,6 +2384,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2225,6 +2399,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity **DX11**",
       "anti_cheat": null,
@@ -2236,7 +2411,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -2251,6 +2428,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3 inputs don't work. DX12 can't be forced.",
       "anti_cheat": null,
@@ -2263,6 +2441,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR is not detected",
       "anti_cheat": null,
@@ -2276,6 +2455,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2290,6 +2470,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/c34be097-db8b-4dc8-bf3f-bc4e9fd57359)",
       "anti_cheat": null,
@@ -2302,6 +2483,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm"
       ],
@@ -2316,6 +2498,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DX12",
       "anti_cheat": null,
@@ -2329,6 +2512,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2345,6 +2529,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2361,6 +2546,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2373,6 +2559,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/5e362326-8b54-4bfb-b430-f10843a49778)",
       "anti_cheat": null,
@@ -2385,6 +2572,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2397,6 +2585,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2412,6 +2601,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2425,6 +2615,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm"
       ],
@@ -2440,6 +2631,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2455,6 +2647,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2470,6 +2663,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Check Wiki entry for more info",
       "anti_cheat": null,
@@ -2482,6 +2676,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -2498,6 +2693,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2512,6 +2708,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2522,7 +2719,9 @@
       "title": "Duskfade Demo",
       "status": "works",
       "inputs": [
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -2538,6 +2737,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2550,8 +2750,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": null,
       "notes": null,
@@ -2567,6 +2769,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2577,6 +2780,7 @@
       "title": "EA Sports WRC",
       "status": "broken",
       "inputs": [],
+      "output_upscalers": null,
       "requires": null,
       "notes": "EA Anti-cheat blocks unknown .dlls",
       "anti_cheat": "ea_ac",
@@ -2590,6 +2794,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2604,6 +2809,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2616,6 +2822,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2631,6 +2838,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -2646,6 +2854,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -2661,6 +2870,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2674,6 +2884,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/a8147540-e90a-4a32-97fb-40e31c8e6b55) [2](https://github.com/user-attachments/assets/d717906a-36a4-4155-8aa5-411267c7586a)",
       "anti_cheat": null,
@@ -2686,6 +2897,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2698,6 +2910,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Copy files into `Empire of the Ants\\` `Empire\\` `Binaries\\` `Win64\\`",
       "anti_cheat": null,
@@ -2711,6 +2924,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2725,6 +2939,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -2741,6 +2956,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2756,6 +2972,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3 inputs don't work.",
       "anti_cheat": null,
@@ -2768,6 +2985,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2780,6 +2998,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity game, DX11 only.",
       "anti_cheat": null,
@@ -2794,6 +3013,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -2808,6 +3028,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2820,6 +3041,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Works only for Singleplayer Tarkov (SPT) mod without EAC.",
       "anti_cheat": "eac",
@@ -2832,6 +3054,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Forced Ultra Performance preset. Needs scale override, DLSS option is found in the dynamic resolution setting.",
       "anti_cheat": null,
@@ -2846,6 +3069,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2860,6 +3084,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2874,6 +3099,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -2889,6 +3115,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2901,6 +3128,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -2917,6 +3145,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2929,6 +3158,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2941,6 +3171,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -2953,6 +3184,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Keep DLSS at Quality as trying to switch crashes game, use optis upscale ratio override instead (works in real time)",
       "anti_cheat": null,
@@ -2966,6 +3198,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "**Offline mode ONLY!** Spoofing for DLSS inputs doesn't work, set Dxgi=false.",
       "anti_cheat": null,
@@ -2979,6 +3212,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use OptiScaler in **offline mode ONLY!** Spoofing for DLSS inputs doesn't work, set Dxgi=false.",
       "anti_cheat": null,
@@ -2991,6 +3225,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3005,6 +3240,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3017,6 +3253,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/57ec637b-cc54-422e-bff0-7c343b830d3c) [2](https://github.com/user-attachments/assets/c3b2d4f6-2b5a-45de-b894-a7e52e339a05)",
       "anti_cheat": null,
@@ -3030,6 +3267,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3044,6 +3282,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -3060,6 +3299,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3074,6 +3314,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Ensure Detours API Hooking is enabled in RTSS overlay",
       "anti_cheat": null,
@@ -3086,6 +3327,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3098,6 +3340,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity DX11 game",
       "anti_cheat": null,
@@ -3112,6 +3355,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "APIs can be switched between DX11 and DX12 in the game settings. Set HUDFix limit to 2 for OptiFG.",
       "anti_cheat": null,
@@ -3125,6 +3369,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3139,6 +3384,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/84ef81eb-7d89-45eb-b694-7abe239d40de) [2](https://github.com/user-attachments/assets/0042c503-4bf3-4300-b8e1-c9e73e858543)",
       "anti_cheat": null,
@@ -3151,6 +3397,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3167,6 +3414,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -3183,6 +3431,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -3198,6 +3447,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3210,6 +3460,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3222,6 +3473,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3234,6 +3486,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3250,6 +3503,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR 3.1 FG inputs don't work. Use DLSSG via Streamline inputs or native XeFG/FSR FG.",
       "anti_cheat": null,
@@ -3263,6 +3517,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -3278,6 +3533,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR setting must be changed for Optisclaer to detect it FSR3.1 input. DLSS input is only detected if games is restarted after choosing DLSS",
       "anti_cheat": null,
@@ -3290,6 +3546,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -3305,6 +3562,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -3321,6 +3579,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12"
       ],
@@ -3336,6 +3595,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3351,6 +3611,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Read the [compatibility entry](Forza-Horizon-5).",
       "anti_cheat": null,
@@ -3365,6 +3626,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12"
       ],
@@ -3379,6 +3641,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3391,8 +3654,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "optipatcher",
@@ -3409,6 +3674,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3425,6 +3691,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -3439,6 +3706,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3451,6 +3719,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -3468,6 +3737,7 @@
         "fsr4",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3480,6 +3750,7 @@
       "title": "Gears of War: Reloaded",
       "status": "broken",
       "inputs": [],
+      "output_upscalers": null,
       "requires": null,
       "notes": "EAC. Game has FSR3.1, but no FSR dll.",
       "anti_cheat": "eac",
@@ -3494,6 +3765,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3509,6 +3781,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "online co-op, no anticheat",
       "anti_cheat": null,
@@ -3521,6 +3794,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher"
@@ -3538,6 +3812,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher"
@@ -3554,6 +3829,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3568,6 +3844,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-force-d3d12",
         "other"
@@ -3585,6 +3862,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "**Online game!** Use OptiScaler at your own discretion.",
       "anti_cheat": null,
@@ -3597,6 +3875,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -3613,6 +3892,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3627,6 +3907,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3640,6 +3921,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3653,6 +3935,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3669,6 +3952,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3683,6 +3967,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12",
         "launch:-dx12",
@@ -3700,6 +3985,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "**Officially supported game**..",
       "anti_cheat": null,
@@ -3712,6 +3998,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12",
         "launch:-dx12",
@@ -3728,6 +4015,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12",
         "launch:-dx12",
@@ -3744,6 +4032,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3757,6 +4046,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "If DLSS input is selected then the game needs to be reloaded for Optiscaler to detect DLSS. FSR3 input works fine without restarting.",
       "anti_cheat": null,
@@ -3769,6 +4059,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "May need to force disable TAA if image looks blurry. Refer to the [PCGW entry](https://www.pcgamingwiki.com/wiki/GRID_Legends#Anti-aliasing_.28AA.29)",
       "anti_cheat": null,
@@ -3781,6 +4072,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3794,6 +4086,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3808,6 +4101,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Set Dxgi=false under [Spoofing] – critical for proper performance",
       "anti_cheat": null,
@@ -3820,6 +4114,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/fdf10af1-4eb6-45f4-9b66-63ab61026e60)",
       "anti_cheat": null,
@@ -3832,6 +4127,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3844,6 +4140,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3856,6 +4153,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3870,6 +4168,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3882,6 +4181,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3898,6 +4198,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3912,6 +4213,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3926,6 +4228,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3940,6 +4243,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -3954,6 +4258,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3966,6 +4271,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -3978,6 +4284,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "No DLSS option visible in game settings but DLSS input is working in Opti menu",
       "anti_cheat": null,
@@ -3991,6 +4298,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4006,6 +4314,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4021,6 +4330,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4035,6 +4345,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Run in DX12 mode",
       "anti_cheat": null,
@@ -4048,6 +4359,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Spoofing disables RT options, better use XeSS inputs on Intel/AMD.",
       "anti_cheat": null,
@@ -4062,6 +4374,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4076,6 +4389,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSS is enabled by default",
       "anti_cheat": null,
@@ -4090,6 +4404,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4104,6 +4419,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4120,6 +4436,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4134,6 +4451,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4146,6 +4464,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-force-d3d12",
         "other"
@@ -4161,6 +4480,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4173,6 +4493,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4187,6 +4508,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4201,6 +4523,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -4217,6 +4540,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12",
         "optipatcher"
@@ -4234,6 +4558,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -4248,6 +4573,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12",
         "optipatcher"
@@ -4263,6 +4589,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4276,6 +4603,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4290,6 +4618,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4303,6 +4632,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:version",
         "other"
@@ -4319,6 +4649,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3 Quality mode has flashing lights on water, use Balanced/Performance modes or DLSS.",
       "anti_cheat": null,
@@ -4331,6 +4662,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4344,6 +4676,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4359,6 +4692,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4372,6 +4706,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4385,6 +4720,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DLSS for the best result",
       "anti_cheat": null,
@@ -4397,6 +4733,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity game. FSR3.1 and XeSS inputs are not detected by Optiscaler",
       "anti_cheat": null,
@@ -4409,6 +4746,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DLSS input. FSR2.1 and XeSS do not work.",
       "anti_cheat": null,
@@ -4421,6 +4759,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-force-d3d12"
       ],
@@ -4435,6 +4774,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4449,6 +4789,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4463,6 +4804,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -4480,6 +4822,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4494,6 +4837,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4508,6 +4852,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4522,6 +4867,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -4537,6 +4883,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm"
       ],
@@ -4553,6 +4900,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Check compatibility entry regarding HDR (and XeFG).",
       "anti_cheat": null,
@@ -4565,6 +4913,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSS always enabled no option in game menu",
       "anti_cheat": null,
@@ -4577,6 +4926,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Enable Restore Compute Root Signature to fix graphics corruption (Under Advanced Settings > Root Signatures), FSR3 input is not detected.",
       "anti_cheat": null,
@@ -4589,6 +4939,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -4605,6 +4956,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4617,6 +4969,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSS is forced by default when spoofing is active (`dxgi=auto`), use Upscale Ratio Override to change the upscaler ratio.",
       "anti_cheat": null,
@@ -4629,6 +4982,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -4646,6 +5000,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4661,6 +5016,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4675,6 +5031,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4687,6 +5044,7 @@
       "inputs": [
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Game has **only** FSRAA 3.0",
       "anti_cheat": null,
@@ -4699,6 +5057,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4712,6 +5071,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4726,6 +5086,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/1adb88b9-8e5f-4058-a77d-a4b3e9c93bce)",
       "anti_cheat": null,
@@ -4738,6 +5099,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4750,6 +5112,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4763,6 +5126,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSS inputs require spoofing. Read the [Compatibility entry](Like-a-Dragon-Infinite-Wealth) for more info.",
       "anti_cheat": null,
@@ -4776,6 +5140,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4792,6 +5157,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4805,6 +5171,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR Inputs require [FSR3.1 inputs crash fix](Unreal-Engine-Tweaks#when-using-fsr31-inputs-game-is-crashing) or just disable them with Fsr3=false and Ffx=false in OptiScaler.ini",
       "anti_cheat": null,
@@ -4817,6 +5184,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/f9d31465-d0b6-4d48-89d0-d0166dcb6dba)",
       "anti_cheat": null,
@@ -4829,6 +5197,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/089af40d-bae4-41d6-9894-8c8f6999b1cd)",
       "anti_cheat": null,
@@ -4842,6 +5211,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4856,6 +5226,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4872,6 +5243,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4886,6 +5258,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSS inputs don't work. Select XeSS in-game.",
       "anti_cheat": null,
@@ -4898,6 +5271,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4912,6 +5286,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -4924,6 +5299,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -4937,7 +5313,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -4954,6 +5332,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -4969,6 +5348,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -4985,6 +5365,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -5000,6 +5381,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5014,6 +5396,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -5030,6 +5413,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5045,6 +5429,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -5060,6 +5445,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -5074,6 +5460,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5086,6 +5473,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12"
       ],
@@ -5102,6 +5490,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5118,6 +5507,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5132,6 +5522,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5146,6 +5537,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5162,6 +5554,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5174,6 +5567,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSSG via Streamline inputs are unsupported.",
       "anti_cheat": null,
@@ -5186,6 +5580,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -5202,6 +5597,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5214,6 +5610,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5226,6 +5623,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5240,6 +5638,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -5255,6 +5654,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5269,6 +5669,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/9d727263-6705-4428-b4a4-12b5ae40b3e1)",
       "anti_cheat": null,
@@ -5281,6 +5682,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5293,6 +5695,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "If crashing on certain screen openings/pop-outs, try setting `OverlayMenu=false` in **OptiScaler.ini**",
       "anti_cheat": null,
@@ -5307,6 +5710,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5321,6 +5725,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -5336,6 +5741,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Set Dxgi=false in OptiScaler.ini and use XeSS inputs.",
       "anti_cheat": null,
@@ -5350,6 +5756,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12",
         "other"
@@ -5365,6 +5772,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Read the [compatibility entry](https://github.com/optiscaler/OptiScaler/wiki/Monster-Hunter-Rise).",
       "anti_cheat": null,
@@ -5378,6 +5786,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Read the [compatibility entry](https://github.com/optiscaler/OptiScaler/wiki/Monster-Hunter-Stories-3-Twisted-Reflection).",
       "anti_cheat": null,
@@ -5390,8 +5799,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "mod:reframework"
@@ -5407,6 +5818,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Might require restarting the game after selecting DLSS for the first time in game settings",
       "anti_cheat": null,
@@ -5419,6 +5831,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5434,6 +5847,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5448,6 +5862,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5459,7 +5874,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -5477,6 +5894,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/471b35a1-0d4e-4590-b4e3-519a15394034)",
       "anti_cheat": null,
@@ -5489,6 +5907,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5501,6 +5920,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSS shows up with Dxgi=false",
       "anti_cheat": null,
@@ -5513,6 +5933,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -5527,6 +5948,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5541,6 +5963,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5555,6 +5978,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5569,6 +5993,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:d3d12"
       ],
@@ -5584,6 +6009,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Click on the game's name for the detailed entry.",
       "anti_cheat": null,
@@ -5596,6 +6022,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/5ae2fe0d-379f-4ae4-a784-dcafbd75fd3b)",
       "anti_cheat": null,
@@ -5610,6 +6037,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5623,6 +6051,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -5639,6 +6068,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5651,6 +6081,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5664,6 +6095,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Recommended to use XeSS inputs since DLSS inputs keep reverting to FSR and causing a crash on boot",
       "anti_cheat": null,
@@ -5677,6 +6109,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5691,6 +6124,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5705,6 +6139,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5721,6 +6156,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5733,6 +6169,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5745,6 +6182,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/4266e6df-c95b-4110-ae08-e705a3b2ed8c)",
       "anti_cheat": null,
@@ -5757,6 +6195,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -5772,6 +6211,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -5787,6 +6227,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -5804,6 +6245,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5817,6 +6259,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "mod:reframework"
       ],
@@ -5831,6 +6274,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Re-select TSR and DLSS in-game on each boot to hook upscaler.",
       "anti_cheat": null,
@@ -5843,6 +6287,7 @@
       "inputs": [
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR 3 FG inputs are broken. Game supports DX12 and DX11.",
       "anti_cheat": null,
@@ -5855,6 +6300,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5867,6 +6313,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5883,6 +6330,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5895,6 +6343,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DX12",
       "anti_cheat": null,
@@ -5907,6 +6356,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3 inputs don't work. Set `Dxgi=false` as spoofing isn't required to unlock DLSS inputs. DLAA is forced until you load into the game.",
       "anti_cheat": null,
@@ -5919,6 +6369,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5933,6 +6384,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5945,6 +6397,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -5961,6 +6414,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -5973,6 +6427,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -5988,6 +6443,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3.1 inputs don't work.",
       "anti_cheat": null,
@@ -6000,6 +6456,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6012,6 +6469,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Click on the game's name for the detailed entry.",
       "anti_cheat": null,
@@ -6024,6 +6482,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR inputs don't work.",
       "anti_cheat": null,
@@ -6038,6 +6497,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3 inputs crash by default, click on the game's name for the solution and other details.",
       "anti_cheat": null,
@@ -6050,6 +6510,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6061,7 +6522,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -6077,6 +6540,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/ca3fbee2-8440-41e8-b141-4791e55a89a7) [2](https://github.com/user-attachments/assets/410d51a0-b1f8-412b-9952-0706c981cc66)",
       "anti_cheat": null,
@@ -6089,6 +6553,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/f047bf84-7eb1-4cdf-a660-9234e5f0d847) [2](https://github.com/user-attachments/assets/37c3a52e-52dd-4412-91b6-6c2d642a9b21)",
       "anti_cheat": null,
@@ -6101,8 +6566,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "optipatcher"
@@ -6118,6 +6585,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6130,6 +6598,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3 inputs don't work, use DLSS.",
       "anti_cheat": null,
@@ -6140,7 +6609,9 @@
       "title": "POLYARIS Demo",
       "status": "works",
       "inputs": [
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -6155,6 +6626,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6168,6 +6640,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6180,6 +6653,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6195,6 +6669,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "mod:reframework"
       ],
@@ -6209,6 +6684,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/fdcff634-eca6-4152-80e9-0d80b1d0d48a) [2](https://github.com/user-attachments/assets/b23c6598-44bd-4810-862d-424c73694e5b)",
       "anti_cheat": null,
@@ -6222,6 +6698,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6236,6 +6713,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Enable dynamic resolution scaling in-game for DLSS inputs. FSR inputs don't work.",
       "anti_cheat": null,
@@ -6248,6 +6726,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-force-d3d12",
         "other"
@@ -6264,6 +6743,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6276,6 +6756,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -6290,6 +6771,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR inputs don't work. DX12 cannot be forced.",
       "anti_cheat": null,
@@ -6302,6 +6784,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -6316,6 +6799,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/f8a80f48-787d-47e4-8a35-801cb08342b7)",
       "anti_cheat": null,
@@ -6328,6 +6812,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6340,6 +6825,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6352,6 +6838,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/bcaf5957-0236-49b8-9f25-73e3b6ec8272)",
       "anti_cheat": null,
@@ -6366,6 +6853,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -6381,6 +6869,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DLSS, FSR input isn’t detected.",
       "anti_cheat": null,
@@ -6394,6 +6883,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6410,6 +6900,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6425,6 +6916,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Check compatibility entry for more info",
       "anti_cheat": null,
@@ -6438,6 +6930,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6452,6 +6945,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Requires enabling both TAA and DLSS in-game.",
       "anti_cheat": null,
@@ -6463,7 +6957,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -6480,6 +6976,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6493,6 +6990,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -6508,6 +7006,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/95b29b79-3ac2-44be-836c-8a182c3d3993)",
       "anti_cheat": null,
@@ -6521,6 +7020,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm",
         "optipatcher"
@@ -6536,6 +7036,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Game has XeSS only. Black block artifacts on right side of screen in cutscenes and some levels",
       "anti_cheat": null,
@@ -6548,6 +7049,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/ecd51629-9b3f-40ca-ac4e-48e8f9f11efb)",
       "anti_cheat": null,
@@ -6560,6 +7062,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6574,6 +7077,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6588,6 +7092,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/8175337c-792d-446b-9bac-ba915071d888) [2](https://github.com/user-attachments/assets/311db8a2-86ac-442f-858b-a2e91f3dc1e2)",
       "anti_cheat": null,
@@ -6599,7 +7104,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -6615,6 +7122,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/981a794b-ce09-4319-be7c-803252ca451c) [2](https://github.com/user-attachments/assets/380668f2-32b4-4864-86f6-a7c09c8c8630) [3](https://github.com/user-attachments/assets/94e3a15b-0b7c-46cc-8b2a-fdb84bdcdfa2) [4](https://github.com/user-attachments/assets/96d96f8b-7e0d-44a3-aae2-7c412ac3df3c)",
       "anti_cheat": null,
@@ -6628,6 +7136,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/ef737b59-b018-4eaf-a59d-970021b52cfe)",
       "anti_cheat": null,
@@ -6641,6 +7150,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/4dcdb34e-d85d-4eed-90c1-434a4e4a06e1) [2](https://github.com/user-attachments/assets/bc2f0109-7f5a-4b0e-8a15-7845c3ace7d5)",
       "anti_cheat": null,
@@ -6654,6 +7164,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/534e9f9f-209d-4e60-bc10-9298df0c8757)",
       "anti_cheat": null,
@@ -6665,7 +7176,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -6683,6 +7196,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -6699,6 +7213,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6713,6 +7228,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6725,6 +7241,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Had to enable [Nukem’s](Nukem's-dlssg‐to‐fsr3) to enable OptiScaler menu",
       "anti_cheat": null,
@@ -6737,6 +7254,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6751,6 +7269,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6765,6 +7284,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -6781,6 +7301,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6794,6 +7315,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6810,6 +7332,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -6825,6 +7348,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/a4108675-beec-4684-b410-e12971beda3b)",
       "anti_cheat": null,
@@ -6837,6 +7361,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSS is enabled by default",
       "anti_cheat": null,
@@ -6849,6 +7374,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -6866,6 +7392,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6880,6 +7407,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity game (DX12)",
       "anti_cheat": null,
@@ -6892,6 +7420,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6906,6 +7435,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/2ffece28-4af4-47fb-a077-825a8e69ff70)",
       "anti_cheat": null,
@@ -6918,6 +7448,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "EnableFsr3Inputs=false must be set in OptiScaler.ini to prevent a crash during startup.",
       "anti_cheat": null,
@@ -6931,6 +7462,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Early Access game - online co-op or offline singleplayer",
       "anti_cheat": null,
@@ -6943,6 +7475,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -6957,6 +7490,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6970,6 +7504,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -6982,6 +7517,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -6997,6 +7533,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7011,6 +7548,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -7028,6 +7566,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DX12 and install to `Satisfactory/` `Engine/` `Binaries/` `Win64/` rather than `Satisfactory/` `FactoryGame/` `Binaries/Win64/`.",
       "anti_cheat": null,
@@ -7040,6 +7579,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -7055,6 +7595,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -7068,7 +7609,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -7083,6 +7626,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -7098,6 +7642,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12"
       ],
@@ -7112,6 +7657,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/a3b668d9-d33f-4c77-acbe-6211d18d85ab) [2](https://github.com/user-attachments/assets/b825b6ff-f54c-4d50-b0a7-901d5bbba20e)",
       "anti_cheat": null,
@@ -7124,6 +7670,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7138,6 +7685,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7153,6 +7701,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7168,6 +7717,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7181,6 +7731,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity game",
       "anti_cheat": null,
@@ -7193,6 +7744,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -7209,6 +7761,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7221,6 +7774,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7233,6 +7787,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DX11 game. Image quality looks worse than native with all upscalers",
       "anti_cheat": null,
@@ -7245,6 +7800,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7258,7 +7814,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -7273,6 +7831,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7289,6 +7848,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7304,6 +7864,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7317,7 +7878,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -7334,6 +7897,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7346,6 +7910,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7358,6 +7923,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7371,6 +7937,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7383,6 +7950,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR FG output crashes. Use XeFG instead.",
       "anti_cheat": null,
@@ -7397,6 +7965,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7412,6 +7981,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Might have issues when opening/closing inventory.",
       "anti_cheat": null,
@@ -7424,6 +7994,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Need to enable DLSS from GameUserSettings.ini first. For more info, check [compat entry](Soulmask)",
       "anti_cheat": null,
@@ -7436,6 +8007,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -7450,6 +8022,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -7466,6 +8039,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7480,6 +8054,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -7495,6 +8070,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7509,6 +8085,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7521,6 +8098,7 @@
       "inputs": [
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7535,6 +8113,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7549,6 +8128,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -7565,6 +8145,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/6d570b8b-7b7f-4885-8251-a46915658479)",
       "anti_cheat": null,
@@ -7579,6 +8160,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7594,6 +8176,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3.1 inputs may not upscale properly, DLSS recommended. Check [compatlist entry](STALKER-Enhanced-Editions) to make Opti menu work.",
       "anti_cheat": null,
@@ -7607,6 +8190,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3.1 inputs may not upscale properly, DLSS recommended. Check [compatlist entry](STALKER-Enhanced-Editions) to make Opti menu work.",
       "anti_cheat": null,
@@ -7620,6 +8204,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3.1 inputs may not upscale properly, DLSS recommended. Check [compatlist entry](STALKER-Enhanced-Editions) to make Opti menu work.",
       "anti_cheat": null,
@@ -7633,6 +8218,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7644,7 +8230,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -7661,6 +8249,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/cc3f5b42-453c-45c8-a3c6-828b756331ac) [2](https://github.com/user-attachments/assets/82915fd2-8b3d-4503-ad31-1ba4e777bdfb)",
       "anti_cheat": null,
@@ -7673,6 +8262,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7689,6 +8279,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7703,6 +8294,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FG and LL options are locked to each vendor",
       "anti_cheat": null,
@@ -7715,6 +8307,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7727,6 +8320,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7741,6 +8335,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DLSS input for best results.",
       "anti_cheat": null,
@@ -7753,6 +8348,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -7768,6 +8364,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7784,6 +8381,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7799,6 +8397,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -7813,6 +8412,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR2 inputs doesn’t seem to work",
       "anti_cheat": null,
@@ -7825,6 +8425,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -7839,6 +8440,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/f0e68ec3-22a7-474b-9bc1-8697a5abe380)",
       "anti_cheat": null,
@@ -7851,6 +8453,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7863,6 +8466,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7876,7 +8480,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -7894,6 +8500,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/9987e8f4-5459-464f-aa96-1ea8c6cbe101)",
       "anti_cheat": null,
@@ -7908,6 +8515,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -7920,6 +8528,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7935,6 +8544,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -7950,6 +8560,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -7964,6 +8575,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -7978,6 +8590,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -7994,6 +8607,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8009,6 +8623,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -8024,6 +8639,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8036,6 +8652,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher"
@@ -8051,6 +8668,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-force-d3d12",
         "other"
@@ -8068,6 +8686,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8082,6 +8701,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8094,6 +8714,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DLSS. XeSS has severe graphical corruption",
       "anti_cheat": null,
@@ -8107,6 +8728,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8121,6 +8743,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8136,6 +8759,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -8151,6 +8775,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/688bf8f2-4be6-4b93-9f1a-1bc03012e198)",
       "anti_cheat": null,
@@ -8163,6 +8788,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -8177,6 +8803,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8189,6 +8816,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -8203,7 +8831,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -8218,6 +8848,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8232,6 +8863,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher"
@@ -8249,6 +8881,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8261,6 +8894,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8275,6 +8909,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8289,6 +8924,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Check [wiki page](The-Callisto-Protocol) for setup",
       "anti_cheat": null,
@@ -8303,6 +8939,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm",
         "optipatcher"
@@ -8318,6 +8955,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DLSS input, FSR2 has some shimmer.",
       "anti_cheat": null,
@@ -8330,6 +8968,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8344,6 +8983,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8358,6 +8998,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8372,6 +9013,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8386,6 +9028,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "FSR3 inputs don't work.",
       "anti_cheat": null,
@@ -8399,6 +9042,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -8414,6 +9058,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -8428,6 +9073,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8442,6 +9088,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8457,6 +9104,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8471,6 +9119,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8485,6 +9134,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8497,6 +9147,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8509,6 +9160,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8524,6 +9176,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8538,6 +9191,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Run in DX12 mode",
       "anti_cheat": null,
@@ -8551,6 +9205,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8565,8 +9220,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "optipatcher"
@@ -8582,8 +9239,10 @@
       "inputs": [
         "dlss",
         "fsr31",
-        "fsr4",
         "xess"
+      ],
+      "output_upscalers": [
+        "fsr4"
       ],
       "requires": [
         "other"
@@ -8599,6 +9258,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Launch with DX12",
       "anti_cheat": null,
@@ -8611,6 +9271,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -8628,6 +9289,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8642,6 +9304,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8654,6 +9317,7 @@
       "inputs": [
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Pre-alpha demo, Crashes without FSR3.1 [Unreal Engine Tweaks](Unreal-Engine-Tweaks)",
       "anti_cheat": null,
@@ -8666,6 +9330,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8680,6 +9345,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8692,6 +9358,7 @@
       "inputs": [
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8705,6 +9372,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity **DX11**, DLSS/XESS/FSR is shown in one menu option but cannot choose between them so enabled input depends on gpu manufacturer",
       "anti_cheat": null,
@@ -8717,6 +9385,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DX12 cannot be forced",
       "anti_cheat": null,
@@ -8728,7 +9397,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -8746,6 +9417,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8762,6 +9434,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8778,6 +9451,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8794,6 +9468,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -8808,7 +9483,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,
@@ -8824,6 +9501,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8836,6 +9514,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity **DX11** game",
       "anti_cheat": null,
@@ -8848,6 +9527,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8860,6 +9540,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8872,6 +9553,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8885,6 +9567,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8899,6 +9582,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8911,6 +9595,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -8923,6 +9608,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -8937,6 +9623,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/46e8cfb0-6fbb-4130-927f-510c1af5b922) [2](https://github.com/user-attachments/assets/f2f8e293-a4fe-48fa-80c2-0a0f619ed6b7)",
       "anti_cheat": null,
@@ -8949,6 +9636,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -8964,6 +9652,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher",
@@ -8980,6 +9669,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/a543a4d0-199c-465d-b8f7-e6ee74c27104)",
       "anti_cheat": null,
@@ -8992,6 +9682,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9005,6 +9696,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Check compatibility entry",
       "anti_cheat": null,
@@ -9018,6 +9710,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Check compatibility entry",
       "anti_cheat": null,
@@ -9030,6 +9723,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/b8d2f858-b5d5-47a1-b503-b3b1a7e047ff)",
       "anti_cheat": null,
@@ -9042,6 +9736,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "optipatcher"
@@ -9057,6 +9752,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "NO IN-GAME OPTION FOR DLSS, just from INI. **NEEDS SETTING FIRST**: Open `%APPDATA%\\` `Trine5\\` -> options.txt -> \"setOption(rendererModule, \"DlssMode\", x)\" -> where X to be set from: 0 to 4 = Performance, Balanced, Quality, Ultra Performance, Ultra Quality",
       "anti_cheat": null,
@@ -9069,6 +9765,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9081,6 +9778,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9093,6 +9791,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -9108,6 +9807,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9121,6 +9821,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9134,6 +9835,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9146,6 +9848,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9158,6 +9861,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9170,6 +9874,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -9185,6 +9890,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9199,6 +9905,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -9214,6 +9921,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -9228,6 +9936,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/16756ddd-5a8d-4287-bcde-2dc0646b8c58)",
       "anti_cheat": null,
@@ -9239,7 +9948,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -9257,6 +9968,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9269,6 +9981,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Choosing FSR in game will crash the game (Windows 11)",
       "anti_cheat": null,
@@ -9282,6 +9995,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9294,6 +10008,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -9308,6 +10023,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -9322,6 +10038,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -9336,6 +10053,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -9352,6 +10070,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -9367,6 +10086,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Set Dxgi=false as spoofing isn't required for DLSS inputs. DX12 cannot be forced.",
       "anti_cheat": null,
@@ -9379,6 +10099,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9391,6 +10112,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9405,6 +10127,7 @@
         "fsr3",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9418,6 +10141,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -9432,6 +10156,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "[1](https://github.com/user-attachments/assets/206fbab1-c4ef-4e2f-8517-28e43f8e3436) [2](https://github.com/user-attachments/assets/7067b4cc-7e2e-43ee-89b6-b45b747cd8ff)",
       "anti_cheat": null,
@@ -9444,6 +10169,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9457,6 +10183,7 @@
         "dlss",
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher",
         "other"
@@ -9472,6 +10199,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9484,6 +10212,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DX12 can be forced but is unstable.",
       "anti_cheat": null,
@@ -9496,6 +10225,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9508,6 +10238,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DX11 only. Enable both TAA and DLSS in-game.",
       "anti_cheat": null,
@@ -9521,6 +10252,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -9535,6 +10267,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -9551,6 +10284,7 @@
         "fsr31",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9563,6 +10297,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "DLSSG inputs don't work, use OptiFG inputs instead.",
       "anti_cheat": null,
@@ -9575,6 +10310,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm"
       ],
@@ -9589,6 +10325,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9600,7 +10337,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -9616,7 +10355,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": [
@@ -9635,6 +10376,7 @@
         "fsr2",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -9650,6 +10392,7 @@
         "dlss",
         "xess"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9662,6 +10405,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -9676,6 +10420,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "launch:-dx12",
         "other"
@@ -9691,6 +10436,7 @@
       "inputs": [
         "fsr2"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9703,6 +10449,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9716,6 +10463,7 @@
         "dlss",
         "fsr3"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Update brought FSR/DLSS upscaling.",
       "anti_cheat": null,
@@ -9728,6 +10476,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9741,6 +10490,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "optipatcher"
       ],
@@ -9756,6 +10506,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": [
         "dll:winmm",
         "other"
@@ -9771,6 +10522,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Use DX12 mode",
       "anti_cheat": null,
@@ -9783,6 +10535,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": [
         "other"
       ],
@@ -9797,6 +10550,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "Unity game - FSR2 inputs are not supported",
       "anti_cheat": null,
@@ -9810,6 +10564,7 @@
         "dlss",
         "fsr31"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": "**Online game, use at your own risk!** Click on the game's name for the detailed entry.",
       "anti_cheat": null,
@@ -9822,6 +10577,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9834,6 +10590,7 @@
       "inputs": [
         "dlss"
       ],
+      "output_upscalers": null,
       "requires": null,
       "notes": null,
       "anti_cheat": null,
@@ -9845,7 +10602,9 @@
       "status": "works",
       "inputs": [
         "dlss",
-        "fsr31",
+        "fsr31"
+      ],
+      "output_upscalers": [
         "fsr4"
       ],
       "requires": null,

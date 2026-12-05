@@ -121,6 +121,16 @@ Snapdragon 8 Gen 2 / 8s Gen 3 (Hexagon HTP v73), and other Adreno 7xx / non-Qual
 
 ---
 
+## Game Compatibility Data
+
+Compatibility data: 717 unique games (721 raw wiki rows), snapshot 2026-12-05, commit 68c0813.
+Status: 712 works / 2 partial / 3 broken.
+Schema: id, title, status, inputs, output_upscalers, requires, notes, anti_cheat, wiki_link.
+
+Machine-readable dataset: [`data/games.json`](data/games.json) (full) and chunked under [`data/games/`](data/games/) with [`index.json`](data/games/index.json).
+
+---
+
 ## Upstream Winlator Ludashi & Credits
 
 This project is forked from [StevenMXZ/Winlator-Ludashi](https://github.com/StevenMXZ/Winlator-Ludashi) (based on [Pipetto-crypto/winlator](https://github.com/Pipetto-crypto/winlator) and [brunodev85/winlator](https://github.com/brunodev85/winlator)).
